@@ -85,6 +85,7 @@
 \newcommand{\f}{\mathbf{f}}
 \newcommand{\g}{\mathbf{g}}
 \newcommand{\h}{\mathbf{h}}
+\renewcommand{\bf}{\mathbf}
 \newcommand{\average}[1]{\int_{\T^n}#1}
 \newcommand{\media}[1]{\int_\T #1}
 \newcommand{\uh}{u^{\text{H}}} % Hamiltonian u
@@ -326,22 +327,6 @@
 \newcommand{\tO}{{\mathtt{O}}}
 \newcommand{\Tan}{{\cS_0}}
 
-% Bold
-\newcommand{\ba}{{\bf a}}
-\newcommand{\bb}{{\bf b}}
-\newcommand{\bc}{{\bf c}}
-\newcommand{\be}{{\bf e}}
-\newcommand{\bi}{{\bf i}}
-\newcommand{\bj}{{\bf j}}
-\newcommand{\bk}{{\bf k}}
-\newcommand{\bn}{{\bf n}}
-\newcommand{\bu}{{\bf u}}
-\newcommand{\bw}{{\bf w}}
-\newcommand{\bv}{{\bf v}}
-\newcommand{\bz}{{\bf z}}
-\newcommand{\bN}{{\bf N}}
-\newcommand{\bM}{{\bf M}}
-
 \newcommand{\wccT}{{\widecheck{\cT}}}
 \newcommand{\oo}{{\omega}}
 \newcommand{\al}{{\alpha}}
@@ -383,7 +368,6 @@
 \newcommand{\fin}{{\rm fin}}
 \newcommand{\Fjs}{{F^{(j,\s)}}}
 \newcommand{\Fjsab}{{F^{(j,\s)}_{\al,\bt}}}
-\newcommand{\bd}{{\vec{\bf 2}}}
 \newcommand{\kam}{{\eta}}
 \newcommand{\bnorm}[1]{{|\mkern-6mu |\mkern-6mu | \,  #1 \,  |\mkern-6mu |\mkern-6mu |}}
 
@@ -896,7 +880,7 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
     le varietà complesse di dimensione $1$ sono dette \co{superfici di Riemann}.
 \end{defn}
 \begin{ex}
-    sia $\hat{\cC}$ la compattificazione ad un punto di $\cC$, ovvero $\hat{cC} = \cC \cup \{\infty\}$. Consideriamo le carte
+    sia $\hat{\cC}$ la compattificazione ad un punto di $\cC$, ovvero $\hat{\cC} = \cC \cup \{\infty\}$. Consideriamo le carte
     \begin{align}
         (\cC, \id_\cC) \qquad (\cC^* \cup \{\infty\}, \psi)
     \end{align}
@@ -1158,14 +1142,238 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
         \id^*_p(\f) = [(U, f \circ \id)] = [(U, f)]
     \end{align}
     ovvero $\id^*_p = \id_{\C^\infty_p(M)}$. \\
-    Data un'altra mappa liscia $G : N \longrightarrow P$ si ha
+    Data un'altra mappa liscia tra varietà $G : N \longrightarrow P$ si ha
     \begin{align}
         (G \circ F)^*_p(\f) &= [((G \circ F)^{-1}(U), f \circ (G \circ F))] \notag \\
         &= [(F^{-1}(G^{-1}(U)), f \circ (G \circ F))] \notag \\
         &= F^*_p(G^*_p(\f))
     \end{align}
-    proprio a causa della natura controvariante.
+    proprio a causa della natura controvariante. \\
+    Ora supponiamo che $F$ sia una diffeomorfismo e verifichiamo che $F^*_p$ è un isomorfismo di algebre, pertanto bast verificare che $F^*_p$ sia anche biettiva. Siano $\f, \g \in \C^\infty_{F(p)}(M)$ tali che
+    \begin{align}
+        F^*_p\f = F^*_p\g
+    \end{align}
+    Questo significa che
+    \begin{align}
+        (f \circ F)|_{F^{-1}(U \cap V)} = (g \circ F)|_{F^{-1}(U \cap V)}
+    \end{align}
+    per ogni $f \in \f$ e ogni $g \in \g$, dove $U, V$ sono gli aperti che definiscono le classi di equivalenza di $f$ e $g$ rispettivamente. Questo comporta immediatamente
+    \begin{align}
+        f|_{U \cap V} = g|_{U \cap V}
+    \end{align}
+    dato che $F$ è un diffeomorfismo, ovvero $\f = \g$ e $F^*_p$ iniettiva. \\
+    Infine, data $\h = [(W, h)] \in \C^\infty_p(M)$ vogliamo trovare $\wth \in \C^\infty_{F(p)}(M)$ tale che $\h = F^*_p\bf{\wth}$. A tale scopo poniamo
+    \begin{align}
+        \wth = h \circ F^{-1}
+    \end{align}
+    Osserviamo che $\wth$ è una mappa liscia definita su $F(W)$, inoltre
+    \begin{align}
+        F^*_p\bf{\wth} = [(F^{-1}(F(W)), \wth \circ F)] = [(W, h)] = \h
+    \end{align}
 \end{proof}
+\begin{defn}
+    sia $M$ una varietà differenziabile, una \co{derivazione} $v$ di un punto $p \in M$ è un'applicazione lineare
+    \begin{align}
+        v : \C^\infty_p(M) \longrightarrow \R
+    \end{align}
+    che soddisfa la \co{regola di Leibniz}, ovvero
+    \begin{align}
+        v(\f\g) = v(\f)\g(p) + \f(p)v(\g)
+    \end{align}
+    per ogni $\f, \g \in \C^\infty_p(M)$, dove con $\f(p)$ e $\g(p)$ intendiamo $f(p)$ e $g(p)$ rispettivamente (indipendente dalla scelta del rappresentante).
+\end{defn}
+\begin{defn}
+    sia $M$ una varietà differenziabile e $p \in M$, lo \co{spazio tangente a $M$ in $p$} è lo spazio delle derivazioni di $p$, e lo denotiamo con $T_pM$. \\
+    Dotiamo $T_pM$ di struttura di spazio vettoriale definendo le seguenti operazioni di somma e prodotto per scalare
+    \begin{align}
+        v, w \in T_pM \qquad &(v + w)(\f) = v(\f) + w(\f) \\
+        \lambda \in \R, v \in T_pM \qquad &(\lambda v)(\f) = \lambda(v(\f))
+    \end{align}
+\end{defn}
+\begin{ex}
+    sia $v = (v_1, \dots, v_n) \in \R^n$ e $f : \R^n \longrightarrow \R$ una mappa liscia in un intorno di $p \in \R^n$. Allora la mappa $D_v|_p : \C^\infty_p(\R^n) \longrightarrow \R$ definita come
+    \begin{align}
+        D_v|_p(f) = \lim_{t \rightarrow 0} \frac{f(p + tv) - f(p)}{t}
+    \end{align}
+    è una derivazione di $p$. Infatti, il limite esiste finito dato che per ipotesi $f$ è liscia intorno a $p$, inoltre si vede immediatamente che $D_v|_p$ è una mappa lineare e che soddisfa la regola di Leibniz.
+\end{ex}
+\begin{rmk}
+    abbiamo costruito una mappa lineare $v \in \R^n \mapsto D_v \in T_p\R^n$ per ogni $p \in \R^n$ (omomorfismo di spazi vettoriali).
+\end{rmk}
+\begin{defn}
+    dati $F : M \longrightarrow N$ mappa liscia tra varietà differenziabili e $p \in M$, definiamo il \co{differenziale di $F$ in $P$} come segue
+    \begin{align}
+        d_pF : T_pM \longrightarrow T_{F(p)}N \qquad d_pF(v) = v \circ F^*_p
+    \end{align}
+    per ogni $v \in T_pM$. In particolare, questo significa che la mappa $d_pF(v) : C^\infty_{F(p)}(N) \longrightarrow \R$ è data da
+    \begin{align}
+        d_pF(v)(\f) = v(\f \circ F)
+    \end{align}
+    per ogni $\f \in \C^\infty_{F(p)}(N)$.
+\end{defn}
+\begin{rmk}
+    sia $M$ una varietà differenziale di dimensione $n$, sia $p \in M$ e consideriamo una carta $(U_\alpha, \vp_\alpha)$ di $M$ tale che $p \in U_\alpha$. Dato che $\vp : U \longrightarrow \vp(U)$ è un diffeomorfismo, si ha che
+    \begin{align}
+        d_p\vp : T_pU \cong T_pM \longrightarrow T_{\vp(p)}\vp(U) \cong T_p\R^n
+    \end{align}
+    è un isomorfismo di spazi vettoriali. Infatti, consideriamo $v \in T_pM$ derivazione non nulla, allora esiste $\f \in \C^\infty_p(M)$ tale che $v(\f) \neq 0$. Sia poi $\g = (\vp^{-1})^*_{\vp(p
+    )}\f$, allora $\g \in \C^\infty_{\vp(p)}(\R^n)$. Per definizione
+    \begin{align}
+        d_p\vp(v)(\g) = v(\g \circ \vp) = v(\f \circ \vp^{-1} \circ \vp) = v(\f) \neq 0
+    \end{align}
+    pertanto $d_p\vp$ è iniettiva. Inoltre, data $w \in T_{\vp(p)}\R^n$, definiamo $v = w \circ (\vp^{-1})^*_{\vp(p)}$ derivazione in $T_pM$ , allora
+    \begin{align}
+        d_p\vp(v)(\f) = v(\f \circ \vp) = (w \circ (\vp^{-1})^*_{\vp(p)})(\f \circ \vp) = w(\f)
+    \end{align}
+    per ogni $\f \in \C^\infty_{\vp(p)}(\R^n)$, pertanto $d_p\vp$ suriettiva. \\
+    Infine ovviamente $d_p\vp$ è un'applicazione lineare, quindi è un isomorfismo tra spazi vettoriali. Concludiamo che $T_pM \cong T_{\vp(p)}\R^n$.
+\end{rmk}
+\begin{lemma}
+    sia $v \in T_pM$ e sia $\bf{c} \in \C^\infty_p(M)$ il germe della funzione costante $c$. Allora $v(\bf{c}) = 0$.
+\end{lemma}
+\begin{proof}
+    per la struttura di algebra nello spazio dei germi di funzioni e per la regola di Leibniz si ha
+    \begin{align}
+        v(\bf{1}) = v(bf{1}\bf{1}) = 2v{\bf{1}} 
+    \end{align}
+    quindi $v(\bf{1}) = 0$, allora $v(\bf{c}) = cv(\bf{1}) = 0$.
+\end{proof}
+\begin{lemma}
+    siano $p = (p_1, \dots, p_n) \in \R^n$ e $\f \in \C^\infty_p(\R^n)$, allora esistono $\g_1, \dots, \g_n \in \C^\infty_p(\R^n)$ tali che: \\
+    \gr{1.} $\g_i(p) = \left.\frac{\partial \f}{\partial x_i}\right|_p$ per ogni $i = 1, \dots, n$. \\
+    \gr{2.} $\f = \f(p) + \sum_{i = 1}^n (\bf{x}_i - p_i)\g_i$. \\
+    Dove $\bf{x}_i$ è la classe della funzione $i$-esima coordinata $x \mapsto (x, e_i)$.
+\end{lemma}
+\begin{proof}
+    sia $(U, f)$ un rappresentante di $\f$, con $p \in U$, allora
+    \begin{align}
+        f(x) - f(p) &= \int_0^1 \frac{\partial}{\partial t}f(p + t(x - p)) \, dt \\
+        &= \int_0^1 \sum_{i = 1}^n (x_i - p_i)\frac{\partial f}{\partial x_i}(p + t(x - p)) \, dt \\
+        &= \sum_{i = 1}^n (x_i - p_i)\int_0^1 \frac{\partial f}{\partial x_i}(p + t(x - p)) \, dt
+    \end{align}
+    Allora basta porre $g_i = \int_0^1 \frac{\partial f}{\partial x_i}(p - t(x - p)) \, dt$ e considerare la loro classe di equivalenza.
+\end{proof}
+\begin{rmk}
+    il lemma precedente non è valido per $\f \in C^k_p(\R^n)$ per qualche $k \geq 1$, infatti in tal caso si ha $g_i \in C^{k - 1}_p(\R^n)$
+\end{rmk}
+\begin{prop}
+    sia $p \in \R^n$, la mappa $\iota : \R^n \longrightarrow T_p\R^n$ definita come
+    \begin{align}
+        \iota : v = (v_1, \dots, v_n) \in \R^n \mapsto \iota(v) := v_1\frac{\partial}{\partial x_1} + \dots + v_n\frac{\partial}{\partial x_n}
+    \end{align}
+    è un isomorfismo di spazi vettoriali, quindi $\dim T_p\R^n = n$.
+\end{prop}
+\begin{proof}
+    chiaramente $\iota$ è una mappa lineare, mostriamo prima che è iniettiva. Sia $v \neq 0$, allora esiste $k = 1, \dots, n$ tale che $v_k \neq 0$, pertanto
+    \begin{align}
+        \iota(v)(\bf{x}_k) = \sum_{i = 1}^n v_i\frac{\partial}{\partial x_i}\bf{x}_k = \sum_{i = 1}^n \delta_{ik}v_i = v_k \neq 0
+    \end{align}
+    ovvero $\iota(v)$ non è la derivazione nulla. \\
+    Mostriamo che $\iota$ è suriettiva. Sia $w \in T_p\R^n$ una derivazione, poniamo $v_k = w(\bf{x}_k)$ per ogni $k = 1, \dots, n$, allora si ha che
+    \begin{align}
+        w(\f) &= \iota(v)\left(\f(p) + \sum_{i = 1}^n (\bf{x}_i - \bf{p}_i)\g_i\right) = \sum_{i = 1}^n w\left(\f(p) + \sum_{i = 1}^n (\bf{x}_i - \bf{p}_i)\g_i\right)
+    \end{align}
+    dove si è usato il lemma precedente. A questo punto ricordiamo che $w(\bf{c}) = 0$ se $\bf{c}$ è il germe di una funzione costante, quindi
+    \begin{align}
+        w(\f) &= \sum_{i = 1}^n (\bf{x}_i - p_i)|_pw(\g_i) + (w(\bf{x}_i) - w(\bf{p}_i))\g_i(p) \\
+        &= w(\bf{x}_i)\g_i(p)
+    \end{align}
+    e analogamente, sfruttando le propietà delle derivazioni, si ottiene che 
+    \begin{align}
+        \iota(v)(\f) = \sum_{i = 1}^n \iota(v)(\bf{x}_i)\g_i(p)
+    \end{align}
+    per ogni $\f \in \C^\infty_p(\R^n)$, ovvero $\iota(v) = w$.
+\end{proof}
+\begin{rmk}
+    la mappa inversa $\iota^{-1} : T_p\R^n \longrightarrow \R^n$ è data da
+    \begin{align}
+        \iota^{-1} : v \in T_p\R^n \mapsto (v(\bf{x}_1, \dots, \bf{x}_n))
+    \end{align}
+\end{rmk}
+\begin{cor}
+    segue immediatamente dalla proposizione precedente che data $\{e_i\}_{i = 1, \dots, n}$ base canonica di $\R^n$ si ha che
+    \begin{align}
+        (\iota(e_i))_{i = 1, \dots, n} = \left(\left.\frac{\partial}{\partial x_i}\right|_p\right)_{i = 1, \dots, n}
+    \end{align}
+    è una base di $T_p\R^n$.
+\end{cor}
+\begin{rmk}
+    data $M$ varietà differenziabile e $U \subset M$ aperto tale che $p \in U$ si ha che $T_pU \cong T_pM$ dato che $\C^\infty_p(U) \cong \C^\infty_p(M)$ (dato che vede solamente quello che succede localmente attorno al punto $p$).
+\end{rmk}
+\begin{rmk}
+    data $M$ varietà liscia e $(U, \vp)$ carta di $M$, sia $p \in U$, allora
+    \begin{align}
+        d_p\vp : T_pU \cong T_pM \longrightarrow T_{\vp(p)}\vp(U) \cong T_{\vp(p)}\R^n
+    \end{align}
+    è un isomorfismo di spazi vettoriali. Infatti, dato $v \in T_pM$ si ha
+    \begin{align}
+        d_p\vp(v) := v \circ \vp^*_p
+    \end{align}
+    Mostriamo che è iniettiva. Sia $v \neq 0$ derivazione non nulla in $T_pM$, allora esiste $\f \in \C^\infty_p(M)$ tale che $v(\f) \neq 0$. Poniamo
+    \begin{align}
+        \wt{\f} = (\vp^{-1})^*_{\vp(p)}\f
+    \end{align}
+    $\wt{\f}$ è un germe di $\vp(p) \in \R^n$, dato che $\vp$ è un $\C^\infty$-diffeomorfismo. Segue che
+    \begin{align}
+        d_p\vp(v)(\wt{\f}) = v \circ \vp^*_p((\vp^{-1})^*_{\vp(p)}\f) = v(\f) \neq 0
+    \end{align}
+    Mostriamo ora che suriettiva. Sia $w \in T_{\vp(p)}\R^n$, allora poniamo $v = w \circ (\vp^{-1})^*_{\vp(p)} \in T_pM$, quindi
+    \begin{align}
+        d_p\vp(v) = v \circ \vp^*_p = (w \circ (\vp^{-1})^*_{\vp(p)}) \circ \vp^*_p = w
+    \end{align}
+    Concludiamo che $T_pM \cong T_{\vp(p)}\R^n$.
+\end{rmk}
+\begin{defn}
+    dati $M$ varietà differenziabile e $(U_\alpha, \vp_\alpha)$ una carta di $M$ tale che $p \in U$, definiamo la \co{base canonica} di $T_pM$ quella composta dalle derivazioni
+    \begin{align}
+        \left.\frac{\partial}{\partial x^\alpha_i}\right|_p := (d_p\vp)^{-1}\left(\left.\frac{\partial}{\partial x_i}\right|_p\right)
+    \end{align}
+    per $i = 1, \dots, n$ (è effettivamente una base dato che $d_p\vp$ è un isomorfismo di spazi vettoriali).
+\end{defn}
+\begin{defn}\label{GeomInter}
+    siano $M$ una varietà differenziabile, $p \in M$, $\e > 0$ e $\s : (-\e, \e) \longrightarrow M$ una curva liscia tale che $\s(0) = p$. Definiamo il \co{vettore velocità} della curva $\s$ come segue
+    \begin{align}
+        \s'(0) := d_0\sigma\left(\frac{\partial}{\partial t}\right)
+    \end{align}
+    Data $\f \in \C^\infty_p(M)$ si ha
+    \begin{align}
+        \s'(0)(\f) = d_0\s\left(\frac{\partial}{\partial t}\right)(\f) = \left.\frac{\partial}{\partial t}\right|_{t = 0}(f \circ \s)
+    \end{align}
+    dove $\frac{\partial}{\partial t} \in T_0\R$.
+\end{defn}
+\begin{prop}
+    ogni derivazione in $T_pM$ è il vettore velocità di qualche curva $\s : (-\e, \e) \longrightarrow M$.
+\end{prop}
+\begin{proof}
+    si vede immediatamente che data $\s : (-\e, \e) \longrightarrow M$ liscia, $\s'(0)$ è una derivazione su $\C^\infty_p(M)$. \\
+    Siano ora $v \in T_pM$ e $(U_\alpha, \vp_\alpha)$ una carta di $M$ tale che $p \in U_\alpha$, allora sappiamo che
+    \begin{align}
+        \left\{\left.\frac{\partial}{\partial x^\alpha_1}\right|_p, \dots, \left.\frac{\partial}{\partial x^\alpha_n}\right|_p\right\}
+    \end{align}
+    è una base di $T_pM$, pertanto
+    \begin{align}
+        v = \sum_{i = 1}^n v_i\left.\frac{\partial}{\partial x^\alpha_i}\right|_p
+    \end{align}
+    per opportuni $v_1, \dots, v_n \in \R$, allora
+    \begin{align}
+        v(\f) = \sum_{i = 1}^n v_i\left.\frac{\partial}{\partial x^\alpha_i}\right|_p(\f) = \sum_{i = 1}^n v_i \left(\left.\frac{\partial}{\partial x_i}\right|_{\vp(p)}\right)(\f \circ \vp^{-1}_\alpha)
+    \end{align}
+    per ogni $\f \in \C^\infty_p(M)$. \\
+    Mentre
+    \begin{align}
+        \s'(0)(\f) = \left.\frac{\partial}{\partial t}\right|_{t = 0}(\f \circ \s) &= \left.\frac{\partial}{\partial t}\right|_{t = 0}(\f \circ \vp^{-1}_\alpha \circ \vp_\alpha \circ \s) \\
+        &= \operatorname{grad}_{\vp_\alpha(\s(0))}(\f \circ \vp^{-1}_\alpha) \cdot \left.\frac{\partial}{\partial t}\right|_{t = 0}(\vp_\alpha \circ \s) \\
+        &= \sum_{i = 1}^n v_i\left.\frac{\partial}{\partial x_i}\right|_{\vp_\alpha(p)}(\f \circ \vp^{-1}_\alpha)
+    \end{align}
+    dove si è posto
+    \begin{align}
+        v_i = \s'(0)(\vp_\alpha) \cdot e_i
+    \end{align}
+    per ogni $i = 1, \dots, n$, con $e_i$ $i$-esimo elemento della base canonica di $\R^n$ (identificando $T_{\vp_\alpha(p)}\R^n$ con $\R^n$ stesso).
+\end{proof}
+
+\section{Esercizi}
+\gr{1.} sia $M$ una varietà differenziabile, $U \subset M$ un aperto e $p \in U \subset M$. Mostrare che $T_pU \cong T_pM$ canonicamente.
 
 
 \end{document}

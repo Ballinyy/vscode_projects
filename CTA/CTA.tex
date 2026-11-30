@@ -1,56 +1,48 @@
 \documentclass[oneside, 11pt]{amsbook}
 \linespread{1.1}
 
-\def\a{\alpha}
-\def\Id{\rm Id}
-%\UseRawInputEncoding
-\usepackage{graphics}
+% -------------------------------------------------------------
+% PACCHETTI FONDAMENTALI
+% -------------------------------------------------------------
+\usepackage[utf8]{inputenc}
 \usepackage[english, italian]{babel}
-\usepackage{amssymb,amsmath,amsfonts, mathrsfs, cancel, tikz, tikz-cd}
+\usepackage{amssymb, amsmath, amsfonts, amsthm, mathrsfs, amscd}
+\usepackage{cancel}
+\usepackage{tikz, tikz-cd}
 \usepackage{aliascnt}
 \usepackage{datetime}
-\usepackage{color}
+\usepackage{xcolor}
 \usepackage{ulem}
 \usepackage{lipsum}
-\usepackage{amsfonts}
-\usepackage[utf8]{inputenc}
 \usepackage{cite}
-\synctex=1
-\RequirePackage{amscd}
 \usepackage{marginnote}
-\newcommand{\margem}[1]{\marginpar{{\scriptsize {#1}}}}
-
-\RequirePackage{epic}
-\RequirePackage[all]{xy}
-\RequirePackage{url}
-\RequirePackage[shortlabels]{enumitem}
+\usepackage{epic}
+\usepackage[all]{xy}
+\usepackage{url}
+\usepackage[shortlabels]{enumitem}
 \usepackage{empheq}
-\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage{nomencl}
+\usepackage{bm}
+
+% Synctex abilitato
+\synctex=1
+
+% hyperref va caricato quasi per ultimo, seguito da cleveref e showkeys
 \usepackage{hyperref}
 \usepackage{cleveref}
-\usepackage[english]{babel}
+\usepackage{showkeys}
 
-%\newcommand{\margem}[1]{\marginpar{{\scriptsize {#1}}}}
-\usepackage[utf8]{inputenc}
-\usepackage{cite}
-%\usepackage{geometry}
-\synctex=1
-\RequirePackage{amscd}
-%\RequirePackage[dvips]{graphicx}
-\RequirePackage{epic}
-\RequirePackage{eepic}
-\RequirePackage[all]{xy}
-\RequirePackage{url}
-\RequirePackage[shortlabels]{enumitem}
-\usepackage{empheq}
-\usepackage{nomencl}
-\usepackage{epsfig}
-\usepackage{graphicx}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% macros %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% -------------------------------------------------------------
+% MACROS & OPERATORI
+% -------------------------------------------------------------
+\def\a{\alpha}
+\def\Id{\rm Id}
 
+\newcommand{\margem}[1]{\marginpar{{\scriptsize {#1}}}}
 \newcommand{\comment}[1]{}
 \renewcommand{\labelitemi}{$-$}   
-    \newcommand{\set}[1]{{\left\{#1\right\}}}
+\newcommand{\set}[1]{{\left\{#1\right\}}}
 \newcommand{\pa}[1]{{\left(#1\right)}}
 \newcommand{\sq}[1]{{\left[#1\right]}}
 \newcommand{\gen}[1]{{\left\langle #1\right\rangle}}
@@ -58,17 +50,25 @@
 \newcommand{\norm}[1]{{\left\|#1\right\|}}
 \newcommand{\res}[1]{\left.#1\right|} %restriction
 \newcommand{\normal}{\mathrm}
+
+% Insiemi e lettere calligrafiche (corrette le ricorsioni su A e C)
 \newcommand{\G}{\mathcal{G}}
 \newcommand{\A}{\mathcal{A}}
- \newcommand{\U}{\mathcal{U}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\U}{\mathcal{U}}
 \newcommand{\V}{\mathcal{V}}
+\newcommand{\W}{\mathcal{W}}
+
 \newcommand{\qpsys}{(q,p)=(q_1,\ldots,q_n,p_1,\ldots,p_n)}
 \newcommand{\T}{\mathbb{T}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
+\newcommand{\cC}{\mathbb{C}}
 \newcommand{\teta}{\theta}
-\newcommand{\eps}{\varepsilon}
+\newcommand{\vp}{\varphi}
+\newcommand{\p}{\phi}
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
 \newcommand{\sgn}{\operatorname{sgn}}
@@ -82,7 +82,10 @@
 \newcommand{\eqsys}[1]{{\left\{\begin{array}{ll}#1\end{array}\right.}}
 \newcommand{\conj}{h\circ R_{2\pi\alpha}\circ h^{-1}}
 \newcommand{\Ham}{\operatorname{Ham}}
-\newcommand{\h}{\operatorname{H}}
+\newcommand{\f}{\mathbf{f}}
+\newcommand{\g}{\mathbf{g}}
+\newcommand{\h}{\mathbf{h}}
+\renewcommand{\bf}{\mathbf}
 \newcommand{\average}[1]{\int_{\T^n}#1}
 \newcommand{\media}[1]{\int_\T #1}
 \newcommand{\uh}{u^{\text{H}}} % Hamiltonian u
@@ -92,16 +95,16 @@
 \newcommand{\Vhz}{\mathcal{V}^{\operatorname{Ham}}\oplus (-\eta r + \eta\Omega\,\base{r})}
 \newcommand{\Vhd}{\mathcal{V}^{\operatorname{Ham}}\oplus (-\eta (r + \Omega)\base{r})}
 \newcommand{\Uhd}{\mathcal{U}^{\operatorname{Ham}}\oplus (-\eta r\base{r})}
-\newcommand{\tensor}{\otimes}% prodotto tensore
+\newcommand{\tensor}{\otimes}
 \newcommand{\inderiv}[1]{#1'^{-1}}    
-\newcommand{\pull}[1]{#1^\ast} %pull back
-\newcommand{\push}[1]{#1_\ast}%push forward
-\newcommand{\base}[1]{{\frac{\partial}{\partial{#1}}}} %base campo vettoriale
+\newcommand{\pull}[1]{#1^\ast}
+\newcommand{\push}[1]{#1_\ast}
+\newcommand{\base}[1]{{\frac{\partial}{\partial{#1}}}}
 \newcommand{\elh}[1]{{\frac{\partial #1}{\partial q}-\frac{d}{dt}\frac{\partial #1}{\partial\dot{q}}}}
 \newcommand{\eli}[1]{{\frac{\partial #1}{\partial q_i}-\frac{d}{dt}\frac{\partial #1}{\partial\dot{q}_i}}}
 \newcommand{\ph}[1]{\frac{\partial H}{\partial #1}}
-\newcommand{\co}[1]{\textit{#1}}%corsivo
-\newcommand{\gr}[1]{\textbf{#1}}%grassetto
+\newcommand{\co}[1]{\textit{#1}}
+\newcommand{\gr}[1]{\textbf{#1}}
 \newcommand{\bla}[1]{\int_0^{{#1}}}
 \newcommand{\tl}[1]{\tilde{#1}}
 \newcommand{\blas}[1]{\int_{t_0}^{t_{#1}}}
@@ -110,11 +113,10 @@
 \newcommand{\Lip}{\operatorname{Lip}}
 \newcommand{\Gr}{\operatorname{Gr}}
 \newcommand{\heta}{{\eta}}
-%%%%%%%%%%%%%%%%%%%%%% fine macros %%%%%%
-% % % % % % % % % % % % % % % % % % % % %macromi % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+
+% Widetilde
 \newcommand{\wtd}{{\widetilde{d}}}
 \newcommand{\wtg}{{\widetilde{g}}}
-\newcommand{\g}{\gamma}
 \newcommand{\wth}{{\widetilde{h}}}
 \newcommand{\wtp}{{\widetilde{p}}}
 \newcommand{\wtq}{{\widetilde{q}}}
@@ -126,13 +128,12 @@
 \newcommand{\wty}{{\widetilde{y}}}
 \newcommand{\wtw}{{\widetilde{w}}}
 \newcommand{\new}{{\small{\mathtt{ New}}}}
-\newcommand{\yy}{{\mathcal Y}}%{{ \mbox{\Fontlukas Y}}}
+\newcommand{\yy}{{\mathcal Y}}
 \newcommand{\s}{{\sigma}}
-%\newcommand{\id}{{\rm Id}}
 \newcommand{\jj}{{\vec \jmath}}
 \newcommand{\ii}{{\vec \imath}}
 \newcommand{\li}{{\mathfrak h}}
-% widetilde uppercase letters
+
 \newcommand{\wtH}{\widetilde{H}}
 \newcommand{\wtK}{\widetilde{K}}
 \newcommand{\wtL}{{\widetilde L}}
@@ -151,11 +152,10 @@
 \def\wwcK{\widetilde{\widetilde{\cK}}}
 \def\norma#1{\left\|#1\right\|}
 \def\sleq{\preceq}
-%\newcommand{\ad}{{\rm ad}}
 \newcommand{\ccC}{{\mathscr{C}}}
 \newcommand{\ccL}{{\mathscr{L}}}
 \newcommand{\om}{{\omega}}
-% widetilde misc letters
+
 \newcommand{\wt}[1]{{\widetilde{#1}}}
 \newcommand{\wtomega}{\widetilde{\omega}}
 \newcommand{\wtpi}{{\widetilde{pi}}}
@@ -197,15 +197,13 @@
 \newcommand{\wtfU}{\widetilde{\mathfrak{U}}}
 \newcommand{\wtfS}{\widetilde{\mathfrak{S}}}
 \newcommand{\wtcM}{\widetilde{\mathcal M}}
-\def\U{{\mathcal U}}
 \newcommand{\fro}{{\mathfrak{r}}}
 \newcommand{\dd}{{\mathfrak{d}}}
-% widehat lowercase letters
+
+% Widehat
 \newcommand{\whb}{{\widehat b}}
 \newcommand{\whd}{{\widehat d}}
 \newcommand{\whu}{{\widehat u}}
-
-% widehat uppercase letters
 \newcommand{\whF}{{\widehat F}}
 \newcommand{\whG}{{\widehat G}}
 \newcommand{\whK}{{\widehat K}}
@@ -227,35 +225,23 @@
 \newcommand{\whXi}{{\widehat{\Xi}}}
 \newcommand{\wtwhXi}{\widetilde{\widehat{\Xi}}}
 \newcommand{\whOmega}{{\widehat \Omega}}
+\newcommand{\wh}{\widehat}
 
-
-% overline letters
+% Overline
 \newcommand{\oA}{{\overline{A}}}
 \newcommand{\oU}{{\overline{U}}}
 \newcommand{\oV}{{\overline{V}}}
 \newcommand{\Om}{\Omega}
 
-% the rest of these are shortcuts for standard text formats
-
-% blackboard bolds
-%\newcommand{\B}{{\mathbb B}}
-%\newcommand{\C}{{\mathbb C}}
-\newcommand{\D}{{\mathbb D}}
+% Blackboard & Calligraphic
 \newcommand{\E}{{\mathbb E}}
 \newcommand{\F}{{\mathbb F}}
-%\newcommand{\G}{{\mathbb G}}
 \newcommand{\K}{{\mathbb K}}
 \newcommand{\N}{{\mathbb N}}
 \newcommand{\Q}{{\mathbb Q}}
-%\newcommand{\R}{{\mathbb R}}
 \renewcommand{\S}{{\mathbb S}}
-%\newcommand{\T}{{\mathbb T}}
-%\newcommand{\Z}{{\mathbb Z}}
 
-% cal script letters
 \newcommand{\cA}{{\mathcal A}}
-\newcommand{\cB}{{\mathcal B}}
-\newcommand{\cC}{{\mathcal C}}
 \newcommand{\cD}{{\mathcal D}}
 \newcommand{\cE}{{\mathcal E}}
 \newcommand{\cF}{{\mathcal F}}
@@ -280,9 +266,7 @@
 \newcommand{\cY}{{\mathcal Y}}
 \newcommand{\cZ}{{\mathcal Z}}
 
-
-% fraktur letters
-
+% Fraktur
 \newcommand{\fA}{{\mathfrak{A}}}
 \newcommand{\fa}{{\mathfrak{a}}}
 \newcommand{\fB}{{\mathfrak{B}}}
@@ -315,7 +299,7 @@
 \newcommand{\fY}{{\mathfrak{Y}}}
 \newcommand{\fZ}{{\mathfrak{Z}}}
 
-%text letters
+% Teletype
 \newcommand{\ta}{{\mathtt{a}}}
 \newcommand{\tb}{{\mathtt{b}}}
 \newcommand{\tc}{{\mathtt{b}}}
@@ -323,14 +307,11 @@
 \newcommand{\te}{{\mathtt{e}}}
 \newcommand{\tf}{{\mathtt{f}}}
 \newcommand{\tg}{{\mathtt{g}}}
-
 \newcommand{\ti}{{\mathtt{i}}}
 \newcommand{\tj}{{\mathtt{j}}}
 \newcommand{\tk}{{\mathtt{d}}}
-%\newcommand{\tl}{{\mathtt{l}}}
 \newcommand{\tm}{{(\mathtt{m})}}
 \newcommand{\tn}{{\mathtt{n}}}
-
 \newcommand{\tA}{{\mathtt{A}}}
 \newcommand{\tB}{{\mathtt{B}}}
 \newcommand{\tC}{{\mathtt{C}}}
@@ -347,39 +328,12 @@
 \newcommand{\tO}{{\mathtt{O}}}
 \newcommand{\Tan}{{\cS_0}}
 
-
-%bold letters
-\newcommand{\ba}{{\bf a}}
-\newcommand{\bb}{{\bf b}}
-\newcommand{\bc}{{\bf c}}
-%\newcommand{\bd}{{\vec \bf 2}}
-\newcommand{\be}{{\bf e}}
-\newcommand{\bi}{{\bf i}}
-\newcommand{\bj}{{\bf j}}
-\newcommand{\bk}{{\bf k}}
-%\newcommand{\bm}{{\bf m}}
-\newcommand{\bn}{{\bf n}}
-\newcommand{\bu}{{\bf u}}
-\newcommand{\bw}{{\bf w}}
-\newcommand{\bv}{{\bf v}}
-\newcommand{\bz}{{\bf z}}
-\newcommand{\bN}{{\bf N}}
-\newcommand{\bM}{{\bf M}}
-%\usepackage{eufrak}
-\usepackage{bm}
-
-
-%wide check calligraphic letters
 \newcommand{\wccT}{{\widecheck{\cT}}}
-
-
-%greek letters
 \newcommand{\oo}{{\omega}}
 \newcommand{\al}{{\alpha}}
 \newcommand{\bt}{{\beta}}
 
-
-% differential operator
+% Differential operator & Sum
 \renewcommand{\d}{\partial}
 \newcommand{\dt}{\partial_t}
 \newcommand{\lap}{\Delta}
@@ -390,32 +344,19 @@
 \newcommand{\w}[1]{\mathtt{w}_{#1}}
 \newcommand{\ww}[1]{\mathtt{w}_{#1}\times \mathtt{w}_{#1}}
 
-% norms
-%\newcommand{\norm}[1]{\| #1 \|}
-%\newcommand{\abs}[1]{\left| #1 \right|}
 \newcommand{\0}{{(0)}}
-%\newcommand{\2}{{(2)}}
-%\newcommand{\1}{{(1)}}
 \newcommand{\3}{{(3)}}
-% braces
 \newcommand{\la}{\left\langle}
 \newcommand{\ra}{\right\rangle}
-
-% mix
-%\newcommand{\id}{\mathbbm{1}}
 \newcommand{\im}{{\rm i}}
 \newcommand{\jap}[1]{\langle #1 \rangle}
-\newcommand{\re}[1] {\mbox{\Fontlukas T}\!_{#1}}  % {{\mathfrak T}\!_{#1}}
 \newcommand{\und}[1]{\underline{#1}}
-%\newcommand{\be}{{\bf e}}
 \newcommand{\di}{{\rm d}}
 \newcommand{\e}{{\varepsilon}}
 \newcommand{\hh}{ h }
 
-
 \newcommand{\pix}{{\pi_x}}
 \newcommand{\piy}{{\pi_y}}
-%\newcommand{\gen}{\fg}
 \newcommand{\inv}{\partial_x^{-1}}
 \newcommand{\uno}{{\mathbb I}}
 \newcommand{\rdelta}{{\textcolor{red}{\delta}}}
@@ -428,11 +369,8 @@
 \newcommand{\fin}{{\rm fin}}
 \newcommand{\Fjs}{{F^{(j,\s)}}}
 \newcommand{\Fjsab}{{F^{(j,\s)}_{\al,\bt}}}
-%\newcommand{\bu}{{\vec{\bf 1}}}
-\newcommand{\bd}{{\vec{\bf 2}}}
-%\newcommand{\red}[1]{{\textcolor{red}{#1}}}
 \newcommand{\kam}{{\eta}}
-\newcommand{\bnorm}[1]{{|\mkern-6mu |\mkern-6mu | \,  #1 \,  |\mkern-6mu |\mkern-6mu |}  }
+\newcommand{\bnorm}[1]{{|\mkern-6mu |\mkern-6mu | \,  #1 \,  |\mkern-6mu |\mkern-6mu |}}
 
 \newcommand{\sQ}{{\mathscr{Q}}}
 \newcommand{\sH}{{\mathscr{H}}}
@@ -442,7 +380,7 @@
 \newcommand{\tw}{{\mathtt{w}}}
 \newcommand{\nnorm}[1]{{\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert #1 
     \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert}}
-\newcommand{\coef}[1]{#1_{m,\alpha,\beta}}    %%%%%%prima c'era il b invece dell m
+\newcommand{\coef}[1]{#1_{m,\alpha,\beta}}
 \newcommand{\coeffu}[1]{#1_{b^{1},\alpha^{1},\beta^{1}}}
 \newcommand{\coeffd}[1]{#1_{b^{2},\alpha^{2},\beta^{2}}}
 \newcommand{\bcoef}[1]{#1_{\alpha,\beta}}
@@ -460,7 +398,7 @@
 \newcommand{\buu}{{u^\bal}{\bar{u}^\bbt}}
 \newcommand{\buuu}{u^{\baluno}\bar{u}^{\bbtuno}}
 \newcommand{\buud}{u^{\baldue}\bar{u}^{\bbtdue}}
-\newcommand{\pon}{{{\Pi^{0,\mathcal{K}}}}} %%%%% prima era \cN ma ora con le nuove notazioni e la storia del Taylor è proprio K
+\newcommand{\pon}{{{\Pi^{0,\mathcal{K}}}}}
 \newcommand{\por}{{\Pi^{0,\mathcal{R}}}}
 \newcommand{\pd}{{\Pi^{-2}}}
 \newcommand{\ono}[1]{#1^{0,\mathcal{N}}}
@@ -477,41 +415,37 @@
 \newcommand{\bbtuno}{\bbt^{1}}
 \newcommand{\bbtdue}{\bbt^{2}}
 \newcommand{\Heta}{\cH_{r,s, \eta}}
-\newcommand{\peseta}{e^{\eta\abs{\pi(\al - \bt)}}} %%%%% peso del momento 
+\newcommand{\peseta}{e^{\eta\abs{\pi(\al - \bt)}}}
 \newcommand{\nore}[1]{\abs{#1}_{r,s,\eta}}
-\newcommand{\noreq}[1]{\abs{#1}_{r,s,\eta}^{(q,a,p,\dep)} } %%% norma s,r,eta
-\newcommand{\Lnor}[1]{\abs{#1}^{\rm Lip}}  %%% seminorma lipschitz
-\newcommand{\gnor}[1]{\abs{#1}^{\gamma}}  %%% norma gamma
-\newcommand{\Dom}[1]{\sum_{#1} \omega_{#1} \pa{\abs{u_{#1}}^2 - I_{#1}}}  %% D_omega con l'indice che voglio
-\newcommand{\azioj}[1]{\pa{\abs{u_{#1}}^2 - I_{#1}}} %%% coef azioni con indici 
-\newcommand{\azio}{\pa{\abs{u}^2 - I}} %% coeff azione
+\newcommand{\noreq}[1]{\abs{#1}_{r,s,\eta}^{(q,a,p,\dep)}}
+\newcommand{\Lnor}[1]{\abs{#1}^{\rm Lip}}
+\newcommand{\gnor}[1]{\abs{#1}^{\gamma}}
+\newcommand{\Dom}[1]{\sum_{#1} \omega_{#1} \pa{\abs{u_{#1}}^2 - I_{#1}}}
+\newcommand{\azioj}[1]{\pa{\abs{u_{#1}}^2 - I_{#1}}}
+\newcommand{\azio}{\pa{\abs{u}^2 - I}}
 \newcommand{\divisor}[1]{#1\cdot\pa{\bal - \bbt}}
 \newcommand{\zero}[1]{#1^{(0)}}
 \newcommand{\zeroR}[1]{#1^{(0,\cR)}}
 \newcommand{\zeroK}[1]{#1^{(0,\cK)}}
 \newcommand{\due}[1]{#1^{(-2)}}
 \newcommand{\buon}[1]{#1^{\ge 2}}
-\newcommand{\costa}{C e^{C(\teta,p){\pa{\frac{\sigma}{2}}}^{-3/\teta}}}  %% la costante del lemma eqz homologica
+\newcommand{\costa}{C e^{C(\teta,p){\pa{\frac{\sigma}{2}}}^{-3/\teta}}}
 \newcommand{\call}{\mathcal{L}}
 \newcommand{\esp}[2]{e^{\set{#1, #2}}}
 \newcommand{\red}[1]{\textcolor{red}{#1}}
 \newcommand{\hv}{\hat{v}}
 \newcommand{\hp}{\hat{\varphi}}
 \newcommand{\hu}{u^\eta}
-
 \newcommand{\blue}[1]{\textcolor{blue}{#1}}
-%%%%%%%%%%%%%%%%%%%%%% fine macros %%%%%%
+\newcommand{\To}{\operatorname{T}_0}
 
 
 % -------------------------------------------------------------
 % SPAZIATURE, DUE PUNTI E TEOREMI IN ITALIANO
 % -------------------------------------------------------------
-\usepackage{amsthm}
-
-% Stile enunciati: corsivo, intestazione grassetto con ":" e spaziatura verticale garantita
 \newtheoremstyle{colonplain}
   {\bigskipamount}% Spazio sopra l'ambiente
-  {\bigskipamount}% Spazio sotto l'ambiente (anche senza \begin{proof})
+  {\bigskipamount}% Spazio sotto l'ambiente
   {\itshape}% Testo corsivo
   {}% Rientro
   {\bfseries}% Intestazione grassetto
@@ -519,26 +453,24 @@
   { }% Spazio orizzontale
   {}%
 
-% Stile definizioni ed esempi: testo dritto con ":"
 \newtheoremstyle{colondefinition}
-  {\bigskipamount}% Spazio sopra
-  {\bigskipamount}% Spazio sotto
-  {\normalfont}% Testo dritto
-  {}% Rientro
-  {\bfseries}% Intestazione grassetto
-  {:}% Segno di punteggiatura
-  { }% Spazio orizzontale
+  {\bigskipamount}%
+  {\bigskipamount}%
+  {\normalfont}%
+  {}%
+  {\bfseries}%
+  {:}%
+  { }%
   {}%
 
-% Stile osservazioni: titolo corsivo con ":"
 \newtheoremstyle{colonremark}
-  {\medskipamount}% Spazio sopra
-  {\medskipamount}% Spazio sotto
-  {\normalfont}% Testo dritto
-  {}% Rientro
-  {\itshape}% Intestazione corsivo
-  {:}% Segno di punteggiatura
-  { }% Spazio orizzontale
+  {\medskipamount}%
+  {\medskipamount}%
+  {\normalfont}%
+  {}%
+  {\itshape}%
+  {:}%
+  { }%
   {}%
 
 \theoremstyle{colonplain}
@@ -548,7 +480,7 @@
 \newtheorem{cor}[thm]{Corollario}
 \newtheorem*{thm*}{Teorema}
 
-% Assegna esplicitamente i nomi per cleveref (dopo \usepackage{cleveref}):
+% Assegna esplicitamente i nomi per cleveref
 \crefname{lemma}{lemma}{lemmi}
 \Crefname{lemma}{Lemma}{Lemmi}
 
@@ -567,8 +499,8 @@
 \newtheorem{rmk}[thm]{Osservazione}
 \newtheorem*{rmk*}{Osservazione}
 
-% Correzione: "equation" è il contatore delle formule (non align)
 \numberwithin{equation}{chapter}
+\newcommand{\conv}{\operatorname{conv}}
 
 % Dimostrazione con "Dimostrazione:" in grassetto e spaziatura corretta
 \renewcommand{\proofname}{Dimostrazione}
@@ -583,7 +515,6 @@
 }
 \makeatother
 
-\newcommand{\To}{\operatorname{T}_0}
 \usepackage{showkeys}
 %%%%%%%%%%
 %
@@ -591,7 +522,140 @@
 \date{\today}
 \author{Alessandro Ballini}
 
+
+\title{Note di CTA}
+
+\maketitle
+\tableofcontents
+
+
 \chapter{Simplessi e complessi simpliciali}
+\section{Complessi geometrici}
+\begin{defn}
+    siano $p_0, \dots, p_k \in \R^n$, chiamiamo \co{inviluppo affine} dei punti $p_0, \dots, p_k$ l'insieme
+    \begin{align}
+        [p_0, \dots, p_k] := \left\{t_0p_0 + \dots + t_kp_k : t_0, \dots, t_k \in \R, \sum_{i = 0}^k t_i = 1\right\}
+    \end{align}
+    Diciamo che $p_0, \dots, p_k$ sono \co{affinamente indipendenti} se per ogni $i = 0, \dots, k$ si ha
+    \begin{align}
+        p_i \not\in [p_0, \dots, \wh{p}_i, \dots, p_k]
+    \end{align}
+    dove usiamo il simbolo $\wh{p}_i$ per indicare che tale elemento è stato omesso.
+\end{defn}
+\begin{lemma}
+    $p_0, \dots, p_k \in \R^n$ sono affinamente indipendenti se e solo se $\{p_0 - p_i\}_{i = 1, \dots, k}$ è un insieme di vettori linearmente indipendenti.
+\end{lemma}\label{AffInd&LinInd}
+\begin{proof}
+    $(\rightarrow)$ siano $p_0, \dots, p_k \in \R^n$ affinamente indipendenti e supponiamo che per qualche $i = 1, \dots, k$ si abbia
+    \begin{align}
+        p_0 - p_i = \sum_{0 < j \neq i} \lambda_j(p_0 - p_j)
+    \end{align}
+    Allora
+    \begin{align}
+        \left(1 - \sum_{0 < j \neq i} \lambda_j\right)p_0 = p_i - \sum_{0 < j \neq i} \lambda_jp_j 
+    \end{align}
+    ovvero
+    \begin{align}
+        p_0 = \sum_{s = 1}^k t_sp_s
+    \end{align}
+    con
+    \begin{align}
+        t_s = \begin{cases}
+            \frac{1}{1 - \sum_{0 < j \neq i} \lambda_j} \qquad &s = i \\
+            -\frac{\lambda_s}{1 - \sum_{0 < j \neq i} \lambda_j} \qquad &s \neq i
+        \end{cases}
+    \end{align}
+    In particolare si vede immediatamente che
+    \begin{align}
+        \sum_{s = 1}^k t_s = 1
+    \end{align}
+    Quindi $p_0 \in [p_1, \dots, p_k]$, ma per ipotesi $p_0, \dots, p_k$ sono affinamente indipendenti, quindi si ottiene un assurdo. \\
+    $(\leftarrow)$ Sia $\{p_0 - p_i\}_{i = 1, \dots, k}$ un insieme di vettori linearmente indipendenti, questo significa che
+    \begin{align}
+        \sum_{i = 1}^k \mu_i(p_0 - p_i) = 0 \iff \mu_i = 0
+    \end{align}
+    per ogni $i = 1, \dots, k$. Supponiamo che esiste $j = 1, \dots, k$ tale che $p_j \in [p_0, \dots, \wh{p}_j, \dots, p_k]$, allora
+    \begin{align}
+        p_j = \sum_{s \neq j} t_sp_s \qquad \sum_{s \neq j}t_s = 1
+    \end{align}
+    Quindi segue immediatamente che
+    \begin{align}
+        p_0 - p_j = \left(\sum_{s \neq j}t_sp_0\right) - p_j = \sum_{s \neq j}t_s(p_0 - p_s)
+    \end{align}
+    che è un assurdo.
+\end{proof}
+\begin{defn}
+    dati $p_0, \dots, p_k \in \R^n$ chiamiamo \co{inviluppo convesso} l'insieme
+    \begin{align}
+        \operatorname{conv}(p_0, \dots, p_k) := \left\{t_0p_0 + \dots + t_kp_k : t_0, \dots, t_k \geq 0, \sum_{i = 0}^k t_i = 1\right\}
+    \end{align}
+    L'invuiluppo convesso di $k + 1$ punti affinamente indipendenti è detto $k$-\co{simplesso} (o simplesso di dimensione $k$). \\
+    Ogni punto di $\conv(p_0, \dots, p_k)$ si scrive unicamente come combinazione lineare convessa di $p_0, \dots, p_k$. La $k + 1$-tupla $(t_0, \dots, t_k)$ rappresenta le \co{coordinate baricentriche}. Fissati
+    \begin{align}
+      t_i = \frac{1}{k + 1}
+    \end{align}
+    per ogni $i = 0, \dots, k$, chiamiamo
+    \begin{align}
+      p = \sum_{i = 0}^k t_ip_i
+    \end{align}
+    \co{baricentro del simplesso}.
+\end{defn}
+\begin{lemma}
+    siano $p_0, \dots, p_k \in \R^n$ affinamente indipendenti e $0 \leq i_0 < \dots < i_q \leq k$, allora
+    \begin{align}
+        \conv(p_{i_0}, \dots, p_{i_q})
+    \end{align}
+    è un $q$-simplesso.
+\end{lemma}
+\begin{proof}
+    è sufficiente mostrare che $p_{i_0}, \dots, p_{i_q}$ sono affinamente indipendenti. Dal lemma \ref{AffInd&LinInd} sappiamo che $\{p_0 - p_i\}_{i = 1, \dots, k}$ è un insieme di vettori linearmente indipendenti, pertanto anche un qualsiasi sottoinsieme $\{p_0 - p_{i_s}\}_{s = 1, \dots, q} \subset \{p_0 - p_i\}_{i = 1, \dots, k}$ è un insieme di vettori linearmente indipendenti, quindi la tesi segue immediatamente.
+\end{proof}
+\begin{rmk}
+    un punto $p \in \conv{p_0, \dots, p_k}$ soddisfa $p \in \conv(p_{i_0}, \dots, p_{i_q})$ se e solo se 
+    \begin{align}
+      p = \sum_{i = 1}^k t_ip_i
+    \end{align}
+    con $t_i = 0$ se $i \neq i_1, \dots, i_q$.
+\end{rmk}
+\begin{rmk}
+    Le facce di dimensione $q$ di un $k$-simplesso sono
+    \begin{align}
+        \binom{k + 1}{q + 1}
+    \end{align}
+    In particolare le facce di dimensione $k - 1$ sono
+    \begin{align}
+      \binom{k + 1}{k} = \frac{(k + 1)!}{k!} = k + 1
+    \end{align}
+\end{rmk}
+\begin{defn}
+    un \co{complesso simpliciale geometrico} $K$ in $\R^n$ è una famiglia finita di simplessi $K = (\s)_\s$ che soddisfa: \\
+    \gr{1.} se $\s \in K$ allora anche le sue facce sono in $K$. \\
+    \gr{2.} se $\s, \tau \in K$ allora $\s \cap \tau \in K$ ed è una faccia in comune o $\s \cap \tau = \emptyset$. \\
+    Poniamo $\dim K = \max_{\s \in K} \dim \s$.
+\end{defn}
+\begin{ex}
+    $K$ composto da un simplesso e da tutte le sue facce è un complesso simpliciale. Analogamente $K$ composto da tutte le facce proprie di un simplesso (ovvero omettendo il simplesso stesso) è un complesso simpliciale.
+\end{ex}
+
+\section{Complessi astratti}
+Possiamo dare una definizione più astratta di complesso simpliciale, senza dover far riferimento a involuzioni convesse e spazi euclidei.
+\begin{defn}
+    un \co{complesso simpliciale astratto} è una coppia $(V, A)$ dove $V$ è un insieme di \co{vertici}
+    \begin{align}
+        V = \{v_0, \dots, v_k\}
+    \end{align}
+    mentre $A = (\s)_\s$ è un sottoinsieme dell'insieme delle parti di $V$ che soddisfa: \\
+    \gr{1.} se $\s \in A$ e $\tau \subset \s$ allora $\tau \in A$. \\
+    \gr{2.} $\{v_i\} \in A$ per ogni $i = 1, \dots, k$. \\
+    Poniamo $\dim (V, A) = \max_{\s \in A} |\s| - 1$.
+\end{defn}
+\begin{prop}\label{GeomReal}
+    dato $(V, A)$ complesso simpliciale astratto di dimensione $k$, esiste $K$ complesso simpliciale in $\R^{2k + 2}$ che realizza $(A, V)$, ovvero esiste $\phi : V \longrightarrow \R^{2k + 2}$ che mappa i vertici in punti affinamente indipendenti.
+\end{prop}
+\begin{proof}
+    $p_0, \dots, p_k \in \R^n$ sono detti in \co{posizione generale} se ogni sottoinsieme composto al più da $n + 1$ vettori è un insieme di vettori affinamente indipendenti. \\
+    In $\R^n$ è possibile trovare insiemi composti da al più $n + 1$ vettori affinamente indipendenti, posti i primi $n + 1$ prendendo l'origine $0$ e gli elementi della base canonica $\{e_1, \dots, e_n\}$, è sufficiente mappare il successivo vettore nel complementare dell'inviluppo affine di ogni sottoinsieme composto da $n$ punti
+\end{proof}
 
 
 \end{document}
