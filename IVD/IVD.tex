@@ -201,6 +201,7 @@
 \newcommand{\dd}{{\mathfrak{d}}}
 
 % Widehat
+\newcommand{\wh}{\widehat}
 \newcommand{\whb}{{\widehat b}}
 \newcommand{\whd}{{\widehat d}}
 \newcommand{\whu}{{\widehat u}}
@@ -1365,15 +1366,240 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
         &= \operatorname{grad}_{\vp_\alpha(\s(0))}(\f \circ \vp^{-1}_\alpha) \cdot \left.\frac{\partial}{\partial t}\right|_{t = 0}(\vp_\alpha \circ \s) \\
         &= \sum_{i = 1}^n v_i\left.\frac{\partial}{\partial x_i}\right|_{\vp_\alpha(p)}(\f \circ \vp^{-1}_\alpha)
     \end{align}
-    dove si è posto
+    dove si è scelto $\s$ tale che
     \begin{align}
         v_i = \s'(0)(\vp_\alpha) \cdot e_i
     \end{align}
-    per ogni $i = 1, \dots, n$, con $e_i$ $i$-esimo elemento della base canonica di $\R^n$ (identificando $T_{\vp_\alpha(p)}\R^n$ con $\R^n$ stesso).
+    per ogni $i = 1, \dots, n$, con $e_i$ $i$-esimo elemento della base canonica di $\R^n$ (identificando $T_{\vp_\alpha(p)}\R^n$ con $\R^n$ stesso). Osserviamo che è sempre possibile trovare una tale curva $\s$, infatti poniamo
+    \begin{align}
+        \s : t \in (-\e, \e) \mapsto \vp^{-1}_\alpha(\vp_\alpha(p) + tv)
+    \end{align}
+    Notiamo che $\s(0) = p$, mentre
+    \begin{align}
+        \left.\frac{\partial}{\partial t}\right|_{t = 0}(\vp_\alpha \circ \s) = \left.\frac{\partial}{\partial t}\right|_{t = 0}(\vp_\alpha(p) + tv) = v
+    \end{align}
 \end{proof}
 
 \section{Esercizi}
 \gr{1.} sia $M$ una varietà differenziabile, $U \subset M$ un aperto e $p \in U \subset M$. Mostrare che $T_pU \cong T_pM$ canonicamente.
+
+\chapter{Fibrati vettoriali}
+\begin{defn}
+    sia $M$ una varietà differenziabile, un \co{fibrato vettoriale di rango} $r$ su $M$ è una coppia $(E, \pi)$, dove $E$ è una varietà differenziabile, detto \co{spazio totale del fibrato}, e $\pi : E \longrightarrow M$ è una mappa liscia suriettiva, tale che: \\
+    \gr{1.} $E_p := \pi^{-1}(p)$ ha struttura di spazio vettoriale reale di dimensione $r$ per ogni $p \in M$. \\
+    \gr{2.} per ogni $p \in M$ esiste un intorno aperto $U \subset M$ di $p$,
+    detto \co{aperto banalizzante}, e un diffeomorfismo
+    \begin{align}
+        \chi : \pi^{-1}(U) \longrightarrow U \times \R^r
+    \end{align}
+    detto \co{banalizzazione locale}, tale che $\pi_1 \circ \chi = \pi$, dove $\pi_1$ è la proiezione sulla prima coordinata
+    \begin{align}
+        \pi_1 : (p, v) \in U \times \R^r \mapsto q \in U
+    \end{align}
+    Infine la mappa
+    \begin{align}
+        \chi|_{E_p} : E_p \longrightarrow \{p\} \times \R^r \cong \R^r
+    \end{align}
+    è un isomorfismo di spazi vettoriali.
+\end{defn}
+\begin{ex}[Fibrato banale]
+    sia $M$ una varietà differenziabile, allora la coppia $(E, \pi)$ con $E = M \times \R$ e $\pi$ la proiezione sulla prima coordinata
+    \begin{align}
+        \pi : (p, v) \in M \times \R^r \mapsto p \in M
+    \end{align}
+    è un fibrato vettoriale, detto \co{fibrato banale}, con $\chi = \id$ su ogni aperto $U$ di $M$. \\
+\end{ex}
+\begin{ex}
+    consideriamo $S^1 \subset \R^2$, il \co{nastro di Moebius} è un fibrato vettoriale non banale di $S_1$.
+\end{ex}
+\begin{rmk}\label{PropBanLocali}
+    sia $M$ una varietà differenziabile, $(E, \pi)$ un fibrato vettoriale di rango $r$ e $(U_\alpha)_\alpha$ un ricoprimento aperto di aperti banalizzanti di $M$. Allora per ogni $\alpha$ esiste $\chi_\alpha : \pi^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r$ diffeomorfismo tale che $\pi_1 \circ \chi_\alpha = \pi$ e $\chi_\alpha|_{E_p} : E_p \longrightarrow \{p\} \times \R^r$ è un isomorfismo di spazi vettoriali. \\
+    Supponiamo che $U_\alpha \cap U_\beta \neq \emptyset$, allora si ha che
+    \begin{align}
+        \chi_\alpha \circ \chi_\beta^{-1} : (U_\alpha \cap U_\beta) \times \R^r \longrightarrow (U_\alpha \cap U_\beta) \times \R^r
+    \end{align}
+    è della forma
+    \begin{align}
+        \chi_\alpha \circ \chi^{-1}_\beta : (p, v) \mapsto (p, g_{\alpha\beta}(p)v)
+    \end{align}
+    dove $g_{\alpha\beta}(p) \in GL_r(\R)$ per ogni $p \in U_\alpha \cap U_\beta$. Infatti per ipotesi si ha che
+    \begin{align}
+        \pi_1 \circ (\chi_\alpha \circ \chi^{-1}_\beta) = (\pi_1 \circ \chi_\alpha) \circ (\chi^{-1}_\beta) = \pi \circ \chi^{-1}_\beta = \pi_1
+    \end{align}
+    Pertanto $\chi_\alpha \circ \chi^{-1}_\beta$ lascia invariata la prima coordinata. Infine, dato che sia $\chi_\alpha|_{E_p}$ che $\chi_\beta|_{E_p}$ sono isomorfismi di spazi lineare, deve valere che puntalmente (ovvero per ogni $p \in U_\alpha \cap U_\beta$) la seconda coordinata trasformi con una matrice invertibile $g_{\alpha\beta}(p)$.
+\end{rmk}
+\begin{lemma}\label{CostrVarDiff}
+    sia $M$ un insieme e $(U_\alpha)_\alpha$ una famiglia di sottinsiemi di $M$. Supponiamo che per ogni $\alpha$ esiste
+    \begin{align}
+        \vp_\alpha : U_\alpha \longrightarrow \vp_\alpha(U_\alpha) \subset \R^r
+    \end{align}
+    biezione tale che: \\
+    \gr{1.} per ogni $\alpha$ si ha che $\vp_\alpha(U_\alpha) \subset \R^r$ è un aperto. \\
+    \gr{2.} per ogni $\alpha, \beta$ tali che $U_\alpha \cap U_\beta \neq 0$ si ha che $\vp_\alpha(U_\alpha \cap U_\beta)$ e $\vp_\beta(U_\alpha \cap U_\beta)$ sono aperti di $\R^r$. \\
+    \gr{3.} se $U_\alpha \cap U_\beta \neq \emptyset$ si ha che
+    \begin{align}
+        \vp_\alpha \circ \vp^{-1}_\beta : \vp_\beta(U_\alpha \cap U_\beta) \longrightarrow \vp_\alpha(U_\alpha \cap U_\beta)
+    \end{align}
+    è un diffeomorfismo. \\
+    \gr{4.} esiste una sottofamiglia $(U_{\alpha_n})_{n \in \N}$ che ricopre $M$. \\
+    \gr{5.} per ogni $p, q \in M$ tali che $p \neq q$ si ha che $p, q \in U_\alpha$ per qualche $\alpha$ oppure $p \in U_\alpha$ e $q \in U_\beta$ e $U_\alpha \cap U_\beta = \emptyset$. \\
+    Allora $M$ ammette struttura di varietà differenziabile con $\{(U_\alpha, \vp_\alpha)\}_\alpha$ atlante.
+\end{lemma}
+\begin{proof}
+    definiamo la topologia su $M$ prendendo come base
+    \begin{align}
+        \B = \{\vp^{-1}_\alpha(V) : V \subset \R^r \text{ aperto}\}
+    \end{align}
+    in modo da rendere $\vp_\alpha : U_\alpha \longrightarrow \vp_\alpha(U_\alpha)$ un omeomorfismo per ogni $\alpha$ e $(U_\alpha)_\alpha$ un ricoprimento aperto di $M$ (come spazio topologico). \\
+    Mostriamo che $\B$ soddisfa le proprietà necessarie per essere la base di una topologia $\tau$ su $M$, ovvero mostriamo che $\vp^{-1}_\alpha(V) \cap \vp^{-1}_\beta(W)$ è un aperto per ogni $\alpha, \beta$ e ogni $V \subset \vp_\alpha(U_\alpha)$ e $W \subset \vp_\beta(U_\beta)$ aperti. In particolare si ha
+    \begin{align}
+        \vp^{-1}_\alpha(V) \cap \vp^{-1}_\beta(W) = \vp^{-1}_\alpha(V \cap \vp_\alpha \circ \vp^{-1}_\beta(W \cap \vp_\beta(U_\alpha \cap U_\beta)))
+    \end{align}
+    dove $\vp_\beta(U_\alpha \cap U_\beta)$ è un aperto per ipotesi, $\vp_\alpha \circ \vp^{-1}_\beta(W \cap \vp_\beta(U_\alpha \cap U_\beta))$ è un aperto, dato che $\vp_\alpha \circ \vp^{-1}_\beta$ è un diffeomorfismo per ipotesi e infine l'intero membro di destra è un aperto per come abbiamo costruito la base $B$. \\
+    Concludiamo che con questa topologia $M$ ha struttura di varietà differenziabile con atlante $\{(U_\alpha, \vp_\alpha)\}_\alpha$.
+\end{proof}
+\begin{lemma}\label{TrasfCompDiStruttLin}
+    siano $(V_\alpha)_\alpha$ una famiglia di $\K$-spazi vettoriali, $S$ un insieme e supponiamo che per ogni $\alpha$ esiste
+    \begin{align}
+        b_\alpha : S \longrightarrow V_\alpha
+    \end{align}
+    biezione tale che
+    \begin{align}
+        b_\alpha \circ b^{-1}_\beta : V_\beta \longrightarrow V_\alpha
+    \end{align}
+    è un isomorfismo di spazi vettoriali per ogni $\alpha, \beta$. Allora esiste unica struttura di spazio vettoriale su $S$ tale che $b_\alpha$ è un isomorfismo di spazi vettoriali per ogni $\alpha$.
+\end{lemma}
+\begin{proof}
+    definiamo le operazioni su $S$ grazie alla struttura di spazio vettoriale su $V_\alpha$ e alla biezione $b_\alpha$. \\
+    Dati $s_1, s_2 \in S$, poniamo
+    \begin{align}
+        s_1 + s_2 := b^{-1}_\alpha(b_\alpha(s_1) + b_\alpha(s_2))
+    \end{align}
+    Dato $s \in S$ e $\lambda \in \K$, poniamo
+    \begin{align}
+        \lambda s := b^{-1}_\alpha(\lambda b_\alpha(s))
+    \end{align}
+    La struttura definita su $S$ da $b_\alpha$ è isomorfa alla struttura su $V_\alpha$, pertanto le definizioni non dipendono dalla scelta dell'indice a meno di isomorfismi tra spazi vettoriali ($b_\alpha \circ b^{-1}_\beta$ isomorfismo per ipotesi)
+\end{proof}
+\begin{prop}\label{CostrFibr}
+    siano $M$ una varietà differenziabile, $E$ un insieme, $\pi : E \longrightarrow M$ una mappa suriettiva, $(U_\alpha)_\alpha$ un ricoprimento aperto di $M$ e $(\chi_\alpha)_\alpha$ una famiglia di mappe biettive
+    \begin{align}
+        \chi_\alpha : \pi^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r
+    \end{align}
+    tali che: \\
+    \gr{1.} $\pi_1 \circ \chi_\alpha = \pi$ per ogni $\alpha$ (dove $\pi_1$ è sempre la proiezione sulla prima coordinata). \\
+    \gr{2.} per ogni $\alpha, \beta$ tali che $U_\alpha \cap U_\beta \neq \emptyset$ esiste $g_{\alpha\beta} : U_\alpha \cap U_\beta \longrightarrow GL_r(\R)$ mappa liscia tale che
+    \begin{align}
+        \chi_\alpha \circ \chi^{-1}_\beta : (p, v) \in (U_\alpha \cap U_\beta) \times \R^r \mapsto (p, g_{\alpha\beta}(p)v) \in (U_\alpha \cap U_\beta) \times \R^r
+    \end{align}
+    Allora $E$ ammette unica struttra di fibrato vettoriale di rango $r$ su $M$ con $\{(U_\alpha, \chi_\alpha)\}_\alpha$ banalizzazioni locali.
+\end{prop}
+\begin{proof}
+    sia $p \in M$ e poniamo $E_p := \pi^{-1}(p)$. Consideriamo un aperto $U_\alpha$ tale che $p \in U_\alpha$, allora per il lemma \ref{TrasfCompDiStruttLin} esiste unica struttura di spazio vettoriale reale su $E_p$ (costruita grazie alla biezione $\chi_\alpha|_{E_p}$). \\
+    Costruiamo ora la struttura di varietà differenziabile su $E$. Sia $p \in U_\alpha$ e sia $(V, \vp)$ una carta di $M$ tale che $p \in V$, possiamo supporre che $V \subset U_\alpha$ (a meno di restringere la carta). Definiamo
+    \begin{align}
+        \wt{\vp} : \pi^{-1}(V) \mapsto \vp(V) \times \R^r
+    \end{align}
+    come
+    \begin{align}
+        \wt{\vp} = (\vp \times \id_{\R^r}) \circ \chi_\alpha|_{\pi^{-1}(V)}
+    \end{align}
+    dove
+    \begin{align}
+        \vp \times \id_{\R^r} : (q, x) \in V \times \R^r \mapsto (\vp(q), x) \in \vp(V) \times \R^r
+    \end{align}
+    Si vede immediatamente che $\wt{\vp}$ soddisfa le ipotesi del lemma \ref{CostrVarDiff}. \\
+    Mostriamo che $\chi_\alpha : \pi^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r$ è un diffeomorfismo. Sia $(\pi^{-1}(V), \wt{\vp})$ come prima e come carta di $U_\alpha \times \R^r$ prendiamo $(V \times \R^r, \vp \times \id_{\R^r})$, allora si ha che
+    \begin{align}
+        (\vp \times \id_{\R^r}) \circ \chi_\alpha|_{V} \circ \wt{\vp}^{-1} = \id_{\vp(V) \times \R^r}
+    \end{align}
+    pertanto è liscia.
+\end{proof}
+\begin{defn}\label{MorfDiFibrati}
+    siano $(E_1, \pi_1), (E_2, \pi_2)$ fibrati vettoriali delle varietà differenziabili $M_1, M_2$ rispettivamente. Un \co{morfismo di fibrati} è una coppia di mappe $(L, F)$ lisce
+    \begin{align}
+        L : E_1 \longrightarrow E_2 \qquad F : M_1 \longrightarrow M_2
+    \end{align}
+    tali che: \\
+    \gr{1.} $\pi_2 \circ L = F \circ \pi_1$, quindi $L(E_{1, p}) \subset E_{2, F(p)}$. \\
+    \gr{2.} $L|_{E_{1, p}} : E_{1, p} \longrightarrow E_{2, F(p)}$ è un omomorfismo di spazi vettoriali. \\
+    In particolare se $L$ e $F$ sono diffeomorfismi, $(L, F)$ è detto \co{isomorfismo di fibrati vettoriali}.
+\end{defn}
+\begin{rmk}\label{PropDiCociclo}
+    consideriamo una famiglia di mappe $(g_{\alpha\beta})_{\alpha, \beta}$ come in \ref{PropBanLocali}, notiamo che: \\
+    \gr{1.} $g_{\alpha\alpha}(p) = \id_{\R^r}$ per ogni $p \in U_\alpha$. \\
+    \gr{2.} $g_{\alpha\beta}(p) = g_{\beta\alpha}(p)^{-1}$ per ogni $p \in U_\alpha \cap U_\beta$ (inversa puntuale in $GL_r(\R)$). \\
+    \gr{3.} $g_{\alpha\beta}(p)g_{\beta\gamma}(p) = g_{\alpha\gamma}(p)$ per ogni $p \in U_\alpha \cap U_\gamma \cap U_\beta$. 
+\end{rmk}
+\begin{prop}\label{CostrFibrConFzTrns}
+    siano $M$ una varietà differenziabile, $(U_\alpha)_\alpha$ un ricoprimento di aperto e $g_{\alpha\beta} : U_\alpha \cap U_\beta \longrightarrow GL_r(\R)$ che soddisfa le \co{proprietà di cociclo} \eqref{PropDiCociclo}. Allora esiste unico, a meno di isomorfismi, fibrato vettoriale $(E, \pi)$ tale che $(U_\alpha)_\alpha$ è un ricoprimento di aperti banalizzanti e $(g_{\alpha\beta})_{\alpha, \beta}$ sono le funzioni di transizioni associate alle banalizzazioni locali $(\chi_\alpha)_\alpha$.
+\end{prop}
+\begin{proof}
+    poniamo
+    \begin{align}
+        X := \bigsqcup_\alpha (U_\alpha \times \R^r)
+    \end{align}
+    Dati $(p, v) \in U_\alpha \times \R^r$ e $(q, w) \in U_\beta \times \R^r$, diciamo che $(p, v) \sim (q, w)$ se e solo se $p = q$ e esiste $g_{\alpha\beta}$ tale che $v = g_{\alpha\beta}(p)w$. Dato che $(g_{\alpha\beta})_{\alpha, \beta}$ soddisfano le proprietà di cociclo, si ha che $\sim$ è una relazione di equivalenza, quindi è ben definito $E := X / \sim$ e la proiezione
+    \begin{align}
+        \pi : E \longrightarrow M \qquad \pi : [(p, v)] \mapsto p
+    \end{align}
+    dato che se $[(p, v)] = [(q, w)]$ si ha $p = q$. \\
+    Costruiamo le banalizzazioni locali, per ogni $\alpha$ poniamo
+    \begin{align}
+        h_\alpha : U_\alpha \times \R^r \longrightarrow \pi^{-1}(U_\alpha) \subset E \qquad h_\alpha : (p, v) \mapsto [(p, v)]
+    \end{align}
+    In particolare $h_\alpha$ è una biezione, infatti se $[(p, v)] = [(q, w)]$ in $U_\alpha$ implica che $p = q$ e $v = g_{\alpha\alpha}(p)w = w$. Allora definiamo la banalizzazione locale $\chi_\alpha := h^{-1}_\alpha$. \\
+    Osserviamo che
+    \begin{align}
+        \chi_\alpha \circ \chi^{-1}_\beta : (p, v) \in (U_\alpha \cap U_\beta) \times \R^r \mapsto (p, g_{\alpha\beta}(p)v) \in (U_\alpha \cap U_\beta) \times \R^r
+    \end{align}
+    Pertanto, per la proposizione \ref{CostrFibr}, esiste unica struttura di fibrato vettoriale su $(E, \pi)$.
+\end{proof}
+\begin{ex}\label{FibrMoebius}
+    costruiamo un fibrato vettoriale di rango $1$ non banale su $S^1$. Poniamo
+    \begin{align}
+        U_1 = S^1 \setminus \{(1, 0)\} \qquad U_2 = S^1 \setminus \{(0, 1)\}
+    \end{align}
+    e
+    \begin{align}
+        V_1 = S^1 \cap \{y > 0\} \qquad V_2 = S^2 \cap \{y < 0\}
+    \end{align}
+    Definiamo le funzioni di transizione
+    \begin{align}
+        g_{12}(p) = \begin{cases}
+            1 \qquad &p \in V_1 \\
+            -1 \qquad &p \in V_2
+        \end{cases}
+    \end{align}
+    Notiamo che le funzioni di transizione sono lisce sulle componenti connesse, dato che sono costanti su di esse, inoltre soddisfano le ipotesi di cociclo, pertanto per la proposizione \ref{CostrFibrConFzTrns} esiste unica struttura di fibrato vettoriale con tali funzioni di transizione, il nastro di Moebius.
+\end{ex}
+\begin{prop}
+    siano $M$ una varietà differenziabile, $(E, \pi), (\wh{E}, \wh{\pi})$ fibrati vettoriali su $M$, $(U_\alpha)_\alpha$ un ricoprimento di aperti banalizzanti sia per $(E, \pi)$ che per $(\wh{E}, \wh{\pi})$ e $g_{\alpha\beta}, \wh{g}_{\alpha\beta}$ rispettivamente le loro funzioni di transizione. Allora $(E, \pi)$ e $(\wh{E}, \wh{\pi})$ sono isomorfi se e solo se per ogni $\alpha$ esiste
+    \begin{align}
+        \s_\alpha : U_\alpha \longrightarrow GL_r(\R)
+    \end{align}
+    liscia tale che se $U_\alpha \cap U_\beta \neq \emptyset$ si ha
+    \begin{align}
+        \s_\beta(p) = \wh{g}_{\beta\alpha}(p)\s_{\alpha}(p)g_{\alpha\beta}(p)
+    \end{align}
+    per ogni $p \in U_\alpha \cap U_\beta$.
+\end{prop}
+ \section{Esercizi}
+ \gr{1.} Dimostrare che il fibrato di Moebius su $S^1$ non è isomorfo al fibrato banale.
+
+ \chapter{Fibrato tangente e cotangente}
+ (...)
+
+\chapter{Campi vettoriali}
+\begin{defn}\label{SezLisce}
+    siano $M$ una varietà differenziabile e $(E, \pi)$ un fibrato vettoriale su $M$. Una \co{sezione liscia} di $E$ è una mappa liscia $s : M \longrightarrow E$ tale che $\pi \circ s = \id_M$, ovvero per ogni $p \in M$ si ha che $s(p) \in E_p$.
+\end{defn}
+\begin{defn}
+    sia $M$ una varietà differenziabile, un \co{campo vettoriale} su $M$ è una sezione lisce del fibrato tangente $X : M \longrightarrow TM$.
+\end{defn}
+
+\section{Esercizi}
+\gr{1.} sia $M$ una varietà differenziabile, lo spazio delle sezioni lisce del fibrato banale di rango $r$ di $M$ è canonicamente isomorfo a $\C^\infty(M)$.
 
 
 \end{document}
