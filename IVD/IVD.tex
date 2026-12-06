@@ -1584,19 +1584,301 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
     \end{align}
     per ogni $p \in U_\alpha \cap U_\beta$.
 \end{prop}
- \section{Esercizi}
- \gr{1.} Dimostrare che il fibrato di Moebius su $S^1$ non è isomorfo al fibrato banale.
+\begin{proof}
+    $(\rightarrow)$ sia $L : E \longrightarrow \wh{E}$ un isomorfismo di fibrati, per definizione $\wh{\pi} \circ L = \pi$ e 
+    \begin{align}
+        L|_{E_p} : E_p \longrightarrow \wh{E}_p
+    \end{align}
+    è un isomorfismo di spazi vettoriali. Per ogni $\alpha$ abbiamo le banalizzazioni locali
+    \begin{align}
+        \chi_\alpha : \pi^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r \qquad \wh{\chi}_\alpha : \wh{\pi}^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r
+    \end{align}
+    Consideriamo la mappa
+    \begin{align}
+        \wh{\chi}_\alpha \circ L \circ \chi_\alpha^{-1} : U_\alpha \times \R^r \longrightarrow U_\alpha \times \R^r
+    \end{align}
+    Dato $(p, v) \in U_\alpha \times \R^r$, questo viene mappa in qualche elemento $(p, w) \in U_\alpha \times \R^r$ da $\wh{\chi}_\alpha \circ L \circ \chi_\alpha^{-1}$, infatti
+    \begin{align}
+        \chi^{-1}_\alpha|_{p} : \{p\} \times \R^r \longrightarrow E_p, \quad L|_{E_p} : E_p \longrightarrow \wh{E}_p, \quad \wh{\chi}_\alpha|_{\wh{E}_p} : \wh{E}_p \longrightarrow \{p\} \times \R^r
+    \end{align}
+    sono tutti isomorfismi di spazi vettoriali, quindi anche la loro composizione ristretta a $\{p\} \times \R^r$ è un isomorfismo di spazi vettoriali (inoltre è liscia poiché composizione di funzioni lisce), segue che esiste $\s_\alpha : U_\alpha \longrightarrow GL_r(\R)$ tale che
+    \begin{align}
+        \wh{\chi}_\alpha \circ L \circ \chi_\alpha^{-1} : (p, v) \in \{p\} \times \R^r \mapsto (p, \s_\alpha(p)v)
+    \end{align}
+    Sia $U_\alpha \cap U_\beta \neq \emptyset$ e consideriamo $p \in U_\alpha \cap U_\beta$, sappiamo che
+    \begin{align}
+        \chi_\alpha \circ \chi_\beta^{-1} : (p, v) \in (U_\alpha \cap U_\beta) \times \R^r \mapsto (p, g_{\alpha\beta}(p)v) \in (U_\alpha \cap U_\beta) \times \R^r
+    \end{align}
+    Osserviamo che
+    \begin{align}
+        \wh{\chi}_\alpha \circ \wh{\chi}_\beta^{-1} = (\wh{\chi}_\alpha \circ L \circ \chi_\alpha^{-1}) \circ (\chi_\alpha \circ \chi_\beta^{-1}) \circ (\wh{\chi}_\beta \circ L \circ \chi_\beta^{-1})^{-1}
+    \end{align}
+    quindi necessariamente
+    \begin{align}
+        (p, \wh{g}_{\alpha\beta}(p)v) = (p, \s_\alpha(p)g_{\alpha\beta}(p)\s_\beta(p)v)
+    \end{align}
+    per ogni $(p, v) \in (U_\alpha \cap U_\beta) \times \R^r$, pertanto
+    \begin{align}
+        \s_\beta = \wh{g}_{\beta\alpha}\s_\alpha g_{\alpha\beta}
+    \end{align}
+    $(\leftarrow)$ Ora supponiamo che per ogni $p \in U_\alpha \cap U_\beta$ si abbia
+    \begin{align}
+        \s_\beta(p) = \wh{g}_{\beta\alpha}(p)\s_\alpha(p)g_{\alpha\beta}(p)
+    \end{align}
+    e costruiamo un isomorfismo di fibrati $L : E \longrightarrow \wh{E}$. Sia $q \in E$ e sia $\alpha$ tale che $p := \pi(q) \in U_\alpha$, poniamo
+    \begin{align}
+        (p, v) := \chi_\alpha(q) \in U_\alpha \times \R^r
+    \end{align}
+    Definiamo $L$ puntualmente come segue
+    \begin{align}
+        L(q) = \wh{\chi}_\alpha^{-1}(p, \s_\alpha(p)v)
+    \end{align}
+    Controlliamo che la definizione non dipende dalla scelta della banalizzazione locale. Pertanto supponiamo che $p \in U_\alpha \cap U_\beta$ e mostriamo che
+    \begin{align}
+        \wh{\chi}_\alpha^{-1}(p, \s_\alpha(p)v) = \wh{\chi}_\beta^{-1}(p, \s_\beta(p)w)
+    \end{align}
+    dove ora $\chi_\beta(q) = (p, w)$. In particolare
+    \begin{align}
+        (p, v) = \chi_\alpha(q) = \chi_\alpha \circ \chi_\beta^{-1}(p, w) = (p, g_{\alpha\beta}(p)w)
+    \end{align}
+    ovvero $v = g_{\alpha\beta}(p)w$. Inoltre, per ipotesi
+    \begin{align}
+        \wh{\chi}_\beta^{-1}(p, \s_\beta(p)w) &= \wh{\chi}_\beta^{-1}(p, \wh{g}_{\beta\alpha}(p)\s_\alpha(p)g_{\alpha\beta}(p)w) \\
+        &= \wh{\chi}_\beta^{-1}(p, \wh{g}_{\beta\alpha}(p)\s_\alpha(p)v) \\
+        &= \wh{\chi}_\alpha^{-1}(p, \s_\alpha(p)v)
+    \end{align}
+    dove alla fine sono state applicate le regole di transizione delle banalizzazioni locali. Dunque $L$ è ben definita e liscia, inoltre ovviamente è un isomorfismo di spazi vettoriali, poiché composizione di isomorfismi.
+\end{proof}
+Vogliamo ora dare una struttura di fibrato vettoriale all'insieme
+\begin{align}
+    TM := \bigsqcup_{p \in M} T_pM
+\end{align}
+che chiameremo \co{fibrato tangente}, pertanto dobbiamo definire le banalizzazioni locali su $TM$. \\
+Sia $\{(U_\alpha, \vp_\alpha)\}_\alpha$ un atlante di $M$, poniamo
+\begin{align}
+    \chi_\alpha : v \in \pi^{-1}(U_\alpha) \mapsto (p, d_p\vp_\alpha(v)) \in U_\alpha \times \R^n
+\end{align}
+se e solo se $v \in T_pM$, dove si è identificato $T_{\vp_\alpha(p)}\R^n$ con $\R^n$ stesso. Ricordiamo che
+\begin{align}
+    \left\{\frac{\partial}{\partial x^\alpha_1}, \dots, \frac{\partial}{\partial x^\alpha_n}\right\}
+\end{align}
+è una base di $T_pM$ (fissato $p \in U_\alpha$), pertanto
+\begin{align}
+    v = \sum_{i = 1}^n v_i\frac{\partial}{\partial x^\alpha_i}
+\end{align}
+quindi
+\begin{align}
+    \chi_\alpha\left(\sum_{i = 1}^n v_i\frac{\partial}{\partial x^\alpha_i}\right) = (p, (v_1, \dots, v_n))
+\end{align}
+dato che per definizione si ha
+\begin{align}
+    d_p\vp_\alpha\left(\frac{\partial}{\partial x^\alpha_i}\right) = \frac{\partial}{\partial x_i} \cong e_i
+\end{align}
+per ogni $i = 1, \dots, n$, dove $e_i$ è l'$i$-esimo elemento della base canonica di $\R^n$. \\
+Verifichiamo che la famiglia di mappe $(\chi_\alpha)_\alpha$ soddisfa le ipotesi della proposizione \ref{CostrFibr}. In particolare
+\begin{align}
+    \pi_1 \circ \chi_\alpha(v) = \pi_1(p, (v_1, \dots, v_n)) = p = \pi(v)
+\end{align}
+dove $\pi : TM \longrightarrow M$ è la mappa
+\begin{align}
+    v \in T_pM \implies \pi(v) = p
+\end{align}
+per ogni $v \in TM$. Inoltre, supponiamo che $U_\alpha \cap U_\beta \neq \emptyset$, allora
+\begin{align}
+    \chi_\alpha \circ \chi_\beta^{-1}(p, v) = (p, d_p\vp_\alpha \circ d_p\vp_\beta^{-1}(v)) = (p, d_p(\vp_\alpha \circ \vp_\beta))
+\end{align}
+e $d_p(\vp_\alpha \circ \vp_\beta^{-1}) : \R^n \longrightarrow \R^n$ è un isomorfismo di spazi vettoriali, infatti per ipotesi $\vp_\alpha$ e $\vp_\beta$ sono diffeomorfismi, segue che $d_p(\vp_\alpha \circ \vp_\beta^{-1})$ è della forma $g_{\alpha\beta}(p)$ con $g_{\alpha\beta} : (U_\alpha \cap U_\beta) \longrightarrow GL_n(\R)$, pertanto concludiamo che esiste struttura di fibrato vettoriali su $TM$ e la chiamiamo \co{fibrato tangente}. \\ \\
+Ora dato $p \in M$ consideriamo lo spazio duale $T^*_pM := (T_pM)^*$ e dotiamo
+\begin{align}
+    T^*M := \bigsqcup_{p \in M} T^*_pM
+\end{align}
+di struttura di fibrato vettoriale, che chiameremo \co{fibrato cotangente}. Ricordiamo che
+\begin{align}
+    T^*_pM := \{f : T_pM \longrightarrow \R : f \text{ lineare}\}
+\end{align}
+Sappiamo che $T^*_pM \cong T_pM$ canonicamente per il \co{teorema di Riesz}. Fissata
+\begin{align}
+    \left\{\left.\frac{\partial}{\partial x^\alpha_1}\right|_p, \dots, \left.\frac{\partial}{\partial x^\alpha_n}\right|_p\right\}
+\end{align}
+base di $T_pM$, denotiamo con 
+\begin{align}
+    \{dx^\alpha_1|_p, \dots, dx^\alpha_n|_p\}
+\end{align}
+la base duale in $T^*_pM$, allora per definizione si ha
+\begin{align}
+    dx^\alpha_i|_p\left(\left.\frac{\partial}{\partial x^\alpha_j}\right|_p\right) = \delta_{ij}
+\end{align}
+per ogni $i, j = 1, \dots, n$.
+\begin{rmk}
+    siano $V, W$ spazi vettoriali e $f : V \longrightarrow W$ lineare, allora è ben definita la \co{mappa duale} di $f$
+    \begin{align}
+        f^* : W^* \longrightarrow V^* \qquad f^* : \eta \in W^* \mapsto \eta \circ f \in V^*
+    \end{align}
+\end{rmk}
+Definiamo le banalizzazioni locali su $T^*M$ come segue
+\begin{align}
+    \chi_\alpha : \eta \in \pi^{-1}(U_\alpha) \mapsto (p, ((d_p\vp_\alpha)^*)^{-1}(\eta)) \in U_\alpha \times \R^n
+\end{align}
+se e solo se $\eta \in T^*_pM$, dove si è identificato $\R^n$ con $(\R^n)^*$. Per definizione
+\begin{align}
+    ((d_p\vp_\alpha)^*)^{-1} : T^*_pM \longrightarrow (\R^n)^* \qquad ((d_p\vp_\alpha)^*)^{-1} : \eta \mapsto \eta \circ d_p\vp_\alpha^{-1}
+\end{align}
+Definiamo le banalizzazioni locali come segue
+\begin{align}
+    \chi_\alpha : \sum_{i = 1}^n \eta_i dx^\alpha_i|_p \mapsto (p, (\eta_1, \dots, \eta_n))
+\end{align}
+Analogamente al caso del fibrato tangente si dimostra che $(\chi_\alpha)_\alpha$ è soddisfa le ipotesi della proposizione \ref{CostrFibr} con $g_{\alpha\beta}(p) = (d_p(\vp_\beta \circ \vp_\alpha^{-1}))^*$.
 
- \chapter{Fibrato tangente e cotangente}
- (...)
+\section{Esercizi}
+\gr{1.} Dimostrare che il fibrato di Moebius su $S^1$ non è isomorfo al fibrato banale. \\
+ 
+\gr{2.} Data $F : M \longrightarrow N$ liscia, mostrare che la mappa $dF : TM \longrightarrow TN$ definita da
+\begin{align}
+    dF : v \in TM \mapsto d_pF(v) \in TN
+\end{align}
+se e solo se $v \in T_pM$, è un morfismo di fibrati sopra $F$.
 
-\chapter{Campi vettoriali}
+\chapter{Campi vettoriali e $1$-forme differenziali}
 \begin{defn}\label{SezLisce}
     siano $M$ una varietà differenziabile e $(E, \pi)$ un fibrato vettoriale su $M$. Una \co{sezione liscia} di $E$ è una mappa liscia $s : M \longrightarrow E$ tale che $\pi \circ s = \id_M$, ovvero per ogni $p \in M$ si ha che $s(p) \in E_p$.
 \end{defn}
 \begin{defn}
-    sia $M$ una varietà differenziabile, un \co{campo vettoriale} su $M$ è una sezione lisce del fibrato tangente $X : M \longrightarrow TM$.
+    sia $M$ una varietà differenziabile, un \co{campo vettoriale} su $M$ è una sezione lisce del fibrato tangente $X : M \longrightarrow TM$. Denotiamo con $\fX(M)$ l'insieme dei campi vettoriali su $M$. \\ \\
+    Una $1$-forma su $M$ è una sezione liscia  del fibrato cotangente $\eta : M \longrightarrow T^*M$. Denotiamo con $\Lambda^1(M)$ l'insieme delle $1$-forme su $M$.
 \end{defn}
+\begin{ex}
+    siano $M$ una varietà differenziabile e $f : M \longrightarrow \R$ una funzione liscia, allora per ogni $p \in M$ è definito il differenziale
+    \begin{align}
+        d_pf : T_pM \longrightarrow \R \qquad d_pf \in T^*_pM
+    \end{align}
+    Quindi è indotta una mappa
+    \begin{align}
+        df : M \longrightarrow T*M \qquad df : p \in M \mapsto d_pf \in T^*M
+    \end{align}
+    Mostriamo che è una mappa liscia, sia $\{(U_\alpha, \vp_\alpha)\}_\alpha$ un atlante di $M$, per ogni $p \in U_\alpha$ si ha
+    \begin{align}
+        d_pf = \sum_{i = 1}^n d_pf\left(\left.\frac{\d}{\d x^\alpha_i}\right|_p\right)dx^\alpha_i|_p
+    \end{align}
+    Verifichiamo che $\wt{\chi}_\alpha \circ df \circ \vp_\alpha^{-1} : \vp_\alpha(U_\alpha) \longrightarrow \vp_\alpha(U_\alpha) \times \R^n$ è una mappa liscia ($\wt{\chi}_\alpha = (\vp_\alpha \times \id_{\R^n}) \circ \chi_\alpha$ carta sul fibrato). In particolare si ha
+    \begin{align}
+        \chi_\alpha(d_pf) &= \left(p, d_pf\left(\left.\frac{\d}{\d x^\alpha_1}\right|_p\right), \dots, d_pf\left(\left.\frac{\d}{\d x^\alpha_n}\right|_p\right)\right) \\
+        &= \left(p, d_p(f \circ \vp_\alpha^{-1})\left(\left.\frac{\d}{\d x_1}\right|_p\right), \dots, d_p(f \circ \vp_\alpha^{-1})\left(\left.\frac{\d}{\d x_n}\right|_p\right)\right) \\
+        &= \left(p, \left.\frac{\d \wt{f}}{\d x_1}\right|_{\vp_\alpha(p)}, \dots, \left.\frac{\d \wt{f}}{\d x_n}\right|_{\vp_\alpha(p)}\right)
+    \end{align}
+    dove si è posto $\wt{f} = f \circ \vp_\alpha^{-1}$ la sua rappresentazione locale. Concludiamo che $df$ è liscia dato che $\chi_\alpha \circ df \circ \vp_\alpha^{-1}$ è liscia e ovviamente la composizione con $\vp_\alpha \times \id_{\R^n}$ è ancora una funzione liscia.
+\end{ex}
+\begin{rmk}
+    Siano $M$ una varietà differenziale e $(U_\alpha, \vp_\alpha)$ una carta di $M$, per ogni $i = 1, \dots, n$ definiamo i campi vettoriali
+    \begin{align}
+        \frac{\d}{\d x^\alpha_i} : U_\alpha \longrightarrow TM \qquad \frac{\d}{\d x^\alpha_i} : p \mapsto \left.\frac{\d}{\d x^\alpha_i}\right|_p
+    \end{align}
+    Notiamo che date $a_1, \dots, a_n \in \C^\infty(M)$ si ha che
+    \begin{align}
+        X = \sum_{i = 1}^n a_i \frac{\d}{\d x^\alpha_i} \qquad X : p \in M \mapsto \sum_{i = 1}^n a_i(p) \left.\frac{\d}{\d x^\alpha_i}\right|_p
+    \end{align}
+    è una sezione liscia, ovvero un campo vettoriale, inoltre ogni campo vettoriale si scrive localmente in questa forma, infatti tutte le funzioni lisce $h$ da $U_\alpha$ a $U_\alpha \times \R^n$ che soddisfano $\pi_1 \circ h = \pi$ sono della forma
+    \begin{align}
+        p \mapsto (p, a_1(p), \dots, a_n(p))
+    \end{align}
+    per opportune $a_1, \dots, a_n \in \C^\infty(U_\alpha)$. \\ \\
+    Analogamente ogni $1$-forma differenziale $\eta$ si scrive in modo unico come
+    \begin{align}
+        \eta = \sum_{i = 1}^n a_i dx^\alpha_i
+    \end{align}
+    per opportune $a_1, \dots, a_n \in \C^\infty(U_\alpha)$, dove
+    \begin{align}
+        dx^\alpha_i : p \in M \mapsto dx^\alpha_i|_p \in T^*_pM
+    \end{align}
+    per ogni $i = 1, \dots, n$.
+\end{rmk}
+\begin{defn}
+    sia $M$ una varietà differenziabile, $M$ è detta \co{parallelizzabile} se $TM$ è isomorfo al fibrato banale.
+\end{defn}
+\begin{defn}
+    sia $M$ una varietà differenziabile e $(E, \pi)$ un fibrato vettoriale di rango $r$ su $M$. Dato $U \subset M$, un riferimento locale su $U$ sono $r$ sezioni $\s_1, \dots, \s_r : U \longrightarrow E$ tali che per ogni $p \in U$ si ha che $\{\s_1(p), \dots, \s_r(p)\}$ è una base di $E_p$. \\
+    Se $U = M$ si dice riferimento globale.
+\end{defn}
+\begin{ex}
+    Data $M$ varietà differenziabile e $(U_\alpha, \vp_\alpha)$ una sua carta, esempi di riferimenti locali di $U_\alpha$ sono $\left\{\frac{\d}{\d x^\alpha_i}\right\}_{i = 1, \dots, n}$ su $TM$ e $\{dx^\alpha_i\}_{i = 1, \dots, n}$ su $T^*M$.
+\end{ex}
+Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
+\begin{defn}
+    sia $M$ una varietà differenziabile e $f : M \longrightarrow \R$ una funzione liscia, dato $X \in \fX(M)$ è ben definito il campo vettoriale
+    \begin{align}
+        fX \in \fX(M) \qquad fX : p \in M \mapsto f(p)X_p \in T_pM \subset TM
+    \end{align}
+    Segue che $\fX(M)$ ha struttura di $\C^\infty(M)$-\co{modulo}.
+\end{defn}
+\begin{defn}
+    sia $M$ una varietà differenziabile, data $f \in \C^\infty(M)$ e $X \in \fX(M)$ è ben definita la funzione
+    \begin{align}
+        Xf : M \longrightarrow \R \qquad Xf : p \in M \mapsto X_p(\f) \in \R
+    \end{align}
+\end{defn}
+\begin{prop}\label{CritSezLisce}
+    siano $M$ una varietà differenziabile e $X : M \longrightarrow TM$ una sezione grezza. Allora $X$ è liscia se e solo per ogni $U \subset M$ aperto e ogni $f \in \C^\infty(U)$ si ha che $Xf : U \longrightarrow \R$ è liscia.
+\end{prop}
+\begin{proof}
+    $(\rightarrow)$ siano $U \subset M$ un aperto, $p \in U$, $f \in \C^\infty(U)$, $(U_\alpha, \vp_\alpha)$ una carta di $M$ tale che $p \in U_\alpha$ e $X$ una sezione lisca del fibrato tangente, allora per definizione
+    \begin{align}
+        Xf(p) = X_p(\f) = \sum_{i = 1}^n X_i(p)\left.\frac{\d}{\d x^\alpha_i}\right|_p(\f)
+    \end{align}
+    dove si è scritto $X$ rispetto alla riferimento locale canonico definito su $U_\alpha$ e si è identificato $\C^\infty_p(U) \cong \C^\infty_p(U_\alpha)$. In particolare
+    \begin{align}
+        \sum_{i = 1}^n X_i(p)\left.\frac{\d}{\d x^\alpha_i}\right|_p(\f) &= \sum_{i = 1}^n X_i(p)\left.\frac{\d \wt{f}}{\d x_i}\right|_{\vp_\alpha(p)}
+    \end{align}
+    dove come sempre $\wt{f} = f \circ \vp_\alpha^{-1}$, che è liscia per ipotesi, pertanto $Xf$ liscia. \\
+    $(\leftarrow)$ Supponiamo che per ogni $f \in \C^\infty(U_\alpha)$ si ha che $Xf$ è liscia e mostriamo che $X_i$ è una funzione liscia su $U_\alpha$ per ogni $i = 1, \dots, n$. Consideriamo la funzione coordinata $j$-esima $x^\alpha_j$ definita dalla carta $\vp_\alpha$, allora
+    \begin{align}
+        Xx^\alpha_j(p) = X_p(\bf{x}^\alpha_j) = \sum_{i = 1}^n X_i(p)\left.\frac{\partial x_j}{\partial x_i}\right|_{\vp_\alpha(p)} = X_j(p)
+    \end{align}
+    Per ipotesi $Xx^\alpha_j$ è liscia, quindi segue che $X_j$ è una funzione liscia per ogni $j = 1, \dots, n$.
+\end{proof}
+\begin{rmk}
+    usando le funzioni cut-off è possibile dimostrare il criterio \ref{CritSezLisce} per $f \in \C^\infty(M)$.
+\end{rmk}
+\begin{rmk}
+    Fissato $X \in \fX(M)$, per la proposizione \ref{CritSezLisce} è ben definita la mappa
+    \begin{align}
+        D_X : \C^\infty(M) \longrightarrow \C^\infty(M) \qquad D_X : f \in \C^\infty(M) \mapsto Xf \in \C^\infty(M)
+    \end{align}
+    In particolare, date $f, g \in \C^\infty(M)$ si ha
+    \begin{align}
+        D_X(fg)(p) = X_p(\f\g) = X_p(\f)\g(p) + \f(p)X_p(\g)
+    \end{align}
+    ovvero $D_X$ è una derivazione.
+\end{rmk}
+\begin{defn}
+    sia $A$ un'algebra e $D : A \longrightarrow A$ lineare, $D$ è detta derivazione se per ogni $a, b \in A$ si ha che
+    \begin{align}
+        D(ab) = D(a)b + aD(b)
+    \end{align}
+\end{defn}
+\begin{prop}
+    sia $M$ una varietà differenziabile, l'applicazione lineare $\p : X \mapsto D_X$ è un isomorfismo lineare dallo spazio dei campi vettoriali su $M$ allo spazio delle derivazioni su $\C^\infty(M)$.
+\end{prop}
+\begin{proof}
+    supponiamo che $D_X$ è la derivazione nulla, mostriamo che $X$ è il campo vettoriale nullo. Sia $p \in M$ e prendiamo $(U_\alpha, \vp_\alpha)$ carta di $M$, allora localmente
+    \begin{align}
+        X = \sum_{i = 1}^n X_i \frac{\d}{\d x^\alpha_i}
+    \end{align}
+    con $X_i \in \C^\infty(U_\alpha)$. Consideriamo la funzione coordinata $x^\alpha_j : U_\alpha \longrightarrow \R$, allora
+    \begin{align}
+        0 = D_X(x^\alpha_j)(p) = X_p(\bf{x}^\alpha_j) = \sum_{i = 1}^n X_i(p)\left.\frac{\d}{\d x^\alpha_i}\right|_p(\bf{x}^\alpha_j) = X_j(p)
+    \end{align}
+    per ogni $p \in U_\alpha$, segue che $X = 0$. \\
+    Sia $D : \C^\infty(M) \longrightarrow \C^\infty(M)$ una derivazione, mostriamo che esiste $X \in \fX(M)$ tale che $D = D_X$. Definiamo $X$ come segue
+    \begin{align}
+        X_p(\f) = D(f)(p)
+    \end{align}
+    Ovviamente $X_p$ è una derivazione di $\C^\infty_p(M)$ per ogni $p \in M$, inoltre $X$ è un campo vettoriale, infatti $Xf$ è liscia per ogni $f \in \C^\infty(U)$, $U \subset M$ aperto. \\
+    Mostriamo che la definizione di $X$ non dipende dalla scelta del rappresentante della classe $\f$. Siano $f, \wt{f} \in \f$, poniamo $g = f - \wt{f}$ e mostriamo che $D(g) = 0$ è la funzione nulla di $\C^\infty(M)$. Per definizione esiste $V$ intorno aperto di $p$ tale che $f|_V = \wt{f}|_V$, pertanto $D(g)|_V = 0$. Sia $h \in \C^\infty(M)$ tale che $h(p) = 0$ e $h|_{M \setminus U} = 1$ (funzione di cut-off), allora $g = hg$ in $M$, infatti se $p \in U$ si ha $g(p) = 0 = h(p)g(p)$, mentre se $p \in M \setminus U$ si ha $h(p) = 1$, quindi $g(p) = g(p)h(p)$. Allora
+    \begin{align}
+        D(g)(p) = D(gh)(p) = g(p)D(h)(p) + D(g)(p)h(p) = 0
+    \end{align}
+    per ogni $p \in M$, quindi $D(f) = D(\wt{f})$.
+\end{proof}
+
 
 \section{Esercizi}
 \gr{1.} sia $M$ una varietà differenziabile, lo spazio delle sezioni lisce del fibrato banale di rango $r$ di $M$ è canonicamente isomorfo a $\C^\infty(M)$.
