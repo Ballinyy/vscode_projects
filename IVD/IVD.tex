@@ -1878,10 +1878,176 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
     \end{align}
     per ogni $p \in M$, quindi $D(f) = D(\wt{f})$.
 \end{proof}
+\begin{defn}
+    siano $M, N$ varietà differenziabili, $F : M \longrightarrow N$ liscia e $X, Y \in \fX(M)$, $X, Y$ sono detti $F$-\co{correlati} se per ogni $p \in M$ si ha che
+    \begin{align}
+        Y_{F(p)} = d_pF(X_p)
+    \end{align}
+\end{defn}
+\begin{ex}
+    siano $M = \R$ e $N = \R^2$ e consideriamo la mappa liscia $F : \R \longrightarrow \R^2$ definita come
+    \begin{align}
+        F : t \in \R \mapsto \begin{pmatrix}
+            \cos t \\
+            \sin t
+        \end{pmatrix} \in \R^2
+    \end{align}
+    Osserviamo che $\frac{\d}{\d t} \in \fX(\R)$ è $F$-correlato a $-y\frac{\d}{\d x} + x\frac{\d}{\d y} \in \fX(\R^2)$, infatti dati $s \in \R$ e $h \in \C^\infty(\R^2)$ si ha che
+    \begin{align}
+        d_sF\left(\left.\frac{\d}{\d t}\right|_s\right)(h) &=  \left.\frac{\d}{\d t}\right|_s \circ F^*_s(h) \\
+        &= \left.\frac{\d}{\d t}\right|_s(h \circ F) \\
+        &= \nabla_{F(s)}h \cdot \dot{F}(s) \\
+        &= -\sin s\left.\frac{\d}{\d x}\right|_{F(s)}(h) + \cos s\left.\frac{\d}{\d y}\right|_{F(s)}(h)
+    \end{align}
+\end{ex}
+\begin{lemma}
+    siano $M, N$ varietà differenziabile e $F : M \longrightarrow N$ liscia, $X \in \fX(M)$ e $Y \in \fX(N)$ sono $F$-correlati se e solo se per ogni aperto $U \subset N$ e ogni $f : U \longrightarrow \R$ liscia si ha che $X(F^*f) = F^*Y(f)$.
+\end{lemma}
+\begin{proof}
+    $(\rightarrow)$ siano $X, Y$ $F$-correlati, allora per ogni $p \in M$ si ha che
+    \begin{align}
+        Y_{F(p)} = d_pF(X_p)
+    \end{align}
+    Sia $U \subset N$ un aperto e $f \in \C^\infty(U)$, allora
+    \begin{align}
+        F^*Y(f)(p) &= (Y(f) \circ F)(p) \\
+        &= Y(f)(F(p)) \\
+        &= Y_{F(p)}(\f) \\
+        &= d_pF(X_p)(\f) \\
+        &= X_p(\f \circ F) \\
+        &= X(F^*f)(p)
+    \end{align}
+    per ogni $p \in F^{-1}(U)$. \\
+    $(\leftarrow)$ Supponiamo che per ogni aperto $U \subset N$ e ogni $f \in \C^\infty(U)$ si ha che $X(F^*f) = F^*Y(f)$, allora
+    \begin{align}
+        Y_{F(p)}(\f) &= Y(f)(F(p)) \\
+        &= (Y(f) \circ F)(p) \\
+        &= F^*Y(f)(p) \\
+        &= X(F^*f)(p) \\
+        &= X_p(\f \circ F) \\
+        &= d_pF(X_p)(\f)
+    \end{align}
+    per ogni $p \in F^{-1}(U)$.
+\end{proof}
+\begin{prop}
+    siano $M, N$ varietà differenziabili e $F : M \longrightarrow N$ diffeomorfismo, allora per ogni $X \in \fX(M)$ esiste unico $Y \in \fY(N)$ tale che $X, Y$ sono $F$-correlati e denotiamo $Y$ con $F^*X$, \co{push-forward} di $X$ tramite $F$.
+\end{prop}
+\begin{proof}
+    per ogni $q \in N$ poniamo
+    \begin{align}
+        Y_q = d_{F^{-1}(q)}F(X_{F^{-1}(q)})
+    \end{align}
+    Usiamo il criterio \ref{CritSezLisce} per dimostrare che $Y$ è liscio, data $f \in \C^\infty(N)$ si ha che
+    \begin{align}
+        Y(f) = X(F^*f) \circ F^{-1}
+    \end{align}
+    che è liscia poiché per ipotesi $X$ è una sezione liscia, $F^*f \in \C^\infty(M)$ e $F^{-1}$ è un diffeomorfismo. Infine si vede immediatamente che $X$ e $Y$ sono $F$-correlati.
+\end{proof}
+
 
 
 \section{Esercizi}
 \gr{1.} sia $M$ una varietà differenziabile, lo spazio delle sezioni lisce del fibrato banale di rango $r$ di $M$ è canonicamente isomorfo a $\C^\infty(M)$.
+
+\chapter{Algebre di Lie}
+\begin{rmk}
+    sia $M$ una varietà differenziabile, consideriamo $X, Y \in \fX(M)$, data $f \in \C^\infty(M)$ siamo interessati a studiare $X(Yf) \in \C^\infty(M)$. \\
+    In particolare osserviamo che
+    \begin{align}
+        f \in \C^\infty(M) \mapsto X(Yf) \in \C^\infty(M)
+    \end{align}
+    non è una derivazione. Ad esempio, se fissiamo $M = \R^2 = \{(x, y)\}$, $X = \frac{\d}{\d x}$, $Y = \frac{\d}{\d y}$, $f = x \mapsto x$ e $g = y \mapsto y$ si ottiene
+    \begin{align}
+        X(Y(fg)) = \frac{\d}{\d x}\left(\frac{\d}{\d y}xy\right) = 1
+    \end{align}
+    Mentre usando la regola di Leibniz si ottiene
+    \begin{align}
+        X(Y(fg)) = 0 + 0 = 0
+    \end{align}
+    Quindi $XY$ non è un campo vettoriale in generale.
+\end{rmk}
+\begin{defn}
+    sia $M$ una varietà differenziabile, dati $X, Y \in \fX(M)$ definiamo
+    \begin{align}
+        D_{[X, Y]} = f \in \C^\infty(M) \mapsto X(Yf) - Y(Xf)
+    \end{align}
+\end{defn}
+\begin{rmk}
+    $D_{[X, Y]}$ è una derivazione, infatti
+    \begin{align}
+        D_{[X, Y]}(fg) &= X(Y(f)g + fY(g)) - Y(X(f)g + fX(g)) \\
+        &= X(Y(f))g + Y(f)X(g) + X(f)Y(g) + f(X(Y(g))) \, + \\
+        &- Y(X(f))g - X(f)Y(g) - Y(f)X(g) - f(Y(X(g))) \\
+        &= X(Y(f))g + f(X(Y(g))) - Y(X(f))g - f(Y(X(g))) \\
+        &= D_{[X, Y]}(f)g + fD_{[X, Y]}(g)
+    \end{align}
+    Chiamiamo il campo vettoriale $[X, Y] \in \fX(M)$ \co{parentesi di Lie dei campi} $X, Y$. \\
+    $[X, Y]$ agisce sui germi di funzione come segue
+    \begin{align}
+        [X, Y]_p(\f) = (X(Yf) - Y(Xf))(p)
+    \end{align}
+\end{rmk}
+\begin{lemma}
+    siano $M$ una varietà differenziabile, $X, Y \in \fX(M)$ e $(U_\alpha, \vp_\alpha)$ una carta di $M$ tale che localmente $X, Y$ si scrivono come
+    \begin{align}
+        X = \sum_{i = 1}^n X_i \frac{\d}{\d x^\alpha_i} \qquad Y = \sum_{j = 1}^n Y_i\frac{\d}{\d x^\alpha_j} 
+    \end{align}
+    Allora localmente
+    \begin{align}
+        [X, Y] = \sum_{i, j = 1}^n \left(X_i\frac{\d Y_j}{\d x^\alpha_i} - Y_i\frac{\d X_j}{\d x^\alpha_i}\right)\frac{\d}{\d x^\alpha_i}
+    \end{align}
+\end{lemma}
+\begin{proof}
+    abbiamo osservato che $[X, Y]$ è un campo vettoriale su $M$, pertanto esistono $a_1, \dots, a_n \in \C^\infty(U_\alpha)$ tali che
+    \begin{align}
+        [X, Y] = \sum_{k = 1}^n a_k\frac{\d}{\d x^\alpha_k}
+    \end{align}
+    localmente. In particolare
+    \begin{align}
+        a_k &= [X, Y](\bf{x}^\alpha_k) \\
+        &= X(Y(x^\alpha_k)) - Y(X(x^\alpha_k)) \\
+        &= X(Y_k) - Y(X_k) \\
+        &= \sum_{i = 1}^n X_i\frac{\d Y_k}{\d x^\alpha_i} - \sum_{j = 1}^n Y_j\frac{\d X_k}{\d x^\alpha_j}
+    \end{align}
+\end{proof}
+\begin{rmk}
+    su $\R^n$ si ha che
+    \begin{align}
+        \left[\frac{\d}{\d x_i}, \frac{\d}{\d x_j}\right] = 0 \qquad i \neq j
+    \end{align}
+    per il \co{lemma di Schwarz}.
+\end{rmk}
+\begin{prop}\label{PropParDiLie}
+    siano $M$ varietà differenziabile e $X_1, X_2, X_3 \in \fX(M)$, allora: \\
+    \gr{1.} $[X_1, X_2] = -[X_2, X_1]$. \\
+    \gr{2.} $[aX_1 + bX_2, X_3] = a[X_1, X_2] + b[X_2, X_3]$ per ogni $a, b \in \R$. \\
+    \gr{3.} $[X_1, [X_2, X_3]] + [X_2, [X_3, X_1]] + [X_3, [X_1, X_2]] = 0$, detta \co{identità di Jacobi}. \\
+    \gr{4.} $[fX_1, gX_2] = fg[X_1, X_2] + (fX_1(g)X_2 - (gX_2(f))X_1)$ per ogni $f, g \in \C^\infty(M)$.
+\end{prop}
+\begin{proof}
+    $(1), (2)$ si vedono immediatamente. \\
+    $(3)$ Si ha che
+    \begin{align}
+        [X_1, [X_2, X_3]] &= X_1[X_2, X_3] - [X_2, X_3]X_1
+    \end{align}
+    L'identità di Jacobi si ottiene per permutazione degli indici.
+    $(4)$ Sia $h \in \C^\infty(M)$, allora
+    \begin{align}
+        [fX_1, gX_2](h) &= fX_1(gX_2(h)) - gX_2(fX_1(h)) \\
+        &= fX_1(g)X_2(h) + fgX_1(X_2(h)) \, + \\
+        &- gX_2(f)X_1(h) - gfX_2(X_1(h)) \\
+        &= fg[X_1, X_2](h) + fX_1(g)X_2(h) - gX_2(f)X_1(h)
+    \end{align}
+\end{proof}
+\begin{rmk}
+    la parentesi di Lie non è associativa, pertanto è importante l'ordine in cui si fanno le operazioni, ovvero in generale
+    \begin{align}
+        [X_1, [X_2, X_3]] \neq [[X_1, X_2], X_3]
+    \end{align}
+\end{rmk}
+
+
+
 
 
 \end{document}
