@@ -1853,7 +1853,15 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
     \begin{align}
         D(ab) = D(a)b + aD(b)
     \end{align}
+    In generale, dato $N$ un $A$-modulo, una mappa lineare $D : A \longrightarrow N$ è detta derivazione se
+    \begin{align}
+        D(ab) = D(a)b + aD(b)
+    \end{align}
+    per ogni $a, b \in A$, in questo caso il prodotto di un elemento di $A$ con un elemento di $N$ è ben definito proprio perché $N$ è un $A$-modulo.
 \end{defn}
+\begin{rmk}
+    data $M$ varietà differenziabile, gli elementi dello spazio tangente a $M$ in un punto $p \in M$ sono proprio mappe da $\C^\infty_p(M)$ a un $\C^\infty_p(M)$-modulo che è $\R$ (con il prodotto $(\f, x) \in \C^\infty_p(M) \times \R \mapsto f(p)x \in \R$, ben definito dato che non dipende dal rappresentante per definizione di germe di funzione).
+\end{rmk}
 \begin{prop}
     sia $M$ una varietà differenziabile, l'applicazione lineare $\p : X \mapsto D_X$ è un isomorfismo lineare dallo spazio dei campi vettoriali su $M$ allo spazio delle derivazioni su $\C^\infty(M)$.
 \end{prop}
@@ -1900,7 +1908,7 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
         &= -\sin s\left.\frac{\d}{\d x}\right|_{F(s)}(h) + \cos s\left.\frac{\d}{\d y}\right|_{F(s)}(h)
     \end{align}
 \end{ex}
-\begin{lemma}
+\begin{lemma}\label{CarattCampiCorr}
     siano $M, N$ varietà differenziabile e $F : M \longrightarrow N$ liscia, $X \in \fX(M)$ e $Y \in \fX(N)$ sono $F$-correlati se e solo se per ogni aperto $U \subset N$ e ogni $f : U \longrightarrow \R$ liscia si ha che $X(F^*f) = F^*Y(f)$.
 \end{lemma}
 \begin{proof}
@@ -1941,15 +1949,14 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
     \begin{align}
         Y(f) = X(F^*f) \circ F^{-1}
     \end{align}
-    che è liscia poiché per ipotesi $X$ è una sezione liscia, $F^*f \in \C^\infty(M)$ e $F^{-1}$ è un diffeomorfismo. Infine si vede immediatamente che $X$ e $Y$ sono $F$-correlati.
+    che è liscia poiché per ipotesi $X$ è una sezione liscia, $F^*f \in \C^\infty(M)$ e $F^{-1}$ è un diffeomorfismo. Infine si vede immediatamente che $X$ e $Y$ sono $F$-correlati, infatti $F$ è un diffeomorfismo, pertanto per ogni $q \in N$ esiste unico $p \in M$ tale che $F(p) = q$, ovvero $p = F^{-1}(q)$.
 \end{proof}
-
 
 
 \section{Esercizi}
 \gr{1.} sia $M$ una varietà differenziabile, lo spazio delle sezioni lisce del fibrato banale di rango $r$ di $M$ è canonicamente isomorfo a $\C^\infty(M)$.
 
-\chapter{Algebre di Lie}
+\chapter{Parentesi di Lie}
 \begin{rmk}
     sia $M$ una varietà differenziabile, consideriamo $X, Y \in \fX(M)$, data $f \in \C^\infty(M)$ siamo interessati a studiare $X(Yf) \in \C^\infty(M)$. \\
     In particolare osserviamo che
@@ -1969,7 +1976,7 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \begin{defn}
     sia $M$ una varietà differenziabile, dati $X, Y \in \fX(M)$ definiamo
     \begin{align}
-        D_{[X, Y]} = f \in \C^\infty(M) \mapsto X(Yf) - Y(Xf)
+        D_{[X, Y]} = f \in \C^\infty(M) \mapsto X(Yf) - Y(Xf) \in \C^\infty(M)
     \end{align}
 \end{defn}
 \begin{rmk}
@@ -2013,9 +2020,8 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \begin{rmk}
     su $\R^n$ si ha che
     \begin{align}
-        \left[\frac{\d}{\d x_i}, \frac{\d}{\d x_j}\right] = 0 \qquad i \neq j
+        \left[\frac{\d}{\d x_i}, \frac{\d}{\d x_j}\right] = 0 \iff i = j
     \end{align}
-    per il \co{lemma di Schwarz}.
 \end{rmk}
 \begin{prop}\label{PropParDiLie}
     siano $M$ varietà differenziabile e $X_1, X_2, X_3 \in \fX(M)$, allora: \\
@@ -2045,9 +2051,168 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
         [X_1, [X_2, X_3]] \neq [[X_1, X_2], X_3]
     \end{align}
 \end{rmk}
+\begin{prop}\label{CorrParLie}
+    siano $M, N$ varietà differenziabili, $F : M \longrightarrow N$ liscia, $X_1, X_2 \in \fX(M)$ e $Y_1, Y_2 \in \fX(N)$ tali che $X_i, Y_i$ sono $F$-correlati, $i = 1, 2$. Allora $[X_1, X_2]$ e $[Y_1, Y_2]$ sono $F$-correlati.
+\end{prop}
+\begin{proof}
+    per ipotesi, per il lemma \ref{CarattCampiCorr} per ogni $U \subset N$ aperto e ogni $f \in \C^\infty(U)$ si ha che
+    \begin{align}
+        X_i(F^*f) = F^*Y_i(f)
+    \end{align}
+    per $i = 1, 2$. Allora
+    \begin{align}
+        X_1X_2(F^*f) = X_1(F^*Y_2(f)) = F^*(Y_1(Y_2(f)))
+    \end{align}
+    e analogamente per la differenza, quindi $[X_1, X_2]$ e $[Y_1, Y_2]$ sono $F$-correlati.
+\end{proof}
+\begin{cor}\label{PllBckDiffeoLie}
+    siano $M$ varietà differenziabile, $F : M \longrightarrow N$ diffeomorfismo e $X, Y \in \fX(M)$, allora $F_*[X_1, X_2] = [F_*X_1, F^*X_2]$.
+\end{cor}
 
+\chapter{Algebre di Lie}
+\begin{defn}
+    sia $G$ un gruppo di Lie, per ogni $g \in G$ è indotta la mappa
+    \begin{align}
+        L_g : G \longrightarrow G \qquad L_g : h \in G \mapsto gh \in G
+    \end{align}
+    ovvero la moltiplicazione a sinistra per $g$ (analogamente è definita la moltiplicazione a destra $R_g$).
+\end{defn}
+\begin{rmk}
+    $L_g$ è un diffeomorfismo, infatti è liscia dato che per ipotesi $G$ è un gruppo di Lie e quindi l'operazione moltiplicazione è liscia. Inoltre, dati $h_1, h_2 \in G$ tali che $L_g(h_1) = L_g(h_2)$ si ha che $gh_1 = gh_2$, quindi, moltiplicando a sinistra per $g^{-1}$, si ottiene $h_1 = h_2$, ovvero $L_g$ iniettiva. Mentre dato $h \in G$ si vede immediatamente che $L_g(g^{1}h) = h$, quindi $L_g$ suriettiva. Ovviamente l'inversa di $L_g$ è $L_{g^{-1}}$ ed è liscia.
+\end{rmk}
+\begin{defn}
+    sia $G$ un gruppo di Lie, $X \in \fX(G)$ è detto \co{invariante a sinistra} se $(L_g)_*X = X$, ovvero se
+    \begin{align}
+        d_hL_g(X_h) = X_{gh}
+    \end{align}
+    per ogni $g, h \in G$. \\
+    Si vede immediatamente che l'insieme dei campi vettoriali di $G$ invarianti a sinistra forma un sottospazio vettoriale di $\fX(G)$ (ricordiamo che $\fX(G)$ ha struttura di $\C^\infty(G)$-modulo).
+\end{defn}
+\begin{cor}
+    siano $G$ un gruppo di Lie e $X, Y \in \fX(G)$ invarianti a sinistra, allora $[X, Y] \in \fX(G)$ è invariante a sinistra.
+\end{cor}
+\begin{proof}
+    segue immediatamente dal fatto che $L_g$ è un diffeomorfismo e dal corollario \ref{PllBckDiffeoLie}.
+\end{proof}
+\begin{defn}
+    un'algebra di Lie è uno spazio vettoriale reale $\fg$ dotato di un prodotto
+    \begin{align}
+        [\cdot, \cdot] : \fg \times \fg \longrightarrow \fg
+    \end{align}
+    antisimmetrico, bilineare e che soddisfa l'identità di Jacobi.
+\end{defn}
+\begin{ex}
+    dato $G$ gruppo di Lie, $\fX(G)$ è un'algebra di Lie con $[\cdot, \cdot]$ parentesi di Lie.
+\end{ex}
+\begin{defn}
+    sia $G$ un gruppo di Lie, chiamiamo \co{algebra di Lie del gruppo G} l'algebra di Lie dei campi vettoriali invarianti a sinistra
+    \begin{align}
+        Lie_G := \{X \in \fX(G) : X \text{ invariante a sinistra}\}
+    \end{align}
+    Spesso viene denotata anche con $\fg$.
+\end{defn}
+\begin{thm}\label{IsoAlgLie-T_eG}
+    siano $G$ un gruppo di Lie, $e \in G$ l'elemento neutro, $\fg$ la sua algebra di Lie e $\e : \fg \longrightarrow T_eG$ la mappa
+    \begin{align}
+        \e : X \in \fg \mapsto X_e \in T_eG
+    \end{align}
+    Allora $\e$ è un isomorfismo di spazi vettoriali, quindi $\dim_\R \g = \dim G$.
+\end{thm}
+\begin{proof}
+    sia $X \in \fg$, $X \neq 0$ (campo non identicamente nullo), mostriamo che $\e(X) = X_e \neq 0$, ovvero che non è la derivazione nulla. Per ipotesi $X \neq 0$, pertanto esiste $g \in G$ e $\f \in \C^\infty_g(G)$ tale che
+    \begin{align}
+        X_g(\f) \neq 0
+    \end{align}
+    Consideriamo il germe di funzione $\f \circ L_g \in \C^\infty_e(G)$, allora
+    \begin{align}
+        X_e(\f \circ L_g) = d_eL_g(X_e)(\f) = X_g(\f) \neq 0
+    \end{align}
+    dato che per ipotesi $X$ è invariante a sinistra, quindi $d_hL_g(X_h) = X_{gh}$ per ogni $g, h \in G$, pertanto $\e$ è iniettiva. \\
+    Sia ora $v \in T_eG$, mostriamo che esiste $X \in \fg$ tale che $v = X_e$, ovvero che ogni derivazione di $\C^\infty_e(G)$ è della forma $X_e$ per qualche $X$ campo vettoriale invariante a sinistra. \\
+    Dato $g \in G$ definiamo
+    \begin{align}
+        X_g := d_eL_g(v)
+    \end{align}
+    In questo modo $d_eL_g(v) \in T_gG$ e ovviamente $X_e = v$. Osserviamo che
+    \begin{align}
+        d_hL_g(X_h) &= d_hL_g(d_eL_h(v)) \\
+        &= d_e(L_g \circ L_h)(v) \\
+        &= d_e(L_{gh})(v) \\
+        &= X_{gh}
+    \end{align}
+    per ogni $g, h \in G$, ovvero $X$ invariante a sinistra. Infine $X$ è una sezione liscia, infatti siano $f \in \C^\infty(G)$ e $\s : (-\e, \e) \longrightarrow G$ una curva liscia tale che $\s(0) = e$ e $\s'(0) = X_e$, allora
+    \begin{align}
+        Xf(g) &= X_g(\f) \\
+        &= d_eL_g(X_e)(\f) \\
+        &= X_e(\f \circ L_g) \\
+        &= \s'(0)(\f \circ L_g) \\
+        &= \left.\frac{d}{dt}\right|_{t = 0}(f \circ L_g \circ \s)
+    \end{align}
+    per ogni $g \in G$. Osserviamo che $f \circ L_g \circ \s : (-\e, \e) \longrightarrow \R$ è liscia, dato che per ipotesi $f, L_g$ e $\s$ sono mappe lisce, pertanto $Xf$ liscia.
+\end{proof}
+\begin{thm}
+    siano $G, H$ gruppi di Lie e $F : G \longrightarrow H$ un morfismo di gruppi di Lie. Allora per ogni $X \in Lie(G)$ esiste unico $Y \in Lie(H)$ $F$-correlato a $X$, che denotiamo con $F_*X$. Inoltre $X \mapsto F_*X$ è un morfismo di algebre di Lie.
+\end{thm}
+\begin{proof}
+    per ipotesi $F$ è un morfismo di gruppi di Lie, pertanto
+    \begin{align}
+        F \circ L_{g_1}(h) = F(g_1g_2) = F(g_1)F(g_2) = L_{F(g_1)} \circ F(g_2)
+    \end{align}
+    per ogni $g_1, g_2 \in G$, ovvero $F \circ L_{g} = L_{F(g)} \circ F$ per ogni $g \in G$. Sia $X \in Lie(G)$, per ipotesi
+    \begin{align}
+        d_{g_2}L_{g_1}(X_{g_2}) = X_{g_1g_2}
+    \end{align}
+    per ogni $g_1, g_2 \in G$. Definiamo $Y$ come segue
+    \begin{align}
+        Y_e := d_eF(X_e) \qquad Y_h := d_eL_h(Y_e)
+    \end{align}
+    per ogni $h \in H$, dove in questo caso con $e$ denotiamo sia l'elemento neutro di $X$ che l'elemento neutro di $Y$ e analogamente con $L_h$ in questo caso intendiamo la mappa $L_h : h' \in H \mapsto hh' \in H$. Osserviamo che
+    \begin{align}
+        d_gF(X_g) &= d_gF(d_eL_g(X_e)) \\
+        &= d_e(F \circ L_g)(X_e) \\
+        &= d_e(L_{F(g)} \circ F)(X_e) \\
+        &= Y_{F(g)}
+    \end{align}
+    Inoltre $Y$ è unico, infatti esiste un unico campo vettoriale invariante a sinistra tale che $Y_e = d_eF(X_e)$, infatti supponiamo che esiste $\wt{Y}$ invariante a sinistra tale che $\wt{Y}_e = d_eF(X_e)$, allora per ogni $h \in H$ si ha che
+    \begin{align}
+        \wt{Y}_h = d_eL_h(X_e) = Y_h
+    \end{align}
+    per definizione di invarianza a sinistra, ovvero $\wt{Y} = Y$ (per campi invarianti a sinistra è sufficiente avere noto il loro comportamento nell'elemento neutro del gruppo di Lie). \\
+    Infine $F_*$ è un morfismo di algebre di Lie, infatti, segue dal corollario \ref{CorrParLie} che $[F_*X_1, F_*X_2]$ è $F$-correlato a $[X_1, X_2]$.
+\end{proof}
 
+\section{Esercizi}
+\gr{1.} Dimostrare che $Lie(GL_n(\R)) \cong \mathfrak{gl}_n(\R)$ canonicamente come algebre di Lie. \\
 
+\gr{2.} Verificare la funtorialità di $F_* : Lie(G) \longrightarrow Lie(H)$.
+
+\chapter{Sommersioni, immersioni e embedding}
+\begin{defn}
+    siano $M, N$ varietà differenziabili e $F : M \longrightarrow N$ liscia, chiamiamo \co{rango di F in} $p \in M$ il numero
+    \begin{align}
+        \operatorname{rank}_pF = \operatorname{rank} d_pF
+    \end{align}
+    Se per ogni $p \in M$ si ha $\operatorname{rank}_pF = k$ costante diciamo che il rango di $F$ è $k$.
+\end{defn}
+\begin{defn}
+    siano $M, N$ varietà differenziabili, $\dim M = m$, $\dim n = n$, e $F : M \longrightarrow N$ liscia, allora: \\
+    \gr{1.} se $\operatorname{rank} F = n$, ovvero $d_pF$ è suriettiva per ogni $p \in M$, diciamo che $F$ è una \co{sommersione}. \\
+    \gr{2.} se $\operatorname{rank} F = m$, ovvero $d_pF$ è iniettiva per ogni $p \in M$, diciamo che $F$ è un'\co{immersione}. \\
+    \gr{3.} se $F$ è un'immersione e un omeomorfismo con l'immagine in topologia di sottinsieme diciamo che $F$ è un \co{embedding}.
+\end{defn}
+\begin{ex}
+    siano $M_1, M_2$ varietà differenziabili e $\pi : M_1 \times M_2 \longrightarrow M_1$ la mappa $\pi : (p_1, p_2) \in M_1 \times M_2 \mapsto p_1 \in M_1$, allora $\pi$ è una sommersione. \\
+    Siano $N_1, N_2$ varietà differenziabili e $\pi : N_1 \longrightarrow N_1 \times N_2$ la mappa $\iota : q_1 \in N_1 \mapsto (q_1, q) \in N_1 \times N_2$ per qualche $q \in N_2$, allora $\iota$ è un'immersione.
+\end{ex}
+\begin{rmk}
+    sia $M$ una varietà differenziabile, una curva $\s : [0, 1] \longrightarrow M$ liscia è un'immersione se e solo se $\s'(t) \neq 0$ (derivazione non nulla) per ogni $t \in [0, 1]$.
+\end{rmk}
+\begin{rmk}
+    siano $M, N$ varietà differenziabili, un diffeomorfismo locale $F : M \longrightarrow N$ è contemporaneamente una sommersione e un embedding. Infatti, per definizione per ogni $p \in M$ esiste $U_p \subset M$ intorno aperto di $p$ tale che $F|_{U_p}$ è un diffeomorfismo con l'immagine, pertanto $n = \dim M = \dim N$ e $\operatorname{rank} F = n$, ovvero $d_pF$ è un isomorfismo di spazi vettoriali per ogni $p \in M$, tuttavia in generale $F$ non è un omeomorfismo.
+\end{rmk}
+\begin{rmk}
+    sia $M$ una varietà differenziabile e $(E, \pi)$ un fibrato vettoriale di rango $r$ su $M$, allora $\pi$ è una sommersione. Infatti, per definizione $\pi : E \longrightarrow M$ è una mappa suriettiva tale che per ogni $p \in M$ si ha che $E_p := \pi^{-1}(p)$ è uno spazio vettoriale di dimensione $r$ e che per ogni $p \in M$ esiste un intorno aperto banalizzante $U$ e una banalizzazione locale $\chi : \pi^{-1}(U) \longrightarrow U \times \R^r$ che è un diffeomorfismo tali che $\pi = \pi_1 \circ \chi$, dove $\pi_1$ è la proiezione sulla prima coordinata. Dato che $\pi_1$ è una sommersione e $\chi$ un diffeomorfismo segue che $\pi$ è una sommersione.
+\end{rmk}
 
 
 \end{document}
