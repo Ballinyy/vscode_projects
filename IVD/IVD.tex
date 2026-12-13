@@ -2213,6 +2213,165 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \begin{rmk}
     sia $M$ una varietà differenziabile e $(E, \pi)$ un fibrato vettoriale di rango $r$ su $M$, allora $\pi$ è una sommersione. Infatti, per definizione $\pi : E \longrightarrow M$ è una mappa suriettiva tale che per ogni $p \in M$ si ha che $E_p := \pi^{-1}(p)$ è uno spazio vettoriale di dimensione $r$ e che per ogni $p \in M$ esiste un intorno aperto banalizzante $U$ e una banalizzazione locale $\chi : \pi^{-1}(U) \longrightarrow U \times \R^r$ che è un diffeomorfismo tali che $\pi = \pi_1 \circ \chi$, dove $\pi_1$ è la proiezione sulla prima coordinata. Dato che $\pi_1$ è una sommersione e $\chi$ un diffeomorfismo segue che $\pi$ è una sommersione.
 \end{rmk}
+\begin{rmk}
+    siano $M, N$ varietà differenziabili, allora se $\iota : M \longrightarrow N$ è un'immersione chiusa e iniettiva si ha che $\iota$ è un embedding. Infatti se $\iota$ è iniettiva ovviamente è anche una biezione con l'immagine, inoltre dato che $\iota$ è chiusa, si ha che l'inversa di $\iota$ (ben definita poiché $\iota$ biezione con l'immagine) è continua. 
+\end{rmk}
+\begin{thm}\label{ThmFzImpl}
+    siano $n > m$, $U \subset \R^n$ e $V \subset \R^n$ aperti che contengono l'origine e $F : U \longrightarrow V$ liscia tale che $F(0) = 0$. Se $d_0F : \R^n \longrightarrow \R^m$ è suriettiva, allora esiste $(U_0, \vp)$ carta di $U$ tale che
+    \begin{align}
+        F \circ \vp^{-1}(x_1, \dots, x_n) = (x_1, \dots, x_m)
+    \end{align}
+    per ogni $(x_1, \dots, x_n) \in U$.
+\end{thm}
+\begin{thm}\label{ThmImmLoc}
+    siano $n < m$, $U \subset \R^n$ e $V \subset \R^m$ aperti che contengono l'origine e $F : U \longrightarrow V$ liscia tale che $F(0) = 0$. Se $d_0F : \R^n \longrightarrow \R^m$ è iniettiva, allora esistono $(U_0, \vp)$ carta di e $(V_0, \psi)$ carta di $V$ tali che
+    \begin{align}
+        \psi \circ F \circ \vp^{-1}(x_1, \dots, x_n) = (x_1, \dots, x_m, 0, \dots, 0)
+    \end{align}
+    per ogni $(x_1, \dots, x_n) \in U$.
+\end{thm}
+\begin{thm}\label{ThmDelRango}
+    siano $k \leq n, m$, $U \subset \R^n$ e $V \subset \R^m$ aperti che contengono l'origine, $F : U \longrightarrow V$ liscia tale che $\operatorname{rank}_pF = k$ costantemente in un intorno dell'origine in $U \subset \R^n$. Allora esistono $(U_0, \vp)$ carta di $U$ e $(V_0, \psi)$ carta di $V$ tali che
+    \begin{align}
+        \psi \circ F \circ \vp^{-1}(x_1, \dots, x_n) = (x_1, \dots, x_k, 0, \dots, 0)
+    \end{align}
+    per ogni $(x_1, \dots, x_n) \in U$.
+\end{thm}
+\begin{proof}
+    fissato $\operatorname{rank}_pF = k$ in un intorno dell'origine contenuto in $U \subset \R^n$, indichiamo
+    \begin{align}
+        \R^n = \{(x, y)\} \qquad \R^m = \{(u, v)\}
+    \end{align}
+    dove
+    \begin{align}
+        x = (x_1, \dots, x_k) \qquad y = (y_1, \dots, y_{n - k}) \\
+        u = (u_1, \dots, u_k) \qquad v = (v_1, \dots, v_{n - k})
+    \end{align}
+    Allora possiamo scrivere la funzione $F : U \longrightarrow V$ come
+    \begin{align}
+        F : (x, y) \in \R^n \mapsto (Q(x, y), R(x, y)) \in \R^m
+    \end{align}
+    per opportune $Q : \R^n \longrightarrow \R^k$ e $R : \R^n \longrightarrow \R^{m - k}$ lisce. Allora
+    \begin{align}
+        d_0F = \begin{pmatrix}
+            \left.\frac{\d Q}{\d x}\right|_0 & \left.\frac{\d Q}{\d y}\right|_0 \\
+            \left.\frac{\d R}{\d x}\right|_0 & \left.\frac{\d R}{\d y}\right|_0
+        \end{pmatrix}
+    \end{align}
+    Per ipotesi $\operatorname{rank}_pF = k$ costantemente in un intorno dell'origine contenuto in $U \subset \R^n$, quindi, per il \co{teorema degli orlati}, esiste una sottomatrice $k \times k$ di $d_0F$ che ha determinante non nullo. A meno di riordinare gli elementi delle basi canoniche di $\R^n$ e $\R^m$ possiamo supporre che tale sottomatrice sia quella in alto a sinistra, ovvero che
+    \begin{align}
+        \det \left.\frac{\d Q}{\d x}\right|_0 \neq 0
+    \end{align}
+    e per continuità di $\frac{\d Q}{\d x}$ anche in un intorno dell'origine. Sia $\vp : U \longrightarrow \R^n$ la mappa
+    \begin{align}
+        \vp : (x, y) \in U \mapsto (Q(x, y), y) \in \R^n
+    \end{align}
+    Allora
+    \begin{align}
+        d_0\vp = \begin{pmatrix}
+            \left.\frac{\d Q}{\d x}\right|_0 & \left.\frac{\d Q}{\d y}\right|_0 \\
+            0 & 1
+        \end{pmatrix}
+    \end{align}
+    Osserviamo che $\det d_0\vp = \det \left.\frac{\d Q}{\d x}\right|_0 \neq 0$, pertanto per il \co{teorema della funzione inversa} esistono $U_0$ intorno dell'origine contenuto in $U$ e $\wt{U}_0$ intorno dell'origine in $\R^n$ tali che $\vp|_{U_0} : U_0 \longrightarrow \wt{U}_0$ è invertibile. Poniamo
+    \begin{align}
+        \vp^{-1} : \wt{U}_0 \longrightarrow U_0 \qquad \vp^{-1} : (x, y) \in \wt{U}_0 \mapsto (A(x, y), B(x, y)) \in U_0
+    \end{align}
+    mappa inversa di $\vp$ in $\wt{U}_0$. Vediamo che forma hanno le mappe $A$ e $B$. Per definizione
+    \begin{align}
+        (x, y) &= \vp \circ \vp^{-1}(x, y) \\
+        &= (Q(A(x, y)), B(x, y))
+    \end{align}
+    per ogni $(x, y) \in \wt{U}_0$, pertanto necessariamente deve valere $x = Q(A(x, y))$ e $B(x, y) = y$ per ogni $(x, y) \in \wt{U}_0$. Ora per $(x, y) \in \wt{U}_0$ si ha
+    \begin{align}
+        F \circ \vp^{-1}(x, y) &= F(A(x, y), y) \\
+        &= (Q(A(x, y), y), R(A(x, y), y)) \\
+        &= (x, \wt{R}(x, y))
+    \end{align}
+    dove si è posto $\wt{R}(x, y) := R(A(x, y), y)$ per ogni $(x, y) \in \wt{U}_0$. Osserviamo che se $m > n$ il teorema è dimostrato, $x \in \R^k$ e non comparirebbe la componente $\wt{R}$. \\
+    Ora
+    \begin{align}
+        d(F \circ \vp^{-1}) = \begin{pmatrix}
+            1 & 0 \\
+            \frac{\d \wt{R}}{\d x} & \frac{\d \wt{R}}{\d y}
+        \end{pmatrix}
+    \end{align}
+    ed ha rango costante in $\wt{U}_0$ dato che $\vp^{-1}$ è un diffeomorfismo. Sempre per il \co{teorema degli orlati}, segue che ogni $k + 1 \times k + 1$ sottomatrice è singolare, pertanto concludiamo che $\frac{\d \wt{R}}{\d y} = 0$ in $\wt{U}_0$, ovvero $\wt{R}(x, y) = \wt{R}(x)$ per ogni $(x, y) \in \wt{U}_0$ (a meno di ridefinire $\wt{R})$. Quindi
+    \begin{align}
+        F \circ \vp^{-1}(x, y) = (x, \wt{R}(x))
+    \end{align}
+    Allora poniamo $V_0 := \{(u, v) \in V : (u, 0) \in V\}$ e
+    \begin{align}
+        \psi : (u, v) \in V_0 \mapsto (u, v - \wt{R}(u))
+    \end{align}
+    $\psi$ ovviamente è un diffoemorfismo
+    \begin{align}
+        \psi \circ F \circ \vp^{-1}(x, y) = \psi(x, \wt{R}(x)) = (x, 0)
+    \end{align}
+    per ogni $(x, y) \in \wt{U}_0$, ovvero si ottiene la tesi.
+\end{proof}
+\begin{rmk}
+    il \co{teorema del rango globale} implica sia il \co{teorema della funzione implicita} che il \co{teorema di immersione locale}.
+\end{rmk}
+Il teorema generale su varietà differenziabile segue immediamente come corollario del \co{teorema del rango globale} su spazi euclidei.
+\begin{thm}\label{ThmRankGlob}
+    siano $M, N$ varietà differenziabili di dimensione $m$ e $n$ rispettivamente, $p \in M$ e $F : M \longrightarrow N$ liscia tale che $\operatorname{rank}_pF = k$ in un intorno di $p$. Allora esistono $(U_p, \vp)$ carta di $M$ e $(V_p, \psi)$ carta di $N$ tali che
+    \begin{align}
+        \psi \circ F \circ \vp^{-1}(x_1, \dots, x_n) = (x_1, \dots, x_k, 0, \dots, 0)
+    \end{align}
+    per ogni $(x_1, \dots, x_n) \in \vp(U_p)$.
+\end{thm}
+\begin{prop}\label{PropUnivImm}
+    siano $M, N, P$ varietà differenziabili, $\iota : M \longrightarrow N$ un'immersione iniettiva, allora $F : P \longrightarrow M$ continua è liscia se e solo se $\iota \circ F$ è liscia.
+\end{prop}
+\begin{proof}
+    $(\rightarrow)$ ovviamente se $F$ è liscia si ha che $\iota \circ F$ è liscia dato che è composizione di funzioni lisce. \\
+    $(\leftarrow)$ Supponiamo che $\iota \circ F : P \longrightarrow N$ è liscia e siano $p \in P$, $q = F(p) \in M$ e $r = \iota(q) \in N$.
+    Per il \co{teorema del rango globale} \ref{ThmRankGlob}, esistono $(U, \vp)$ carta di $M$ in $q$ e $(V, \psi)$ carta di $N$ in $r$ tali che
+    \begin{align}
+        \psi \circ \iota \circ \vp^{-1}(x_1, \dots, x_m) = (x_1, \dots, x_m, 0, \dots, 0) \in \psi(V) \subset \R^n
+    \end{align}
+    dato che $\operatorname{rank}\iota = m$ su $M$ per ipotesi. Poniamo
+    \begin{align}
+        \pi = \vp^{-1} \circ \wt{\pi} \circ \psi : V \longrightarrow U
+    \end{align}
+    dove
+    \begin{align}
+        \wt{\pi} : \R^n \longrightarrow \R^m \qquad \wt{\pi} : (x_1, \dots, x_n) \in \R^n \mapsto (x_1, \dots, x_m) \in \R^m
+    \end{align}
+    Osserviamo che
+    \begin{align}
+        \pi \circ \iota &= \vp^{-1} \circ (\vp \circ \pi \circ \psi^{-1}) \circ (\psi \circ \iota \circ \vp^{-1}) \circ \vp \\
+        &= \vp^{-1} \circ \wt{\pi} \circ (\psi \circ \iota \circ \vp^{-1}) \circ \vp \\
+        &= \vp^{-1} \circ \id_{\vp(U)} \circ \vp = \id_{U}
+    \end{align}
+    Inoltre, per ipotesi di continuità di $F$, si ha che esiste $W$ intorno di $p$ in $M$ tale che $F(W) \subset U$, pertanto su $W$ si ha che $F = \pi \circ \iota F$, che è liscia dato che $\pi$ è liscia e $\iota \circ F$ è liscia per ipotesi.
+\end{proof}
+\begin{defn}
+    siano $M, N$ varietà differenziabili, un'immersione iniettiva $\iota : M \longrightarrow N$ è detta \co{embedding debole} se vale la \co{proprietà universale delle immersioni} senza supporre che $F$ sia continua.
+\end{defn}
+\begin{ex}
+    consideriamo la curva
+    \begin{align}
+        \gamma : \left(-\frac{\pi}{2}, \frac{3\pi}{2}\right) \longrightarrow \R^2 \qquad \gamma : t \mapsto \begin{pmatrix}
+            \sin 2t \\
+            \cos t
+        \end{pmatrix}
+    \end{align}
+    Osserviamo che $\gamma$ è un immersione iniettiva. Sia
+    \begin{align}
+        F : \left(-\frac{\pi}{2}, \frac{3\pi}{2}\right) \longrightarrow \left(-\frac{\pi}{2}, \frac{3\pi}{2}\right) \qquad F : t \mapsto \begin{cases}
+            -t \quad &- \pi/2 < t \leq \pi/2 \\
+            -t + 2\pi \quad &\pi/2 < t \leq 3\pi/2
+        \end{cases}
+    \end{align}
+    Allora notiamo che $\gamma \circ F$ è liscia anche se $F$ non è liscia, pertanto $\gamma$ è un'immersione iniettiva ma non un embedding debole.
+\end{ex}
+
+\section{Esercizi}
+\gr{1.} siano $M, N, P$ varietà differenziabili e $\pi : M \longrightarrow N$ una sommersione suriettiva, dimostrare che $F : N \longrightarrow P$ è liscia se e solo se $F \circ \pi$ è liscia.
+
+\chapter{Sottovarietà}
 
 
 \end{document}

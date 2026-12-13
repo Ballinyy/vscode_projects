@@ -60,7 +60,7 @@
 \newcommand{\normal}{\mathrm}
 \newcommand{\G}{\mathcal{G}}
 \newcommand{\A}{\mathcal{A}}
-\newcommand{\cP}{\mathcal{P}}
+\renewcommand{\P}{\mathcal{P}}
 \newcommand{\U}{\mathcal{U}}
 \newcommand{\V}{\mathcal{V}}
 \newcommand{\qpsys}{(q,p)=(q_1,\ldots,q_n,p_1,\ldots,p_n)}
@@ -486,7 +486,7 @@
 \newcommand{\zeroK}[1]{#1^{(0,\cK)}}
 \newcommand{\due}[1]{#1^{(-2)}}
 \newcommand{\buon}[1]{#1^{\ge 2}}
-\newcommand{\costa}{C e^{C(\teta,p){\pa{\frac{\sigma}{2}}}^{-3/\teta}}}  %% la costante del lemma eqz homologica
+\newcommand{\costa}{C e^{C(\teta,p){\pa{\frac{\s}{2}}}^{-3/\teta}}}  %% la costante del lemma eqz homologica
 \newcommand{\call}{\mathcal{L}}
 \newcommand{\esp}[2]{e^{\set{#1, #2}}}
 \newcommand{\red}[1]{\textcolor{red}{#1}}
@@ -592,10 +592,10 @@
 \maketitle
 \tableofcontents
 
-\chapter{Misure su $\sigma$-algebre}
-\section{Algebre e $\sigma$-algebre}
+\chapter{Misure su $\s$-algebre}
+\section{Algebre e $\s$-algebre}
 \begin{defn}
-sia $X$ un insieme, $\A \subset \cP(X)$ è detta \textit{algebra} se: \\
+sia $X$ un insieme, $\A \subset \P(X)$ è detta \textit{algebra} se: \\
 \textbf{1.} $\emptyset \in \A$. \\
 \textbf{2.} $A \cup B \in \A$ per ogni $A, B \in \A$ (chiusa rispetto a unioni finite). \\
 \textbf{3.} $X \setminus A \in \A$ per ogni $A \in \A$ (chiusu rispetto al passaggio al complementare).
@@ -608,16 +608,16 @@ se $A, B \in \A$ anche $A \cap B \in \A$, infatti $X \setminus A, X \setminus B 
 per il \textit{teorema di De Morgan}, quindi anche $X \setminus (X \setminus (A \cap B)) = A \cap B \in \A$. Concludiamo che un'algebra è anche chiusa per intersezioni finite.
 \end{rmk}
 \begin{defn}
-$\A \subset \cP(X)$ è detta $\sigma$-\textit{algebra} se $\A$ è un'algebra e data $(A_n)_{n \in \N} \subset \A$ si ha $A = \bigcup_{n \in \N} A_n \in \A$, ovvero se è chiusa anche per unioni numeribili.
+$\A \subset \P(X)$ è detta $\s$-\textit{algebra} se $\A$ è un'algebra e data $(A_n)_{n \in \N} \subset \A$ si ha $A = \bigcup_{n \in \N} A_n \in \A$, ovvero se è chiusa anche per unioni numeribili.
 \end{defn}
 \begin{rmk}
-sempre per il \textit{teorema di De Morgan}, se $\A$ è una $\sigma$-algebra è anche chiusa per intersezioni numerabili.
+sempre per il \textit{teorema di De Morgan}, se $\A$ è una $\s$-algebra è anche chiusa per intersezioni numerabili.
 \end{rmk}
 \begin{ex}
-$(1)$ $\cP(X)$ e $\{\emptyset, X\}$ sono esempi banali di $\sigma$-algebre. \\ \\
+$(1)$ $\P(X)$ e $\{\emptyset, X\}$ sono esempi banali di $\s$-algebre. \\ \\
 $(2)$ Dato $X$ insieme tale che $|X| = \infty$ si ha che
 \begin{align}
-    \A = \{E \in \cP(X) : |E| < \infty \text{ o } |X \setminus E| < \infty|\}
+    \A = \{E \in \P(X) : |E| < \infty \text{ o } |X \setminus E| < \infty|\}
 \end{align}
 è un'algebra. Infatti, dati $E_1, E_2 \in \A$ tali che $|E_1|, |E_2| < \infty$ si ha
 \begin{align}
@@ -628,12 +628,12 @@ Invece, se $|X \setminus E_1|, |X \setminus E_2| < \infty$ si ha
     |X \setminus (E_1 \cup E_2)| = |(X \setminus E_1) \cap (X \setminus E_2)| < \infty
 \end{align}
 ovvero $X \setminus (E_1 \cup E_2) \in \A$, quindi, per definizione di $\A$, anche $E_1 \cup E_2 \in \A$. \\
-Tuttavia, $\A$ non è una $\sigma$-algebra, infatti se $(E_n)_{n \in \N} \subset \A$ non è detto che $E = \bigcup_{n \in \N} E_n$ sia finito o che $X \setminus E$ lo sia (nel primo caso è sufficiente prendere una successione di insieme disgiunti, anche finiti, nel secondo, se $X \cong \N$, è sufficiente porre $E_k = \{k^2\}$, $k \in \N$, lo stesso se $X$ è non numerabile) \\ \\
+Tuttavia, $\A$ non è una $\s$-algebra, infatti se $(E_n)_{n \in \N} \subset \A$ non è detto che $E = \bigcup_{n \in \N} E_n$ sia finito o che $X \setminus E$ lo sia (nel primo caso è sufficiente prendere una successione di insieme disgiunti, anche finiti, nel secondo, se $X \cong \N$, è sufficiente porre $E_k = \{k^2\}$, $k \in \N$, lo stesso se $X$ è non numerabile) \\ \\
 $(3)$ Dato $X$ insieme tale che $|X| = \infty$ si ha che
 \begin{align}
-    \A = \{E \in \cP(X) : E \text{ o } X \setminus E \text{ è numerabile}\}
+    \A = \{E \in \P(X) : E \text{ o } X \setminus E \text{ è numerabile}\}
 \end{align}
-è una $\sigma$-algebra. Infatti, data $(E_n)_{n \in \N} \subset \A$ tale che $E_k$ è numerabile per ogni $k \in \N$ si ha
+è una $\s$-algebra. Infatti, data $(E_n)_{n \in \N} \subset \A$ tale che $E_k$ è numerabile per ogni $k \in \N$ si ha
 \begin{align}
     E = \bigcup_{n \in \N} E_n
 \end{align}
@@ -662,7 +662,7 @@ Mentre
     \end{cases}
 \end{align}
 In ogni caso appartiene ad $\A$ per definizione. \\
-Tuttavia, $\A$ non è una $\sigma$-algebra, infatti, posto
+Tuttavia, $\A$ non è una $\s$-algebra, infatti, posto
 \begin{align}
     I_k = \left(\frac{1}{4k + 1}, \frac{1}{4k}\right) \qquad k \in \N
 \end{align}
@@ -673,23 +673,23 @@ si ha $I_k \in \A$ per ogni $k \in \N$ ma
 è unione numerabile disgiunta, pertanto non può essere espresso come unione finita di intervalli della forma $[a, b)$, $a < b$.
 \end{ex}
 \begin{defn}
-sia $X$ un insieme e $\E \subset \cP(X)$ un'algebra, chiamiamo $\sigma$-\textit{algebra generata da} $\E$ la più piccola $\sigma$-algebra che contiene $\E$ è la denotiamo con $\sigma(\E)$.
+sia $X$ un insieme e $\E \subset \P(X)$ un'algebra, chiamiamo $\s$-\textit{algebra generata da} $\E$ la più piccola $\s$-algebra che contiene $\E$ è la denotiamo con $\s(\E)$.
 \end{defn}
 \begin{ex}
 $(1)$ poniamo $X = \{1, \dots, n\}$ e
 \begin{align}
     \E = \{\{1\}, \{2\}, \dots, \{n - 1\}, \{n - 1, n\}\}
 \end{align}
-La $\sigma$-algebra generata da $\E$ deve contenere $\cP(\{1, \dots, n - 2\})$ e $\{n - 1, n\}$, pertanto
+La $\s$-algebra generata da $\E$ deve contenere $\P(\{1, \dots, n - 2\})$ e $\{n - 1, n\}$, pertanto
 \begin{align}
-    \sigma(\E) = \{A \cup B : A \in \cP(\{1, \dots, n - 1\}), B = \emptyset, \{n - 1, n\}\}
+    \s(\E) = \{A \cup B : A \in \P(\{1, \dots, n - 1\}), B = \emptyset, \{n - 1, n\}\}
 \end{align}
 $(2)$ Posto $X = \R$ e
 \begin{align}
     \E = \{[a, b) : a < b, a, b \in \R\}
 \end{align}
-si ha che $\sigma(\E) = \B(\R)$, dove $\B(\R)$ è la $\sigma$-algebra dei \textit{boreliani} di $\R$, ovvero la $\sigma$-algebra generata dagli aperti di $\R$. \\
-Per dimostrare l'uguaglianza è sufficiente dimostrare che i generatore di un insieme si trovano nella $\sigma$-algebra generata dall'altro e viceversa. In particolare, posti $a < b, c < d$ e scelto $\alpha$ opportuno affinché $c + \alpha < d$, si ha
+si ha che $\s(\E) = \B(\R)$, dove $\B(\R)$ è la $\s$-algebra dei \textit{boreliani} di $\R$, ovvero la $\s$-algebra generata dagli aperti di $\R$. \\
+Per dimostrare l'uguaglianza è sufficiente dimostrare che i generatore di un insieme si trovano nella $\s$-algebra generata dall'altro e viceversa. In particolare, posti $a < b, c < d$ e scelto $\alpha$ opportuno affinché $c + \alpha < d$, si ha
 \begin{align}
     [a, b) &= \bigcap_{n \in \N} \left(a - \frac{1}{n}, b\right) \\
     (c, d) &= \bigcup_{n \in \N} \left[c + \frac{\alpha}{n}, d\right)
@@ -698,12 +698,12 @@ Per dimostrare l'uguaglianza è sufficiente dimostrare che i generatore di un in
 
 \section{Misure}
 \begin{defn}
-dato $X$ insieme e $\A \subset \cP(X)$ una $\sigma$-algebra, $\mu : \A \longrightarrow [0, \infty]$ è detta \textit{misura} se: \\
+dato $X$ insieme e $\A \subset \P(X)$ una $\s$-algebra, $\mu : \A \longrightarrow [0, \infty]$ è detta \textit{misura} se: \\
 \textbf{1.} data $(A_n)_{n \in \N} \subset \A$ tale che $A_i \cap A_j = \emptyset$ se $i \neq j$ si ha
 \begin{align}
     \mu\left(\bigcup_{n \in \N} A_n\right) = \sum_{n \in \N} \mu(A_n)
 \end{align}
-ovvero se è $\sigma$-\textit{additiva}. \\
+ovvero se è $\s$-\textit{additiva}. \\
 \textbf{2.} $\mu(\emptyset) = 0$.
 \end{defn}
 \begin{rmk} si vede immediatamente che ogni misura è anche una funzione additiva, infatti
@@ -712,29 +712,29 @@ ovvero se è $\sigma$-\textit{additiva}. \\
 \end{align}
 \end{rmk}
 \begin{ex}
-$(1)$ dato $X$ insieme discreto e $\A = \cP(X)$, poniamo
+$(1)$ dato $X$ insieme discreto e $\A = \P(X)$, poniamo
 \begin{align}
-    \mu : A \in \cP(X) \mapsto \begin{cases}
+    \mu : A \in \P(X) \mapsto \begin{cases}
         \infty \qquad &|A| = \infty \\
         |A| \qquad &|A| < \infty
     \end{cases}
 \end{align}
-Inoltre, data $(A_n)_{n \in \N} \subset \cP(X)$, poniamo
+Inoltre, data $(A_n)_{n \in \N} \subset \P(X)$, poniamo
 \begin{align}
     \mu\left(\bigcup_{n \in \N} A_n\right) = \begin{cases}
         \infty \qquad &|A_i| = \infty \text{ per qualche } i \in \N \\
         \sum_{n \in \N} |A_n| \qquad &A_i \cap A_j = \emptyset, i \neq j
     \end{cases}
 \end{align}
-Si vede immediatamente che $\mu$ è $\sigma$-additiva e che $\mu(\emptyset) = 0$ (per defizione), quindi $\mu$ è una misura, in particolare è detta \textit{misura di conteggio}. \\ \\
-$(2)$ Poniamo $X = \N$ e $\A = \cP(X)$, allora
+Si vede immediatamente che $\mu$ è $\s$-additiva e che $\mu(\emptyset) = 0$ (per defizione), quindi $\mu$ è una misura, in particolare è detta \textit{misura di conteggio}. \\ \\
+$(2)$ Poniamo $X = \N$ e $\A = \P(X)$, allora
 \begin{align}
-    \mu : A \in \cP(X) \mapsto \begin{cases}
+    \mu : A \in \P(X) \mapsto \begin{cases}
         \sum_{a \in A} 2^{-a} \qquad &|A| < \infty \\
         \infty \qquad &|A| = \infty
     \end{cases}
 \end{align}
-è additiva, ma non $\sigma$-additiva. Infatti, dati $A, B \in \cP(X)$ disgiunti, si ha che
+è additiva, ma non $\s$-additiva. Infatti, dati $A, B \in \P(X)$ disgiunti, si ha che
 \begin{align}
     \mu(A \cup B) = \sum_{a \in A}2^{-a} + \sum_{b \in B}2^{-b} = \mu(A) + \mu(B)
 \end{align}
@@ -758,11 +758,11 @@ Infatti $B = A \cup (B \setminus A)$, unione disgiunta, quindi
 \end{align}
 per positività di $\mu$.
 \end{rmk}
-\begin{rmk} dati $\mu$ additiva su $\A$ $\sigma$-algebra e $(A_n)_{n \in \N} \subset \A$ disgiunti, si ha che
+\begin{rmk} dati $\mu$ additiva su $\A$ $\s$-algebra e $(A_n)_{n \in \N} \subset \A$ disgiunti, si ha che
 \begin{align}
     \mu\left(\bigcup_{n \in \N} A_n\right) \geq \sum_{n \in \N} \mu(A_n)
 \end{align}
-ovvero $\mu$ $\sigma$-\textit{supadditiva}. Infatti
+ovvero $\mu$ $\s$-\textit{supadditiva}. Infatti
 \begin{align}
     \bigcup_{n \leq k} A_n \subset \bigcup_{n \in \N} A_n
 \end{align}
@@ -776,13 +776,13 @@ per ogni $k \in \N$, passando al limite
 \end{align}
 \end{rmk}
 \begin{defn}
-dati $X$ insieme e $\A \subset \cP(X)$ $\sigma$-algebra, $\mu : \A \longrightarrow [0, \infty]$ è detta $\sigma$-\textit{subadditiva} se, dato $(A_n)_{n \in \N} \subset \A$, si ha
+dati $X$ insieme e $\A \subset \P(X)$ $\s$-algebra, $\mu : \A \longrightarrow [0, \infty]$ è detta $\s$-\textit{subadditiva} se, dato $(A_n)_{n \in \N} \subset \A$, si ha
 \begin{align}
     \mu\left(\bigcup_{n \in \N} A_n\right) \leq \sum_{n \in \N} \mu(A_n)
 \end{align}
 \end{defn}
 \begin{prop}\label{Add->SubAdd}
-dati $X$ insieme e $\A \subset \cP(X)$ $\sigma$-algebra, se $\mu : \A \longrightarrow [0, \infty]$ è $\sigma$-additiva allora $\mu$ è anche $\sigma$-subadditiva.
+dati $X$ insieme e $\A \subset \P(X)$ $\s$-algebra, se $\mu : \A \longrightarrow [0, \infty]$ è $\s$-additiva allora $\mu$ è anche $\s$-subadditiva.
 \end{prop}
 
 \begin{proof}
@@ -801,20 +801,20 @@ Pertanto
 dato che $\widetilde{A}_k \subset A_k$ per ogni $k \in \N$.
 \end{proof}
 \begin{cor}
-dati $X$ insieme, $\A \subset \cP(X)$ $\sigma$-algebra e $\mu : \A \longrightarrow [0, \infty]$ additiva, sono equivalenti: \\
-\textbf{1.} $\mu$ $\sigma$-additiva. \\
-\textbf{2.} $\mu$ $\sigma$-subadditiva.
+dati $X$ insieme, $\A \subset \P(X)$ $\s$-algebra e $\mu : \A \longrightarrow [0, \infty]$ additiva, sono equivalenti: \\
+\textbf{1.} $\mu$ $\s$-additiva. \\
+\textbf{2.} $\mu$ $\s$-subadditiva.
 \end{cor}
 
 \begin{proof}
 $(1 \rightarrow 2)$ per la proposizione \ref{Add->SubAdd}. \\
-$(2 \rightarrow 1)$ Abbiamo visto che se $\mu$ è additiva su $\A$ allora $\mu$ è anche $\sigma$-supadditiva, pertanto la tesi segue confrontando con l'ipotesi.
+$(2 \rightarrow 1)$ Abbiamo visto che se $\mu$ è additiva su $\A$ allora $\mu$ è anche $\s$-supadditiva, pertanto la tesi segue confrontando con l'ipotesi.
 \end{proof}
 \begin{defn}
-siano $X$ un insieme e $(A_i)_{i \in I} \subset \cP(X)$, con $I$ insieme di indici, diremo che $(A_i)_{i \in I}$ è \textit{crescente} (\textit{decrescente}) se $A_i \subset A_j$ ($A_i \sup A_j$) per ogni $i > j$.
+siano $X$ un insieme e $(A_i)_{i \in I} \subset \P(X)$, con $I$ insieme di indici, diremo che $(A_i)_{i \in I}$ è \textit{crescente} (\textit{decrescente}) se $A_i \subset A_j$ ($A_i \sup A_j$) per ogni $i > j$.
 \end{defn}
 \begin{prop}\label{LimCresc}
-dati $X$ insieme, $\A \subset \cP(X)$ algebra, $\mu$ $\sigma$-additiva e $(A_n)_{n \in \N}$ crescente, posto
+dati $X$ insieme, $\A \subset \P(X)$ algebra, $\mu$ $\s$-additiva e $(A_n)_{n \in \N}$ crescente, posto
 \begin{align}
     A := \bigcup_{n \in \N} A_n \in \A
 \end{align}
@@ -833,7 +833,7 @@ unione disgiunta, inoltre sappiamo che $\mu(A_{k + 1} \setminus A_k) = \mu(A_{k 
 dato che $\mu(A_k) = \mu(A_1) + \sum_{n \leq k - 1} \mu(A_{n + 1}) - \mu(A_n)$ per ogni $k \in \N$.
 \end{proof}
 \begin{prop}\label{LimDecresc}
-dati $X$ insieme, $\A \subset \cP(X)$ algebra, $\mu$ $\sigma$-additiva tale che $\mu(X) < \infty$ e $(A_n)_{n \in \N} \subset \A$ decrescente, posto
+dati $X$ insieme, $\A \subset \P(X)$ algebra, $\mu$ $\s$-additiva tale che $\mu(X) < \infty$ e $(A_n)_{n \in \N} \subset \A$ decrescente, posto
 \begin{align}
     A := \bigcap_{n \in \N} A_n
 \end{align}
@@ -859,7 +859,7 @@ unione disgiunta, inoltre sappiamo che $\mu(B_{k + 1} \setminus B_k) = \mu(B_{k 
 In particolare $\mu(X \setminus A) = \mu(X) - \mu(A)$, mentre $\mu(B_n) = \mu(X) - \mu(A_n)$, quindi si ottiene la tesi.
 \end{proof}
 \begin{cor}
-se $\mu(A) = \lim_n \mu(A_n)$ e $\mu$ è additiva, si ha $\mu$ $\sigma$-additiva.
+se $\mu(A) = \lim_n \mu(A_n)$ e $\mu$ è additiva, si ha $\mu$ $\s$-additiva.
 \end{cor}
 
 \begin{proof}
@@ -877,7 +877,7 @@ Pertanto, per la proposizione \ref{LimCresc}, si ha che
 \end{align}
 quindi la tesi.
 \end{proof}
-\begin{defn} siano $X$ un insieme e $(A_n)_{n \in \N} \subset \cP(X)$, poniamo
+\begin{defn} siano $X$ un insieme e $(A_n)_{n \in \N} \subset \P(X)$, poniamo
 \begin{align}
     \limsup_n A_n := \bigcap_{n \in \N}\left(\bigcup_{k \geq n} A_k\right) \qquad \liminf_n A_n := \bigcup_{n \in \N}\left(\bigcap_{k \geq n} A_k\right) 
 \end{align}
@@ -902,7 +902,7 @@ per ogni $n_2 \geq n_1$, pertanto
 \end{align}
 \end{rmk}
 \begin{lemma}
-dati $X$ insieme, $\A \subset \cP(X)$ $\sigma$-algebra, $\mu : \A \longrightarrow [0, \infty)$ $\sigma$-additiva e finita e $(A_n)_{n \in \N} \subset \A$, allora
+dati $X$ insieme, $\A \subset \P(X)$ $\s$-algebra, $\mu : \A \longrightarrow [0, \infty)$ $\s$-additiva e finita e $(A_n)_{n \in \N} \subset \A$, allora
 \begin{align}
     \mu(\liminf_n A_n) \leq \liminf_n \mu(A_n) \leq \limsup_n \mu(A_n) \leq \mu(\limsup_n A_n)
 \end{align}
@@ -933,7 +933,7 @@ per ogni $n \in \N$. Notiamo che $(C_n)_{n \in \N}$ è decrescente, per la propo
 quindi la tesi.
 \end{proof}
 \begin{lemma}[di Borel-Cantelli]
-dati $X$ insieme, $\A \subset \cP(X)$ $\sigma$-algebra, $\mu : \A \longrightarrow [0, \infty)$ $\sigma$-additiva e finita e $(A_n)_{n \in \N} \subset \A$ tale che
+dati $X$ insieme, $\A \subset \P(X)$ $\s$-algebra, $\mu : \A \longrightarrow [0, \infty)$ $\s$-additiva e finita e $(A_n)_{n \in \N} \subset \A$ tale che
 \begin{align}
     \sum_{n \in \N} \mu(A_n) < \infty
 \end{align}
@@ -951,7 +951,7 @@ per ogni $n \in \N$. $(B_n)_{n \in \N}$ è decrescente, per la proposizione \ref
 \end{align}
 dato che per ipotesi $\sum_{n \in \N} \mu(A_n) < \infty$.
 \end{proof}
-A questo punto, data una funzione additiva $\mu$ definita su un'algebra $\A$, siamo interessati a costruire un'estensione $\overline{\mu}$ definita su $\sigma(\A)$ che sia $\sigma$-additiva e quindi una misura. \\
+A questo punto, data una funzione additiva $\mu$ definita su un'algebra $\A$, siamo interessati a costruire un'estensione $\overline{\mu}$ definita su $\s(\A)$ che sia $\s$-additiva e quindi una misura. \\
 Ad esempio, posta
 \begin{align}
     \A = \emptyset \cup \left\{\bigcup_{i = 1}^n [a_i, b_i) : 0 \leq a_1 < b_1 \leq \dots < b_n \leq 1\right\}
@@ -964,12 +964,12 @@ Può capitare che, data $(A_n)_{n \in \N} \subset \A$ (algebra arbitraria), si a
 \begin{align}
     A := \bigcup_{n \in \N} A_n \in \A
 \end{align}
-Pertanto, poiché deve valere $\overline{\mu}|_{\A} = \mu$, richiediamo che $\mu$ sia anche $\sigma$-additiva (anche se $\A$ è solo un'algebra).
+Pertanto, poiché deve valere $\overline{\mu}|_{\A} = \mu$, richiediamo che $\mu$ sia anche $\s$-additiva (anche se $\A$ è solo un'algebra).
 \begin{defn}
-dato $X$ insieme e $\cM \subset \cP(X)$, $\cM$ è detta \textit{classe monotona} se per ogni $(A_n)_{n \in \N} \subset \cM$ monotona si ha $\lim_n A_n \in \cM$.
+dato $X$ insieme e $\cM \subset \P(X)$, $\cM$ è detta \textit{classe monotona} se per ogni $(A_n)_{n \in \N} \subset \cM$ monotona si ha $\lim_n A_n \in \cM$.
 \end{defn}
 \begin{rmk}\label{AlgClasMon}
-se $\cM$ è un'algebra e classe monotona si ha $\cM$ $\sigma$-algebra, infatti data $(A_n)_{n \in \N} \subset \cM$ poniamo
+se $\cM$ è un'algebra e classe monotona si ha $\cM$ $\s$-algebra, infatti data $(A_n)_{n \in \N} \subset \cM$ poniamo
 \begin{align}
     B_n := \bigcup_{k \leq n} A_k
 \end{align}
@@ -979,7 +979,7 @@ Allora $(B_n)_{n \in \N} \subset \cM$ è crescente, pertanto
 \end{align}
 \end{rmk}
 \begin{thm}[di Halmos]\label{ThmHalm}
-dati $X$ insieme $\A, \cM \subset \cP(X)$ con $\A$ algebra e $\cM$ classe monotona tali che $\A \subset \cM$, allora $\sigma(\A) \subset \cM$.
+dati $X$ insieme $\A, \cM \subset \P(X)$ con $\A$ algebra e $\cM$ classe monotona tali che $\A \subset \cM$, allora $\s(\A) \subset \cM$.
 \end{thm}
 
 \begin{proof}
@@ -1012,8 +1012,47 @@ Notiamo che $\A \subset \cM_A$, infatti se $B \in \A$ si ha che
     A \cup B, A \cap B, B \setminus A, A \setminus B \in \A \subset \cM_0
 \end{align}
 dato che $\A$ è un'algebra, pertanto sono appartengono anche a $\cM_A$ per come è definito. Segue che $\cM_A = \cM_0$, infatti per definizione di $\cM_A$ si ha $\cM_A \subset \cM_0$, inoltre, dato che $\cM_A$ è classe monotona e contiene $\A$ e $\cM_0$ è la classe monotona minimale che contiene $\A$, si ottiene $\cM_0 \subset \cM_A$. \\
-Infine, osserviamo che $\cM_0$ è un algebra, infatti per ogni $B \in \cM_0$ si ha $\cM_B = \cM_0$, quindi $A \cup B \in \cM_0$ e $A \setminus B, B \setminus A \in \cM_0$, per ogni $A, B \in \cM_0$ (per simmetria della definizione di $\cM_0$). Per l'osservazione \ref{AlgClasMon}, concludiamo che $\cM_0$ è una $\sigma$-algebra che contiene $\A$ e quindi $\sigma(\A) \subset \cM_0$.
+Infine, osserviamo che $\cM_0$ è un algebra, infatti per ogni $B \in \cM_0$ si ha $\cM_B = \cM_0$, quindi $A \cup B \in \cM_0$ e $A \setminus B, B \setminus A \in \cM_0$, per ogni $A, B \in \cM_0$ (per simmetria della definizione di $\cM_0$). Per l'osservazione \ref{AlgClasMon}, concludiamo che $\cM_0$ è una $\s$-algebra che contiene $\A$ e quindi $\s(\A) \subset \cM_0$.
 \end{proof}
+\begin{defn}
+    sia $X$ un insieme, $\mu^* : \P(X) \longrightarrow [0, +\infty]$ è detta \co{misura esterna} se: \\
+    \gr{1.} $\mu^*(\emptyset) = 0$. \\
+    \gr{2.} $\mu^*(A) \leq \mu^*(B)$ se $A \subset B$, ovvero $\mu^*$ crescente monotona. \\
+    \gr{3.} $\mu^*$ è $\s$-subadditiva.
+\end{defn}
+\begin{lemma}
+    siano $X$ un insieme, $\A \subset \P(X)$ un'algebra e $\mu : \A \longrightarrow [0, +\infty]$ $\s$-additiva. Per ogni $E \subset X$ poniamo
+    \begin{align}
+        \mu^*(E) = \inf\left\{\sum_n \mu(A_n) : (A_n)_n \subset \A, \bigcup_n A_n \supset E\right\}
+    \end{align}
+    Allora $\mu^* : \P(X) \longrightarrow [0, +\infty]$ è una misura esterna tale che $\mu^*|_{\A} = \mu$.
+\end{lemma}
+\begin{proof}
+    vediamo immediatamente che $\mu^*(\emptyset) = 0$. Dati $A, B \subset X$ tali che $A \subset B$ si ha che
+    \begin{align}
+        \left\{\bigcup_n A_n : \bigcup_n A_n \supset A\right\} \supset \left\{\bigcup_n A_n : \bigcup_n A_n \supset B\right\}
+    \end{align}
+    Pertanto
+    \begin{align}
+        \mu^*(A) = \inf\left\{\bigcup_n A_n : \bigcup_n A_n \supset A\right\} \leq \inf\left\{\bigcup_n A_n : \bigcup_n A_n \supset B\right\} = \mu^*(B)
+    \end{align}
+    Infine, data $(E_n)_n \subset X$ e posto $E := \bigcup_n E_n$, si ha che
+    \begin{align}
+        \mu^*(E) &= \inf\left\{\sum_n \mu(A_n) : \bigcup_n A_n \supset E\right\}
+    \end{align}
+    Sia $\e > 0$ e sia $(A_{n_k})_k \subset (A_n)_n$ tale che
+    \begin{align}
+        E_n \subset \bigcup_k A_{n_k} \qquad \mu^*(E_n) \leq \sum_k \mu(A_{n_k}) < \mu^*(E_n) + \frac{\e}{2^n}
+    \end{align}
+    (esiste per definizione di estremo inferiore), allora
+    \begin{align}
+        \mu^*(E) = \mu^*\left(\bigcup_n E_n\right) \leq \sum_{n, k} \mu(A_{n, k}) < \sum_n \mu^*(E_n) + \e
+    \end{align}
+    Dall'arbitrarietà di $\e$ segue che $\mu^*$ è subadditiva, ovvero $\mu^*$ è una misura esterna.
+\end{proof}
+\begin{thm}\label{ThmCarath}
+    siano $X$ un'insieme, $\A \subset \P(X)$ un'algebra e $\mu : \A \longrightarrow [0, +\infty]$ $\s$-additiva, allora esiste $\overline{\mu} : \s(\A) \longrightarrow [0, +\infty]$ $\s$-additiva tale che $\overline{\mu}_{\A} = \mu$. Inoltre, se $\mu$ è $\s$-finita si ha che $\overline{\mu}$ è unica.
+\end{thm}
 
 \chapter{Funzioni misurabili}
 (...)
@@ -1150,6 +1189,7 @@ Infine, osserviamo che $\cM_0$ è un algebra, infatti per ogni $B \in \cM_0$ si 
     \end{align}
     dato che $A \subset [0, 1]$. Poniamo $C := [0, 1] \setminus A$ e osserviamo che $0 < \lambda(C) < 1$, $C$ è chiuso dato che è il complementare di un aperto ($A$ è unione di intervalli aperti) e che $\mathring{C} = \emptyset$ dato che $C \subset [0, 1] \setminus \Q$ e $[0, 1] \setminus \Q$ ha interno vuoto dato che $\Q$ è denso in $\R$. 
 \end{proof}
+
 
 
 
