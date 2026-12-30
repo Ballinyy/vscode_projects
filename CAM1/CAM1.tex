@@ -562,7 +562,7 @@
 \newtheorem{rmk}[thm]{Osservazione}
 \newtheorem*{rmk*}{Osservazione}
 
-% Correzione: "equation" è il contatore delle formule (non align)
+% Correzione: "equation" è il contatore delle formule (non align*)
 \numberwithin{equation}{chapter}
 
 % Dimostrazione con "Dimostrazione:" in grassetto e spaziatura corretta
@@ -602,9 +602,9 @@ sia $X$ un insieme, $\A \subset \P(X)$ è detta \textit{algebra} se: \\
 \end{defn}
 \begin{rmk}
 se $A, B \in \A$ anche $A \cap B \in \A$, infatti $X \setminus A, X \setminus B \in \A$, per ipotesi, e
-\begin{align}
+\begin{align*}
     (X \setminus A) \cup (X \setminus B) = X \setminus (A \cap B)
-\end{align}
+\end{align*}
 per il \textit{teorema di De Morgan}, quindi anche $X \setminus (X \setminus (A \cap B)) = A \cap B \in \A$. Concludiamo che un'algebra è anche chiusa per intersezioni finite.
 \end{rmk}
 \begin{defn}
@@ -616,43 +616,43 @@ sempre per il \textit{teorema di De Morgan}, se $\A$ è una $\s$-algebra è anch
 \begin{ex}
 $(1)$ $\P(X)$ e $\{\emptyset, X\}$ sono esempi banali di $\s$-algebre. \\ \\
 $(2)$ Dato $X$ insieme tale che $|X| = \infty$ si ha che
-\begin{align}
+\begin{align*}
     \A = \{E \in \P(X) : |E| < \infty \text{ o } |X \setminus E| < \infty|\}
-\end{align}
+\end{align*}
 è un'algebra. Infatti, dati $E_1, E_2 \in \A$ tali che $|E_1|, |E_2| < \infty$ si ha
-\begin{align}
+\begin{align*}
     |E_1 \cup E_2| = |E_1| + |E_2| - |E_1 \cap E_2| < \infty
-\end{align}
+\end{align*}
 Invece, se $|X \setminus E_1|, |X \setminus E_2| < \infty$ si ha
-\begin{align}
+\begin{align*}
     |X \setminus (E_1 \cup E_2)| = |(X \setminus E_1) \cap (X \setminus E_2)| < \infty
-\end{align}
+\end{align*}
 ovvero $X \setminus (E_1 \cup E_2) \in \A$, quindi, per definizione di $\A$, anche $E_1 \cup E_2 \in \A$. \\
 Tuttavia, $\A$ non è una $\s$-algebra, infatti se $(E_n)_{n \in \N} \subset \A$ non è detto che $E = \bigcup_{n \in \N} E_n$ sia finito o che $X \setminus E$ lo sia (nel primo caso è sufficiente prendere una successione di insieme disgiunti, anche finiti, nel secondo, se $X \cong \N$, è sufficiente porre $E_k = \{k^2\}$, $k \in \N$, lo stesso se $X$ è non numerabile) \\ \\
 $(3)$ Dato $X$ insieme tale che $|X| = \infty$ si ha che
-\begin{align}
+\begin{align*}
     \A = \{E \in \P(X) : E \text{ o } X \setminus E \text{ è numerabile}\}
-\end{align}
+\end{align*}
 è una $\s$-algebra. Infatti, data $(E_n)_{n \in \N} \subset \A$ tale che $E_k$ è numerabile per ogni $k \in \N$ si ha
-\begin{align}
+\begin{align*}
     E = \bigcup_{n \in \N} E_n
-\end{align}
+\end{align*}
 è numerabile. Mentre se $X \setminus E_k$ è numerabile per ogni $k \in \N$ si ha
-\begin{align}
+\begin{align*}
     X \setminus \bigcup_{n \in \N} E_n = \bigcap_{n \in \N} (X \setminus E_n)
-\end{align}
+\end{align*}
 che è numerabile poiché contenuto in $X \setminus E_k$ per ogni $k \in \N$, quindi anche $E \in \A$. \\ \\
 $(4)$ Posto $X = [0, 1)$ e
-\begin{align}
+\begin{align*}
     \A = \emptyset \cup \left\{\bigcup_{i = 1}^n [a_i, b_i) : 0 \leq a_1 < b_1 \leq a_2 < b_2 \leq \dots \leq a_n < b_n \leq 1, n \in \N\right\}
-\end{align}
+\end{align*}
 si ha che $\A$ è un'algebra. Infatti, dati $[a, b), [c, d) \in \A$, $0 < a < b < 1, 0 < c < d < 1$, si ha
-\begin{align}
+\begin{align*}
     [0, 1) \setminus [a, b) = [0, a) \cup [b, 1) \in \A
-\end{align}
+\end{align*}
 per definizione di $\A$, se $a = 0$ e/o $d = 1$ uno dei due insiemi diventa l'insieme vuoto, mentre se $a = 0$ e $b = 1$ si ottiene il vuoto, che è contenuto in $\A$. \\
 Mentre
-\begin{align}
+\begin{align*}
     [a, b) \cup [c, d) = \begin{cases}
         [a, d) \qquad &a < c \leq b < d \\
         [a, b) \cup [c, d) \qquad &a < b \leq c < d \\
@@ -660,16 +660,16 @@ Mentre
         [a, b) \qquad &a \leq c < d \leq b \\
         [c, d) \qquad &c \leq a < b \leq d
     \end{cases}
-\end{align}
+\end{align*}
 In ogni caso appartiene ad $\A$ per definizione. \\
 Tuttavia, $\A$ non è una $\s$-algebra, infatti, posto
-\begin{align}
+\begin{align*}
     I_k = \left(\frac{1}{4k + 1}, \frac{1}{4k}\right) \qquad k \in \N
-\end{align}
+\end{align*}
 si ha $I_k \in \A$ per ogni $k \in \N$ ma
-\begin{align}
+\begin{align*}
     \bigcup_{k \in \N} I_k
-\end{align}
+\end{align*}
 è unione numerabile disgiunta, pertanto non può essere espresso come unione finita di intervalli della forma $[a, b)$, $a < b$.
 \end{ex}
 \begin{defn}
@@ -677,109 +677,109 @@ sia $X$ un insieme e $\E \subset \P(X)$ un'algebra, chiamiamo $\s$-\textit{algeb
 \end{defn}
 \begin{ex}
 $(1)$ poniamo $X = \{1, \dots, n\}$ e
-\begin{align}
+\begin{align*}
     \E = \{\{1\}, \{2\}, \dots, \{n - 1\}, \{n - 1, n\}\}
-\end{align}
+\end{align*}
 La $\s$-algebra generata da $\E$ deve contenere $\P(\{1, \dots, n - 2\})$ e $\{n - 1, n\}$, pertanto
-\begin{align}
+\begin{align*}
     \s(\E) = \{A \cup B : A \in \P(\{1, \dots, n - 1\}), B = \emptyset, \{n - 1, n\}\}
-\end{align}
+\end{align*}
 $(2)$ Posto $X = \R$ e
-\begin{align}
+\begin{align*}
     \E = \{[a, b) : a < b, a, b \in \R\}
-\end{align}
+\end{align*}
 si ha che $\s(\E) = \B(\R)$, dove $\B(\R)$ è la $\s$-algebra dei \textit{boreliani} di $\R$, ovvero la $\s$-algebra generata dagli aperti di $\R$. \\
 Per dimostrare l'uguaglianza è sufficiente dimostrare che i generatore di un insieme si trovano nella $\s$-algebra generata dall'altro e viceversa. In particolare, posti $a < b, c < d$ e scelto $\alpha$ opportuno affinché $c + \alpha < d$, si ha
-\begin{align}
+\begin{align*}
     [a, b) &= \bigcap_{n \in \N} \left(a - \frac{1}{n}, b\right) \\
     (c, d) &= \bigcup_{n \in \N} \left[c + \frac{\alpha}{n}, d\right)
-\end{align}
+\end{align*}
 \end{ex}
 
 \section{Misure}
 \begin{defn}
 dato $X$ insieme e $\A \subset \P(X)$ una $\s$-algebra, $\mu : \A \longrightarrow [0, \infty]$ è detta \textit{misura} se: \\
 \textbf{1.} data $(A_n)_{n \in \N} \subset \A$ tale che $A_i \cap A_j = \emptyset$ se $i \neq j$ si ha
-\begin{align}
+\begin{align*}
     \mu\left(\bigcup_{n \in \N} A_n\right) = \sum_{n \in \N} \mu(A_n)
-\end{align}
+\end{align*}
 ovvero se è $\s$-\textit{additiva}. \\
 \textbf{2.} $\mu(\emptyset) = 0$.
 \end{defn}
 \begin{rmk} si vede immediatamente che ogni misura è anche una funzione additiva, infatti
-\begin{align}
+\begin{align*}
     \mu(A \cup B) = \mu(A \cup B \cup \emptyset \cup \emptyset \cup \dots) = \mu(A) + \mu(B)
-\end{align}
+\end{align*}
 \end{rmk}
 \begin{ex}
 $(1)$ dato $X$ insieme discreto e $\A = \P(X)$, poniamo
-\begin{align}
+\begin{align*}
     \mu : A \in \P(X) \mapsto \begin{cases}
         \infty \qquad &|A| = \infty \\
         |A| \qquad &|A| < \infty
     \end{cases}
-\end{align}
+\end{align*}
 Inoltre, data $(A_n)_{n \in \N} \subset \P(X)$, poniamo
-\begin{align}
+\begin{align*}
     \mu\left(\bigcup_{n \in \N} A_n\right) = \begin{cases}
         \infty \qquad &|A_i| = \infty \text{ per qualche } i \in \N \\
         \sum_{n \in \N} |A_n| \qquad &A_i \cap A_j = \emptyset, i \neq j
     \end{cases}
-\end{align}
+\end{align*}
 Si vede immediatamente che $\mu$ è $\s$-additiva e che $\mu(\emptyset) = 0$ (per defizione), quindi $\mu$ è una misura, in particolare è detta \textit{misura di conteggio}. \\ \\
 $(2)$ Poniamo $X = \N$ e $\A = \P(X)$, allora
-\begin{align}
+\begin{align*}
     \mu : A \in \P(X) \mapsto \begin{cases}
         \sum_{a \in A} 2^{-a} \qquad &|A| < \infty \\
         \infty \qquad &|A| = \infty
     \end{cases}
-\end{align}
+\end{align*}
 è additiva, ma non $\s$-additiva. Infatti, dati $A, B \in \P(X)$ disgiunti, si ha che
-\begin{align}
+\begin{align*}
     \mu(A \cup B) = \sum_{a \in A}2^{-a} + \sum_{b \in B}2^{-b} = \mu(A) + \mu(B)
-\end{align}
+\end{align*}
 Mentre, posto $A_k = \{k\}$ per ogni $k \in \N$, si ha
-\begin{align}
+\begin{align*}
     A := \bigcup_{n \in \N} A_n = \N
-\end{align}
+\end{align*}
 Pertanto
-\begin{align}
+\begin{align*}
     \mu(A) = \infty \neq \sum_{n \in \N} 2^{-n} = \sum_{n \in \N} \mu(A)
-\end{align}
+\end{align*}
 \end{ex}
 \begin{rmk}\label{Monotone}
 dati $\mu$ additiva su $\A$ algebra e $A, B \in \A$ tali che $A \subset B$, si ha
-\begin{align}
+\begin{align*}
     \mu(A) \leq \mu(B) \qquad \mu(B \setminus A) = \mu(B) - \mu(A)
-\end{align}
+\end{align*}
 Infatti $B = A \cup (B \setminus A)$, unione disgiunta, quindi
-\begin{align}
+\begin{align*}
     \mu(B) = \mu(A) + \mu(B \setminus A) \geq \mu(A)
-\end{align}
+\end{align*}
 per positività di $\mu$.
 \end{rmk}
 \begin{rmk} dati $\mu$ additiva su $\A$ $\s$-algebra e $(A_n)_{n \in \N} \subset \A$ disgiunti, si ha che
-\begin{align}
+\begin{align*}
     \mu\left(\bigcup_{n \in \N} A_n\right) \geq \sum_{n \in \N} \mu(A_n)
-\end{align}
+\end{align*}
 ovvero $\mu$ $\s$-\textit{supadditiva}. Infatti
-\begin{align}
+\begin{align*}
     \bigcup_{n \leq k} A_n \subset \bigcup_{n \in \N} A_n
-\end{align}
+\end{align*}
 per ogni $k \in \N$, pertanto, per l'osservazione \ref{Monotonia}, si ha
-\begin{align}
+\begin{align*}
     \mu\left(\bigcup_{n \leq k} A_n\right) \geq \mu\left(\bigcup_{n \leq k} A_n\right) = \sum_{n \leq k} \mu(A_n)
-\end{align}
+\end{align*}
 per ogni $k \in \N$, passando al limite
-\begin{align}
+\begin{align*}
     \mu\left(\bigcup_{n \in \N} A_n\right) \geq \sum_{n \in \N} \mu(A_n)
-\end{align}
+\end{align*}
 \end{rmk}
 \begin{defn}
 dati $X$ insieme e $\A \subset \P(X)$ $\s$-algebra, $\mu : \A \longrightarrow [0, \infty]$ è detta $\s$-\textit{subadditiva} se, dato $(A_n)_{n \in \N} \subset \A$, si ha
-\begin{align}
+\begin{align*}
     \mu\left(\bigcup_{n \in \N} A_n\right) \leq \sum_{n \in \N} \mu(A_n)
-\end{align}
+\end{align*}
 \end{defn}
 \begin{prop}\label{Add->SubAdd}
 dati $X$ insieme e $\A \subset \P(X)$ $\s$-algebra, se $\mu : \A \longrightarrow [0, \infty]$ è $\s$-additiva allora $\mu$ è anche $\s$-subadditiva.
@@ -787,17 +787,17 @@ dati $X$ insieme e $\A \subset \P(X)$ $\s$-algebra, se $\mu : \A \longrightarrow
 
 \begin{proof}
 dato $(A_n)_{n \in \N} \subset \A$, poniamo
-\begin{align}
+\begin{align*}
     \widetilde{A}_n = A_n \setminus \bigcup_{k \leq n - 1} A_k
-\end{align}
+\end{align*}
 Allora $\widetilde{A}_i \cap \widetilde{A}_j = \emptyset$ per ogni $i \neq j$ e
-\begin{align}
+\begin{align*}
     A := \bigcup_{n \in \N} A_n = \bigcup_{n \in \N} \widetilde{A}_n
-\end{align}
+\end{align*}
 Pertanto
-\begin{align}
+\begin{align*}
     \mu(A) = \mu\left(\bigcup_{n \in \N} \widetilde{A}_n\right) = \sum_{n \in \N} \mu(\widetilde{A}_n) \leq \sum_{n \in \N} \mu(A_n)
-\end{align}
+\end{align*}
 dato che $\widetilde{A}_k \subset A_k$ per ogni $k \in \N$.
 \end{proof}
 \begin{cor}
@@ -815,47 +815,47 @@ siano $X$ un insieme e $(A_i)_{i \in I} \subset \P(X)$, con $I$ insieme di indic
 \end{defn}
 \begin{prop}\label{LimCresc}
 dati $X$ insieme, $\A \subset \P(X)$ algebra, $\mu$ $\s$-additiva e $(A_n)_{n \in \N}$ crescente, posto
-\begin{align}
+\begin{align*}
     A := \bigcup_{n \in \N} A_n \in \A
-\end{align}
+\end{align*}
 si ha $\mu(A) = \lim_n \mu(A_n)$.
 \end{prop}
 
 \begin{proof}
 possiamo scrivere
-\begin{align}
+\begin{align*}
     A = A_1 \cup \bigcup_{n \in \N} A_{n + 1} \setminus A_n
-\end{align}
+\end{align*}
 unione disgiunta, inoltre sappiamo che $\mu(A_{k + 1} \setminus A_k) = \mu(A_{k + 1}) - \mu(A_k)$ per ogni $k \in \N$. Pertanto
-\begin{align}
+\begin{align*}
     \mu(A) = \mu(A_1) + \sum_{n \in \N} \mu(A_{n + 1}) - \mu(A_n) = \lim_n \mu(A_n)
-\end{align}
+\end{align*}
 dato che $\mu(A_k) = \mu(A_1) + \sum_{n \leq k - 1} \mu(A_{n + 1}) - \mu(A_n)$ per ogni $k \in \N$.
 \end{proof}
 \begin{prop}\label{LimDecresc}
 dati $X$ insieme, $\A \subset \P(X)$ algebra, $\mu$ $\s$-additiva tale che $\mu(X) < \infty$ e $(A_n)_{n \in \N} \subset \A$ decrescente, posto
-\begin{align}
+\begin{align*}
     A := \bigcap_{n \in \N} A_n
-\end{align}
+\end{align*}
 si ha $\mu(A) = \lim_n \mu(A_n)$.
 \end{prop}
 
 \begin{proof} poniamo
-\begin{align}
+\begin{align*}
     B_n := X \setminus A_n
-\end{align}
+\end{align*}
 per ogni $n \in \N$, allora
-\begin{align}
+\begin{align*}
     X \setminus A = \bigcup_{n \in \N} B_n
-\end{align}
+\end{align*}
 Notiamo che $(B_n)_{n \in \N}$ è crescente, quindi possiamo scrivere
-\begin{align}
+\begin{align*}
     X \setminus A = B_1 \cup \bigcup_{n \in \N} B_{n + 1} \setminus B_n
-\end{align}
+\end{align*}
 unione disgiunta, inoltre sappiamo che $\mu(B_{k + 1} \setminus B_k) = \mu(B_{k + 1}) - \mu(B_k)$ per ogni $k \in \N$. Pertanto
-\begin{align}
+\begin{align*}
     \mu(X \setminus A) = \mu(B_1) + \sum_{n \in \N} \mu(B_{n + 1}) - \mu(B_n) = \lim_n \mu(B_n)
-\end{align}
+\end{align*}
 In particolare $\mu(X \setminus A) = \mu(X) - \mu(A)$, mentre $\mu(B_n) = \mu(X) - \mu(A_n)$, quindi si ottiene la tesi.
 \end{proof}
 \begin{cor}
@@ -864,119 +864,119 @@ se $\mu(A) = \lim_n \mu(A_n)$ e $\mu$ è additiva, si ha $\mu$ $\s$-additiva.
 
 \begin{proof}
 data $(A_n)_{n \in \N} \subset \A$ famiglia disgiunta, per ogni $k \in \N$ poniamo
-\begin{align}
+\begin{align*}
     \widetilde{A}_n = \bigcup_{k \leq n} A_k
-\end{align}
+\end{align*}
 Allora $(\widetilde{A}_n)_{n \in \N}$ è crescente e 
-\begin{align}
+\begin{align*}
     A := \bigcup_{n \in \N} A_n = \bigcup_{n \in \N} \widetilde{A}_n
-\end{align}
+\end{align*}
 Pertanto, per la proposizione \ref{LimCresc}, si ha che
-\begin{align}
+\begin{align*}
     \mu(A) = \lim_n \mu(\widetilde{A}_n) = \lim_n \sum_{k \leq n} \mu(A_k) = \sum_{n \in \N} \mu(A_n)
-\end{align}
+\end{align*}
 quindi la tesi.
 \end{proof}
 \begin{defn} siano $X$ un insieme e $(A_n)_{n \in \N} \subset \P(X)$, poniamo
-\begin{align}
+\begin{align*}
     \limsup_n A_n := \bigcap_{n \in \N}\left(\bigcup_{k \geq n} A_k\right) \qquad \liminf_n A_n := \bigcup_{n \in \N}\left(\bigcap_{k \geq n} A_k\right) 
-\end{align}
+\end{align*}
 \end{defn}
 \begin{rmk}
 $\bigcup_{k \geq n} A_k$ è decrescente in $n$, mentre $\bigcap_{k \geq n} A_k$ è crescente in $n$. \\
 Se $(A_n)_{n \in \N}$ è crescente si ha
-\begin{align}
+\begin{align*}
     \bigcup_{k \geq n_1} A_k = \bigcup_{k \geq n_2} A_k
-\end{align}
+\end{align*}
 per ogni $n_2 \geq n_1$, pertanto
-\begin{align}
+\begin{align*}
     \limsup_n A_n = \lim_n A_n := \bigcup_{n \in \N} A_n
-\end{align}
+\end{align*}
 Mentre, se $(A_n)_{n \in \N}$ è decrescente si ha
-\begin{align}
+\begin{align*}
     \bigcap_{k \geq n_1} A_k = \bigcap_{k \geq n_2} A_k
-\end{align}
+\end{align*}
 per ogni $n_2 \geq n_1$, pertanto
-\begin{align}
+\begin{align*}
     \liminf_n A_n = \lim_n A_n := \bigcap_{n \in \N} A_n
-\end{align}
+\end{align*}
 \end{rmk}
 \begin{lemma}
 dati $X$ insieme, $\A \subset \P(X)$ $\s$-algebra, $\mu : \A \longrightarrow [0, \infty)$ $\s$-additiva e finita e $(A_n)_{n \in \N} \subset \A$, allora
-\begin{align}
+\begin{align*}
     \mu(\liminf_n A_n) \leq \liminf_n \mu(A_n) \leq \limsup_n \mu(A_n) \leq \mu(\limsup_n A_n)
-\end{align}
+\end{align*}
 \end{lemma}
 
 \begin{proof}
 per definizione
-\begin{align}
+\begin{align*}
     \liminf_n A_n &= \bigcup_{n \in \N}\left(\bigcap_{k \geq n} A_k\right) \qquad \limsup_n A_n = \bigcap_{n \in \N}\left(\bigcup_{k \geq n} A_k\right) \\
     \liminf_n \mu(A_n) &= \sup_{n \in \N} \inf_{k \geq n} \mu(A_k) \qquad \limsup_n \mu(A_n) = \inf_{n \in \N} \sup_{k \geq n}\mu(A_k)
-\end{align}
+\end{align*}
 Poniamo
-\begin{align}
+\begin{align*}
     B_n := \bigcap_{k \geq n} A_k
-\end{align}
+\end{align*}
 per ogni $n \in \N$. Notiamo che $(B_n)_{n \in \N}$ è crescente, per la proposizione \ref{LimCresc} si ha
-\begin{align}
+\begin{align*}
     \mu(\liminf_n A_n) = \lim_n \mu(B_n) \leq \lim_n \inf_{k \geq n} \mu(A_k) \leq \sup_{n \in \N} \inf_{k \geq n} \mu(A_k) = \liminf_n \mu(A_n)
-\end{align}
+\end{align*}
 Analogamente, poniamo
-\begin{align}
+\begin{align*}
     C_n := \bigcup_{k \geq n} A_k
-\end{align}
+\end{align*}
 per ogni $n \in \N$. Notiamo che $(C_n)_{n \in \N}$ è decrescente, per la proposizione \ref{LimDecresc} si ha
-\begin{align}
+\begin{align*}
     \mu(\limsup_n A_n) = \lim_n \mu(C_n) \geq \lim_n \sup_{k \geq n} \mu(A_k) \geq \inf_{n \in \N} \sup_{k \geq n} \mu(A_k) = \limsup_n \mu(A_n)
-\end{align}
+\end{align*}
 quindi la tesi.
 \end{proof}
 \begin{lemma}[di Borel-Cantelli]
 dati $X$ insieme, $\A \subset \P(X)$ $\s$-algebra, $\mu : \A \longrightarrow [0, \infty)$ $\s$-additiva e finita e $(A_n)_{n \in \N} \subset \A$ tale che
-\begin{align}
+\begin{align*}
     \sum_{n \in \N} \mu(A_n) < \infty
-\end{align}
+\end{align*}
 si ha $\mu(\limsup_n A_n) = 0$.
 \end{lemma}
 
 \begin{proof}
 poniamo
-\begin{align}
+\begin{align*}
     B_n := \bigcup_{k \geq n} A_k
-\end{align}
+\end{align*}
 per ogni $n \in \N$. $(B_n)_{n \in \N}$ è decrescente, per la proposizione \ref{LimDecresc} si ha
-\begin{align}
+\begin{align*}
     \mu(\limsup_n A_n) = \lim_n \mu(B_n) \leq \lim_n \sum_{k \geq n} \mu(A_k) = 0
-\end{align}
+\end{align*}
 dato che per ipotesi $\sum_{n \in \N} \mu(A_n) < \infty$.
 \end{proof}
 A questo punto, data una funzione additiva $\mu$ definita su un'algebra $\A$, siamo interessati a costruire un'estensione $\overline{\mu}$ definita su $\s(\A)$ che sia $\s$-additiva e quindi una misura. \\
 Ad esempio, posta
-\begin{align}
+\begin{align*}
     \A = \emptyset \cup \left\{\bigcup_{i = 1}^n [a_i, b_i) : 0 \leq a_1 < b_1 \leq \dots < b_n \leq 1\right\}
-\end{align}
+\end{align*}
 vogliamo estendere la misura naturale
-\begin{align}
+\begin{align*}
     \mu : \bigcup_{j = 1}^s [c_j, d_j) \in \A \mapsto \sum_{j = 1}^s d_j - c_j
-\end{align}
+\end{align*}
 Può capitare che, data $(A_n)_{n \in \N} \subset \A$ (algebra arbitraria), si abbia
-\begin{align}
+\begin{align*}
     A := \bigcup_{n \in \N} A_n \in \A
-\end{align}
+\end{align*}
 Pertanto, poiché deve valere $\overline{\mu}|_{\A} = \mu$, richiediamo che $\mu$ sia anche $\s$-additiva (anche se $\A$ è solo un'algebra).
 \begin{defn}
 dato $X$ insieme e $\cM \subset \P(X)$, $\cM$ è detta \textit{classe monotona} se per ogni $(A_n)_{n \in \N} \subset \cM$ monotona si ha $\lim_n A_n \in \cM$.
 \end{defn}
 \begin{rmk}\label{AlgClasMon}
 se $\cM$ è un'algebra e classe monotona si ha $\cM$ $\s$-algebra, infatti data $(A_n)_{n \in \N} \subset \cM$ poniamo
-\begin{align}
+\begin{align*}
     B_n := \bigcup_{k \leq n} A_k
-\end{align}
+\end{align*}
 Allora $(B_n)_{n \in \N} \subset \cM$ è crescente, pertanto
-\begin{align}
+\begin{align*}
     A := \bigcup_{n \in \N} A_n = \bigcup_{n \in \N} B_n \in \cM
-\end{align}
+\end{align*}
 \end{rmk}
 \begin{thm}[di Halmos]\label{ThmHalm}
 dati $X$ insieme $\A, \cM \subset \P(X)$ con $\A$ algebra e $\cM$ classe monotona tali che $\A \subset \cM$, allora $\s(\A) \subset \cM$.
@@ -984,15 +984,15 @@ dati $X$ insieme $\A, \cM \subset \P(X)$ con $\A$ algebra e $\cM$ classe monoton
 
 \begin{proof}
 sia $\cM_0$ la classe monotona minimale che contiene $\A$ (esiste per il \textit{lemma di Zorn}). Dato $A \in \A$ poniamo
-\begin{align}
+\begin{align*}
     \cM_A = \{B \in \cM_0 : A \cup B, A \cap B, A \setminus B, B \setminus A \in \cM_0\} 
-\end{align}
+\end{align*}
 Notiamo che $\cM_A$ è una classe monotona, infatti, data $(B_n)_{n \in \N} \subset \cM_A$ monotona, si ha
-\begin{align}
+\begin{align*}
     B := \lim_n B_n \in \cM_0
-\end{align}
+\end{align*}
 Inoltre
-\begin{align}
+\begin{align*}
     B_n \uparrow B \implies \begin{cases}
         (A \cup B_n) \uparrow (A \cup B) \\
         (A \cap B_n) \uparrow (A \cap B) \\
@@ -1005,12 +1005,12 @@ Inoltre
         (A \setminus B_n) \uparrow (A \setminus B) \\
         (B_n \setminus A) \downarrow (B \setminus A)
     \end{cases}
-\end{align}
+\end{align*}
 che sono tutti elementi di $\cM_0$, dato che $\cM_0$ è classe monotona, quindi anche $\cM_A$ è classe monotona per ogni $A \in \A$. \\
 Notiamo che $\A \subset \cM_A$, infatti se $B \in \A$ si ha che
-\begin{align}
+\begin{align*}
     A \cup B, A \cap B, B \setminus A, A \setminus B \in \A \subset \cM_0
-\end{align}
+\end{align*}
 dato che $\A$ è un'algebra, pertanto sono appartengono anche a $\cM_A$ per come è definito. Segue che $\cM_A = \cM_0$, infatti per definizione di $\cM_A$ si ha $\cM_A \subset \cM_0$, inoltre, dato che $\cM_A$ è classe monotona e contiene $\A$ e $\cM_0$ è la classe monotona minimale che contiene $\A$, si ottiene $\cM_0 \subset \cM_A$. \\
 Infine, osserviamo che $\cM_0$ è un algebra, infatti per ogni $B \in \cM_0$ si ha $\cM_B = \cM_0$, quindi $A \cup B \in \cM_0$ e $A \setminus B, B \setminus A \in \cM_0$, per ogni $A, B \in \cM_0$ (per simmetria della definizione di $\cM_0$). Per l'osservazione \ref{AlgClasMon}, concludiamo che $\cM_0$ è una $\s$-algebra che contiene $\A$ e quindi $\s(\A) \subset \cM_0$.
 \end{proof}
@@ -1020,151 +1020,407 @@ Infine, osserviamo che $\cM_0$ è un algebra, infatti per ogni $B \in \cM_0$ si 
     \gr{2.} $\mu^*(A) \leq \mu^*(B)$ se $A \subset B$, ovvero $\mu^*$ crescente monotona. \\
     \gr{3.} $\mu^*$ è $\s$-subadditiva.
 \end{defn}
-\begin{lemma}
+\begin{lemma}\label{MisEst}
     siano $X$ un insieme, $\A \subset \P(X)$ un'algebra e $\mu : \A \longrightarrow [0, +\infty]$ $\s$-additiva. Per ogni $E \subset X$ poniamo
-    \begin{align}
+    \begin{align*}
         \mu^*(E) = \inf\left\{\sum_n \mu(A_n) : (A_n)_n \subset \A, \bigcup_n A_n \supset E\right\}
-    \end{align}
+    \end{align*}
     Allora $\mu^* : \P(X) \longrightarrow [0, +\infty]$ è una misura esterna tale che $\mu^*|_{\A} = \mu$.
 \end{lemma}
 \begin{proof}
     vediamo immediatamente che $\mu^*(\emptyset) = 0$. Dati $A, B \subset X$ tali che $A \subset B$ si ha che
-    \begin{align}
+    \begin{align*}
         \left\{\bigcup_n A_n : \bigcup_n A_n \supset A\right\} \supset \left\{\bigcup_n A_n : \bigcup_n A_n \supset B\right\}
-    \end{align}
+    \end{align*}
     Pertanto
-    \begin{align}
+    \begin{align*}
         \mu^*(A) = \inf\left\{\bigcup_n A_n : \bigcup_n A_n \supset A\right\} \leq \inf\left\{\bigcup_n A_n : \bigcup_n A_n \supset B\right\} = \mu^*(B)
-    \end{align}
+    \end{align*}
     Infine, data $(E_n)_n \subset X$ e posto $E := \bigcup_n E_n$, si ha che
-    \begin{align}
+    \begin{align*}
         \mu^*(E) &= \inf\left\{\sum_n \mu(A_n) : \bigcup_n A_n \supset E\right\}
-    \end{align}
+    \end{align*}
     Sia $\e > 0$ e sia $(A_{n_k})_k \subset (A_n)_n$ tale che
-    \begin{align}
+    \begin{align*}
         E_n \subset \bigcup_k A_{n_k} \qquad \mu^*(E_n) \leq \sum_k \mu(A_{n_k}) < \mu^*(E_n) + \frac{\e}{2^n}
-    \end{align}
+    \end{align*}
     (esiste per definizione di estremo inferiore), allora
-    \begin{align}
+    \begin{align*}
         \mu^*(E) = \mu^*\left(\bigcup_n E_n\right) \leq \sum_{n, k} \mu(A_{n, k}) < \sum_n \mu^*(E_n) + \e
-    \end{align}
+    \end{align*}
     Dall'arbitrarietà di $\e$ segue che $\mu^*$ è subadditiva, ovvero $\mu^*$ è una misura esterna.
 \end{proof}
-\begin{thm}\label{ThmCarath}
-    siano $X$ un'insieme, $\A \subset \P(X)$ un'algebra e $\mu : \A \longrightarrow [0, +\infty]$ $\s$-additiva, allora esiste $\overline{\mu} : \s(\A) \longrightarrow [0, +\infty]$ $\s$-additiva tale che $\overline{\mu}_{\A} = \mu$. Inoltre, se $\mu$ è $\s$-finita si ha che $\overline{\mu}$ è unica.
+\begin{defn}
+    siano $X$ un insieme, $A \subset X$ e $\mu^* : \P(X) \longrightarrow [0, +\infty]$ una misura esterna, $A$ è detto $\mu^*$-\co{misurabile} se e solo se per ogni $E \subset X$ si ha
+    \begin{align*}
+        \mu^*(E) = \mu^*(A \cap E) + \mu^*(A^c \cap E)
+    \end{align*}
+    ovvero, a parole, se ogni $E \subset X$ si '"suddivide bene" tra $A$ e il suo complementare. Poniamo
+    \begin{align*}
+        \G := \{A \subset X : A \text{ è $\mu^*$-misurabile}\}
+    \end{align*}
+\end{defn}
+\begin{rmk}
+    se $A \in \G$ si ha che $A^c = X \setminus A \in \G$, per simmetria della defizione di insiemi $\mu^*$-misurabili.
+\end{rmk}
+\begin{thm}[primo di Caratheodory]\label{ThmCarath1}
+    siano $X$ un insieme, $\mu^* : \P(X) \longrightarrow [0, +\infty]$ una misura esterna e $\G \subset \P(X)$ l'insieme dei $\mu^*$-misurabili. Allora $\G$ è una $\s$-algebra e $\mu^*|_{\G}$ è $\s$-additiva, ovvero una misura.
 \end{thm}
+\begin{proof}
+    mostriamo che $\G$ è un'algebra e classe monotona, siano $A, B \in \G$, allora per definizione per ogni $E \subset X$ si ha che
+    \begin{align*}
+        \mu^*(E) = \mu^*(A \cap E) + \mu^*(A^c \cap E) = \mu^*(B \cap E) + \mu^*(B^c \cap E)
+    \end{align*}
+    Notiamo che
+    \begin{align*}
+        (A \cup B) \cap E = (A \cap E) \cup (B \cap E) \qquad (A \cup B)^c \cap E = A^c \cap B^c \cap E
+    \end{align*}
+    Pertanto
+    \begin{align*}
+        \mu^*((A \cup B) \cap E) + \mu^*((A \cup B)^c \cap E) &\leq \mu^*(A \cap E) + \mu^*(B \cap E) \, + \\
+        &+ \mu^*(A^c \cap B^c \cap E) \\
+        &\leq \mu^*(A \cap E) + \mu^*(A^c \cap E) \\
+        &= \mu^*(E)
+    \end{align*}
+    per monotonia e ($\s$)-subadditività della misura esterna. Infine
+    \begin{align*}
+        E = ((A \cup B) \cap E) \cup ((A \cup B)^c \cap E)
+    \end{align*}
+    pertanto, sempre per subadditività, si ha
+    \begin{align*}
+        \mu^*(E) \leq \mu^*((A \cup B) \cap E) + \mu^*((A \cup B)^c \cap E)
+    \end{align*}
+    Segue che $\G$ è un'algebra. \\
+    Sia ora $(A_n)_n \subset \G$ e per ogni $n \in \N$ poniamo $S_n = A_1 \cup \dots \cup A_n$, allora
+    \begin{align*}
+        S_n \uparrow A := \bigcup_n A_n
+    \end{align*}
+    Mostriamo che
+    \begin{align*}
+        \bigcup_n S_n =: S = A \in \G
+    \end{align*}
+    Sia $E \subset X$, allora per subadditività, come prima, abbiamo che
+    \begin{align*}
+        \mu^*(E) \leq \mu^*(S \cap E) + \mu^*(S^c \cap E)
+    \end{align*}
+    pertanto è sufficiente mostrare la disuaguaglianza opposta. In particolare, per ogni $k \in \N$ si ha che
+    \begin{align*}
+        \mu^*(S \cap E) + \mu^*(S^c \cap E) &\leq \sum_n \mu^*(A_n \cap E) + \mu^*(S^c \cap E) \\
+        &= \lim_k \sum_{n \leq k} \mu^*(A_n \cap E) + \mu^*(S^c \cap E) \\
+        &\leq \lim_k \mu^*(S_k \cap E) + \mu^*(S^c \cap E) \\
+        &= \lim_k \mu^*(S_k \cap E) + \mu^*(S^c_k \cap E) \\
+        &= \mu^*(E)
+    \end{align*}
+    dato che $S_k \in \G$ per ogni $k \in \N$, pertanto $\G$ è algebra e classe monotona, per l'osservazione \ref{AlgClasMon}. \\
+    Mostriamo che $\mu^*|_\G$ è $\s$-additiva e quindi che è una misura. Per ipotesi sappiamo che $\mu^*$ è subadditiva, pertanto è sufficiente mostrare che $\mu^*$ sia additiva, infatti, in tal caso, per \ref{Add->SubAdd} si avrebbe $\mu^*$ supadditiva e quindi $\s$-additiva. Siano $A, B \in \G$ disgiunti, allora per definizione di insieme misurabile si ha
+    \begin{align*}
+        \mu^*(A \cup B) &= \mu^*(A \cap (A \cup B)) + \mu^*(A^c \cap (A \cup B)) \\
+        &= \mu^*(A) + \mu^*(B)
+    \end{align*}
+    dato che
+    \begin{align*}
+        A \cap (A \cup B) = A \qquad A^c \cap (A \cup B) = B
+    \end{align*}
+    poiché $B \subset A^c$.
+\end{proof}
+\begin{thm}[secondo di Caratheodory]\label{ThmCarath2}
+    siano $X$ un'insieme, $\A \subset \P(X)$ un'algebra e $\mu : \A \longrightarrow [0, +\infty]$ $\s$-additiva, allora esiste $\overline{\mu} : \s(\A) \longrightarrow [0, +\infty]$ $\s$-additiva tale che $\overline{\mu}|_\A = \mu$. Inoltre, se $\mu$ è $\s$-finita si ha che $\overline{\mu}$ è unica.
+\end{thm}
+\begin{proof}
+    consideriamo $\mu^*$ definita come nel lemma \ref{MisEst}, allora sappiamo immediatamente che $\mu^*|_\A = \mu$. Mostriamo che $\A \subset \G$, questo è sufficiente perché sappiamo che $\G$ è una $\s$-algebra, pertanto anche $\s(\A) \subset \G$, dato che per definizione $\s(\A)$ è la più piccola $\s$-algebra generata da $\A$. Sia $A \in \A$ ed $E \subset X$, vogliamo mostrare che
+    \begin{align*}
+        \mu^*(A \cap E) + \mu^*(A^c \cap E) &\leq \mu^*(E)
+    \end{align*}
+    Sia $(E_n)_n \subset \A$ ricoprimento di $E$, allora $(A \cap E_n)_n$ è ricoprimento di $A \cap E$ e $(A^c \cap E_n)_n$ è ricoprimento di $A^c \cap E$, inoltre sono due ricoprimenti disgiunti. Fissato $\e > 0$, possiamo supporre che $(E_n)_n$ soddisfa
+    \begin{align*}
+        \mu^*(E) = \sum_n \mu(E_n) - \e
+    \end{align*}
+    proprio per come abbiamo scelto la misura esterna (vedere \ref{MisEst}). Per subadditività della misura esterna (e della misura $\mu$, visto che su $\A$ combaciano è indifferente usare l'una o l'altra) si ha che
+    \begin{align*}
+        \mu^*(A \cap E) \leq \sum_n \mu(A \cap E_n) \qquad \mu^*(A^c \cap E) \leq \sum_n \mu(A^c \cap E_n)
+    \end{align*}
+    Allora
+    \begin{align*}
+        \mu^*(E) + \e &= \sum_n \mu(E_n) \\
+        &= \sum_n \mu(A \cap E_n) + \mu(A^c \cap E_n) \\
+        &\geq \mu^*(A \cap E) + \mu^*(A^c \cap E)
+    \end{align*}
+    Dall'arbitrarietà di $\e$ segue che $A$ è misurabile, pertanto $\A \subset \G$ e quindi possiamo scegliere $\overline{\mu} := \mu^*|_{\s(\A)}$. \\
+    Supponiamo ora che $\mu$ è una misura $\s$-finita e dimostriamo che $\overline{\mu}$ è unica. Poniamoci prima nel caso semplice $\mu$ finita, ovvero $\mu(X) < + \infty$, e supponiamo di avere $\overline{\mu}_1, \overline{\mu}_2$ misure che estendono $\mu$ a $\s(\A)$. Necessariamente deve valere $\overline{\mu}_1|_\A = \overline{\mu}_2|_\A$, dato che appunto sono estensioni di $\mu$. Poniamo
+    \begin{align*}
+        M = \{A \in \s(\A) : \overline{\mu}_1(A) = \overline{\mu}_2(A)\}
+    \end{align*}
+    Osserviamo immediatamente che $\A \subset M$, allora è sufficiente dimostrare che $M$ è un'algebra e classe monotona, infatti in tal caso si avrebbe $\s(\A) \subset M$. Siano $A, B \in M$, allora $A \cup B = (A \setminus B) \cup B$ unione disgiunta, pertanto
+    \begin{align*}
+        \overline{\mu}_1(A \cup B) &= \overline{\mu}_1(A \setminus B) + \overline{\mu}_1(B) \\
+        &= \overline{\mu}_2(A \setminus B) + \overline{\mu}_2(B) \\
+        &= \overline{\mu}_2(A \cup B)
+    \end{align*}
+    dove si è usata la $\s$-additività delle misure $\overline{\mu}_1, \overline{\mu}_2$ e il fatto che $A \setminus B \in \A$ (dato che $\A$ è un'algebra), pertanto $A \cup B \in M$. Sia ora $(A_n)_n \subset M$ crescente e denotiamo con $A$ il limite, possiamo supporre $(A_n)_n$ famiglia disgiunta (a meno di considerare $\wt{A}_n := A_n \setminus (A_1 \cup \dots \cup A_{n - 1}))$, pertanto
+    \begin{align*}
+        \overline{\mu}_1(A) = \sum_n \overline{\mu}_1(A_n) = \sum_n \overline{\mu}_2(A_n) = \overline{\mu}_2(A)
+    \end{align*}
+    ovvero $A \in M$, segue dall'osservazione \ref{AlgClasMon} che $M$ è una $\s$-algebra, quindi $\s(\A) \subset M$ e $\overline{\mu}_1 = \overline{\mu}_2$, ovvero l'estensione è unica. \\
+    Nel caso generale $mu$ $\s$-finita sappiamo che esiste $(X_n)_n$ partizione di $X$ tale che $\mu(X_n) < +\infty$ per ogni $n \in \N$, pertanto possiamo applicare il caso appena dimostrato per la restrizione di $\overline{\mu}_1$ e $\overline{\mu}_2$ a $X_n$ per ogni $n \in \N$. Dato $A \in \s(\A)$ possiamo scrivere
+    \begin{align*}
+        A = \bigcup_n (A \cap X_n)
+    \end{align*}
+    unione disgiunta, pertanto
+    \begin{align*}
+        \overline{\mu}_1(A) &= \sum_n \overline{\mu}_1(A \cap X_n) \\
+        &= \sum_n \overline{\mu}_1|_{X_n}(A) \\
+        &= \sum_n \overline{\mu}_2|_{X_n}(A) \\
+        &= \sum_n \overline{\mu}_2(A \cap X_n) \\
+        &= \overline{\mu}_2(A)
+    \end{align*}
+    Pertanto la tesi segue.
+\end{proof}
+\begin{rmk}
+    per ottenere l'unicità dell'estensione è fondamentale supporre che $\mu$ sia $\s$-finita. Infatti, poniamo $X = [0, 1)$ e
+    \begin{align*}
+        \A = \left\{\bigcup [a_i, b_i) : 0 \leq a_1 < b_1 \leq \dots \leq a_n < b_n \leq 1\right\}
+    \end{align*}
+    Sappiamo che $\s(\A) = \B([0, 1))$, consideriamo le misure
+    \begin{align*}
+        \overline{\mu}_1(A) = \begin{cases}
+            0 \qquad &|A| = 0 \\
+            +\infty \qquad &|A| \neq 0
+        \end{cases}
+        \qquad \overline{\mu}_2(A) = |A \cap \Q|
+    \end{align*}
+    Osserviamo che combaciano su $\A$ (dato che è composto da intervalli di cardinalità infinita), tuttavia non combaciano su $\s(\A)$, infatti
+    \begin{align*}
+        \overline{\mu}_1(\{q\}) = +\infty \neq 1 = \overline{\mu}_2(\{q\})
+    \end{align*}
+    dato $q \in \Q$.
+\end{rmk}
+\begin{rmk}
+    l'insieme $\G$ dei $\mu^*$-misurabili contiene tutti gli insiemi di misura esterna nulla, infatti se $\mu^*(Z) = 0$ si ha che
+    \begin{align*}
+        \mu^*(E) \geq \mu^*(Z \cap E) + \mu^*(Z^c \cap E)
+    \end{align*}
+    per ogni $E \subset X$, dato che
+    \begin{align*}
+        \mu^*(Z \cap E) \leq \mu^*(Z) = 0
+    \end{align*}
+\end{rmk}
+
+\chapter{Misura di Lebesgue su $\R$}
+Su $[0, 1) \subset \R$ consideriamo la famiglia di sottoinsiemi
+\begin{align*}
+    \A := \left\{\bigcup [a_i, b_i) : 0 \leq a_1 < b_1 \leq \dots \leq a_n < b_n \leq 1\right\}
+\end{align*}
+e definiamo
+\begin{align*}
+    \mu : \A \longrightarrow [0, +\infty) \qquad \mu : \bigcup [a_i, b_i) \mapsto \sum (b_i - a_i)
+\end{align*}
+\begin{lemma}\label{LebesgueInterv}
+    $\mu : \A \longrightarrow [0, +\infty)$ appena definita è $\s$-additiva.
+\end{lemma}
+\begin{proof}
+    sia $(A_n)_n \subset \A$ famiglia disgiunta tale che
+    \begin{align*}
+        A := \bigcup_n A_n \in \A
+    \end{align*}
+    Allora $A$ deve essere della forma
+    \begin{align*}
+        A = \bigcup_n A_n = \bigcup_n\left(\bigcup_{i = 1}^k[a^n_i, b^n_i)\right) = \bigcup_{j = 1}^m [a'_j, b'_j)
+    \end{align*}
+    per come è definito $\A$. Mostriamo che
+    \begin{align*}
+        \sum_n \sum_{i = 1}^k (b^n_i - a^n_i) = \sum_{j = 1}^m (b'_j - a'_j)
+    \end{align*}
+    A tal proposito è sufficiente dimostrare che data $([x_i, y_i))_i \subset [0, 1)$ tale che
+    \begin{align*}
+        \bigcup_i [x_i, y_i) = [x, y)
+    \end{align*}
+    si ha che
+    \begin{align*}
+        y - x = \sum (y_i - x_i)
+    \end{align*}
+    Sia $\e > 0$ tale che $[x, y - \e] \neq \emptyset$, allora, per compattezza, esistono finiti $i_1, \dots, i_s$, dove $s = s_\e$, tali che
+    \begin{align*}
+        [x, y - \e] \subset \bigcup_{k = 1}^{s_\e}\left(x_{i_k} - \frac{\e}{2^k}, y_{i_k}\right)
+    \end{align*}
+    Segue che
+    \begin{align*}
+        y - x \leq \sum_{k = 1}^{s_\e} (y_{i_k} - x_{i_k}) + 2\e \leq \sum_i (y_i - x_i) + 2\e
+    \end{align*}
+    Dall'arbitrarietà di $\e$ segue che
+    \begin{align*}
+        y - x \leq \sum_i (y_i - x_i)
+    \end{align*}
+    Inoltre
+    \begin{align*}
+        \sum_{i = 1}^n (y_i - x_i) \leq y - x
+    \end{align*}
+    per ogni $n \in \N$, pertanto anche al limite $n \rightarrow \infty$ si ottiene la maggiorazione.
+\end{proof}
+\begin{cor}
+    la restrizione di $\mu^*$ a $\s(\A) = \cB([0, 1))$ è l'unica misura su $\s(\A)$ tale che $\mu^*([a, b)) = b - a$ per ogni $a < b$.
+\end{cor}
+\begin{proof}
+    segue direttamente dai \co{teoremi di Caratheodory} \ref{ThmCarath1} e \ref{ThmCarath2}.
+\end{proof}
+\begin{cor}
+    esiste unica $\overline{\mu}$ misura su $\cB(\R)$ tale che $\overline{\mu}([a, b]) = b - a$.
+\end{cor}
+\begin{proof}
+    è sufficiente dimostrare che
+    \begin{align*}
+        \cB(\R) = \{A \subset \R : A \cap [n, n + 1) \in \cB([n, n + 1)), n \in \Z\}
+    \end{align*}
+    e applicare il risultato del lemma \ref{LebesgueInterv}. \\
+    Sia $A \in \cB(\R)$, allora $A$ è intersezione o unione numerabile di una famiglia di aperti $(A_i)_i \subset \R$. Pertanto, per ogni $n \in \Z$ si ha che $A \cap [n, n + 1)$ è intersezione o unione numerabile della famiglia di aperti (in topologia di sottospazio) data da $(A_i \cap [n, n + 1))_i$, pertanto $A \cap [n, n + 1) \in \cB([n, n + 1))$. \\
+    Sia ora $A \subset \R$ tale che $A \cap [n, n + 1) \in \cB([n, n + 1))$ per ogni $n \in \Z$. Allora, per ogni $n \in \Z$, esiste $(A^n_i)_i \subset [n, n+ 1)$ famiglia di aperti (in topologia di sottospazio) tale che $A \cap [n, n + 1)$ è intersione o unione numerabile della famiglia $(A^n_i)_i$. Per definizione di topologia di sottospazio si ha che
+    \begin{align*}
+        A^n_i = \wt{A}^n_i \cap [n, n + 1)
+    \end{align*}
+    con $\wt{A}^n_i \subset \R$ aperto, per ogni $i \in \N$ e ogni $n \in \Z$. Concludiamo che $A$ è intersezione o unione numerabile della famiglia $(\wt{A}^n_i)_{i, n}$
+\end{proof}
+\begin{defn}
+    siano $X$ un insieme e $\E \subset \P(X)$ una $\s$-algebra, $\mu : \E \longrightarrow [0, +\infty]$ misura è detta \co{misura completa} se e solo se per ogni $A \in \G$ (insieme dei misurabili) tale che $\mu(A) = 0$ si ha che se $B \subset A$ allora $B \in \G$ e $\mu(B) = 0$.
+\end{defn}
+\begin{rmk}\label{InsCantor}
+    consideriamo l'intervallo $[0, 1]$ e definiamo induttivamente la famiglia di sottoinsiemi $(I_{nk})_{n, k}$ come segue
+    \begin{align*}
+        I_{11} = \left(\frac{1}{3}, \frac{2}{3}\right) \qquad I_{21} = \left(\frac{1}{9}, \frac{2}{9}\right) \qquad I_{22} = \left(\frac{2}{3} + \frac{1}{9}, \frac{2}{3} + \frac{2}{9}\right)
+    \end{align*}
+    Poniamo
+    \begin{align*}
+        C := [0, 1] \setminus \bigcup_{n, k} I_{nk}
+    \end{align*}
+    Osserviamo che $(I_{nk})_{n, k}$ è una famiglia di insiemi disgiunti e 
+    \begin{align*}
+        \mu(I_{11}) = \frac{1}{3} \qquad \mu(I_{21} \cup I_{22}) = \frac{2}{9} \qquad \mu(I_{31} \cup \dots \cup I_{34}) = \frac{4}{27}
+    \end{align*}
+    ovvero
+    \begin{align*}
+        \mu\left(\bigcup_k I_{nk}\right) = \left(\frac{2}{3}\right)^n
+    \end{align*}
+    Pertanto
+    \begin{align*}
+        \mu(C) = 1 - \sum_{n \in \N} \left(\frac{2}{3}\right)^n = 1 - \frac{1 - \frac{2}{3}}{1 - \frac{2}{3}} = 0
+    \end{align*}
+    Tuttavia osserviamo che $C$ ha la cardinalità del continuo, infatti contiene tutti i numeri in $[0, 1]$ che possono essere espressi in base $3$ senza utilizzare la cifra $1$, ovvero
+    \begin{align*}
+        C = \left\{\sum_{i = 1}^\infty \frac{a_i}{3^i} : a_i \in \{0, 2\}\right\}
+    \end{align*}
+\end{rmk}
+
+
 
 \chapter{Funzioni misurabili}
 (...)
 \begin{rmk}\label{ApproxDelta}
     sia $\rho : \R \longrightarrow [0, 1]$ di classe $\cC^\infty$ tale che $\rho(0) = 1$, crescente per $x \leq 0$ e decrescente per $x \geq 0$, pari e normalizzata, ovvero
-    \begin{align}
+    \begin{align*}
         \int_\R \rho(x) \, dx = 1
-    \end{align}
+    \end{align*}
     Una funzione che soddisfa queste condizioni (a meno di normalizzare) è $\rho : x \in \R \mapsto e^{-|x|^2}$. Tuttavia, se vogliamo che $\rho$ soddisfi anche $\rho(x) = 0$ per $|x| \geq 1$ non è più valida come scelta. \\
     Sia $\e > 0$ un parametro continuo, $f : \R \longrightarrow \R$ continua e $\rho : \R \longrightarrow [0, 1]$ che soddisfa tutte le proprietà discusse all'inizio e in più che soddisfa $\rho(x) = 0$ per $|x| \geq 1$, quindi consideriamo la famiglia di funzioni $(f_\e)_{\e > 0}$ dove
-    \begin{align}
+    \begin{align*}
         f_\e(x) := \int_{\R} f(y)\rho\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{\e}
-    \end{align}
+    \end{align*}
     per ogni $x \in \R$. Notiamo che $f_\e(x) \rightarrow f(x)$ per ogni $x \in \R$, infatti osserviamo che
-    \begin{align}
+    \begin{align*}
         \lim_{\e \rightarrow 0} \int_{\R} \rho\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{\e} &= \lim_{\e \rightarrow 0} \int_{|x - y| < \e} \rho\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{\e}
-    \end{align}
+    \end{align*}
     Ponendo $t = \frac{y - x}{\e}$ si ottiene
-    \begin{align}
+    \begin{align*}
         \lim_{\e \rightarrow 0} \int_{|x - y| < \e} \rho\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{\e} = \int_{|t| < 1} \rho(t) \, d\lambda(t) = 1
-    \end{align}
+    \end{align*}
     Segue che
-    \begin{align}
+    \begin{align*}
         \lim_{\e \rightarrow 0} f_\e(x) = f(x)
-    \end{align}
+    \end{align*}
     Infatti
-    \begin{align}
+    \begin{align*}
         \int_\R f(y)\rho\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{\e} \leq \max_{|x - y| < \e} f(y) \int_{|x - y| < \e} \rho\left(\frac{x - y}{\e}\right) \frac{d\lambda(y)}{\e}
-    \end{align}
+    \end{align*}
     e analogamente
-    \begin{align}
+    \begin{align*}
         \int_\R f(y)\rho\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{\e} \geq \min_{|x - y| < \e} f(y) \int_{|x - y| < \e} \rho\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{\e}
-    \end{align}
+    \end{align*}
     Inoltre, si ottiene lo stesso risultato se al posto di $\rho$ si utilizza la funzione caratteristica $\chi_I$ dove $I = [-1, 1]$. Infatti
-    \begin{align}
+    \begin{align*}
         \int_\R \chi_I\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{2\e} &= \int_{x - y < \e} \chi_I\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{2\e} = 1
-    \end{align}
+    \end{align*}
     dato che
-    \begin{align}
+    \begin{align*}
         \chi_I\left(\frac{x - y}{\e}\right) = \chi_{(x - \e, x + \e)}(y)
-    \end{align}
+    \end{align*}
     quasi ovunque.
 \end{rmk}
 \begin{thm}[Lebesgue density theorem]\label{LebDensThm}
     sia $E \subset \R$ un insieme misurabile secondo Lebesgue, dato $x \in E$ poniamo
-    \begin{align}
+    \begin{align*}
         \epsilon(x) := \lim_{\e \rightarrow 0} \frac{1}{2\e}\int_{|x - y| < \e} \chi_E(y)d\lambda(y)
-    \end{align}
+    \end{align*}
     detta \co{funzione densità dell'insieme} $E$. Allora si ha $\epsilon(x) = \chi_E(x)$ quasi ovunque in $\R$.
 \end{thm}
 \begin{proof}
     Consideriamo un insieme $G \subset \R$ che è intersezione numerabile di aperti $(U_k)_{k \in \N}$, ovvero
-    \begin{align}
+    \begin{align*}
         G = \bigcap_{k \in \N} U_k
-    \end{align}
+    \end{align*}
     e mostriamo che la tesi vale anche per $G$. Notiamo che è sufficiente mostrare il caso $U_1 \supset U_2 \supset U_3 \supset \dots$ con $\lambda(U_1) < \infty$ e $G = \lim U_k$ (basterebbe poi considerare la successione $V_1 := U_1$, $V_n = U_1 \cap \dots \cap U_n$, che è decrescente, per ottenere il caso originale). \\
     Osserviamo che $\chi_G \leq \chi_{U_k}$ per ogni $k \in \N$, infatti $G \subset U_k$ per ogni $k \in \N$. Come visto in \eqref{ApproxDelta}, poniamo
-    \begin{align}
+    \begin{align*}
         (\chi_G)_\e(x) = \int_\R \chi_G(y)\chi_I\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{2\e}
-    \end{align}
+    \end{align*}
     Osserviamo che
-    \begin{align}
+    \begin{align*}
         \lim_{\e \rightarrow 0} \int_\R \chi_G(y)\chi_I\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{2\e} = \lim_{\e \rightarrow 0} \int_\R \lim_{k \rightarrow \infty}\chi_{U_k}(y)\chi_I\left(\frac{x - y}{\e}\right)\frac{d\lambda(y)}{2\e}
-    \end{align}
+    \end{align*}
     Inoltre, notiamo che $(\chi_G)_\e \leq (\chi_{U_k})_\e$ per ogni $k \in \N$ e per ogni $\e > 0$ e che
-    \begin{align}
+    \begin{align*}
         \lim_{\e \rightarrow 0} (\chi_{U_k})_\e(x) = \chi_{U_k}(x)
-    \end{align}
+    \end{align*}
     Quindi, per convergenza dominata, si ottiene
-    \begin{align}
+    \begin{align*}
         \epsilon_G(x) = \limsup_{\e \rightarrow 0} (\chi_G)_\e(x) \leq \lim_k \chi_{U_k}(x) = \chi_G(x)
-    \end{align}
+    \end{align*}
     Mostriamo che l'insieme $E := \bigcup_{n \in \N} E_n$, dove
-    \begin{align}
+    \begin{align*}
         E_n := \{x \in \R : \epsilon_G(x) \leq \chi_G(x) - \frac{1}{n}\}
-    \end{align}
+    \end{align*}
     ha misura nulla. Se $x \not\in E$ si ha necessariamente $\epsilon_G(x) \geq \chi_G(x)$, pertanto si ottiene l'uguaglianza $\epsilon_G(x) = \chi_G(x)$ quasi ovunque in $\R$. Osserviamo che per $x \in E_n$ si ha
-    \begin{align}
+    \begin{align*}
         \chi_{E_n}(x) \leq n(\chi_G(x) - \epsilon_G(x))
-    \end{align}
+    \end{align*}
     Quindi integrando su $\R$ si ottiene
-    \begin{align}
+    \begin{align*}
         \lambda(E_n) &\leq n\left(\lambda(G) - \int_\R \limsup_{\e \rightarrow 0} (\chi_G(x))_\e \, d\lambda(x)\right) \notag \\
         &= n\left((\chi_G, 1) - (\limsup_{\e \rightarrow 0} (\chi_G)_\e, 1)\right) \notag \\
         &= n\left((\chi_G, 1) - \limsup_{\e \rightarrow 0}((\chi_G)_\e, 1)\right) \notag \\
         &= n\left((\chi_G, 1) - \limsup_{\e \rightarrow 0}(\chi_G, 1_\e)\right) = 0
-    \end{align}
+    \end{align*}
     dove si è usato il \co{teorema di Fubini} per scambiare l'operazione di approssimazione. Dato che si tratta di un'unione numerabile, concludiamo che $\lambda(E) = 0$. \\ \\
     Vediamo ora il caso generale di un insieme $E$ misurabile secondo Lebesgue. In tal caso sappiamo che la misura esterna combacia con la misura di $E$, dove la misura esterna è data da
-    \begin{align}
+    \begin{align*}
         \lambda^*(E) = \inf\{\lambda(V) : V \supset E \text{ aperto}\} = \lambda(E)
-    \end{align}
+    \end{align*}
     Allora consideriamo $(V_k)_{k \in \N} \subset \R$ decrescente tale che $V_k \supset E$ per ogni $k \in \N$ e
-    \begin{align}
+    \begin{align*}
         \lambda(V_k) \leq \lambda(E) + \frac{1}{k}
-    \end{align}
+    \end{align*}
     possiamo scrivere
-    \begin{align}
+    \begin{align*}
         E = \bigcap_{k \in \N} V_k \setminus Z
-    \end{align}
+    \end{align*}
     dove
-    \begin{align}
+    \begin{align*}
         Z = \left\{x \in \bigcap_{k \in \N} V_k : x \not\in E\right\}
-    \end{align}
+    \end{align*}
     e ha necessariamente misura nulla. Quindi si ottiene
-    \begin{align}
+    \begin{align*}
         \chi_V = \chi_E + \chi_Z
-    \end{align}
+    \end{align*}
     dove $V = \lim_k V_k$. Pertanto
-    \begin{align}
+    \begin{align*}
         \epsilon_V(x) = \epsilon_E(x) + \epsilon_Z(x) = \epsilon_E(x)
-    \end{align}
+    \end{align*}
     quasi ovunque, dato che $\lambda(Z) = 0$ e quindi $\epsilon_Z(x) = 0$ quasi ovunque. Infine, osserviamo che $\chi_V(x) = \chi_E$ quasi ovunque, pertanto si ottiene $\chi_E(x) = \epsilon_E(x)$ quasi ovunque.
 \end{proof}
 
@@ -1172,21 +1428,21 @@ Infine, osserviamo che $\cM_0$ è un algebra, infatti per ogni $B \in \cM_0$ si 
 \gr{1.} Esibire un sottoinsieme $C \subset \R$ chiuso, con interno vuoto e misura di Lebesgue strettamente positiva.
 \begin{proof}[Soluzione]
     consideriamo l'intervallo $[0, 1] \subset \R$ e un'enumerazione $(q_n)_{n \in \N}$ dei razionali in $(0, 1)$. Per ogni $n \in \N$ definiamo
-    \begin{align}
+    \begin{align*}
         A_n := \left(q_n - \frac{a_n}{2^{n + 1}}, q_n + \frac{a_n}{2^{n + 1}}\right)
-    \end{align}
+    \end{align*}
     dove $(a_n)_{n \in \N} \subset \R$ è un'opportuna successione a termini strettamente positivi. Osserviamo che $A_n$ è un intorno aperto di $q_n$ per ogni $n \in \N$, inoltre, per ogni $n \in \N$ possiamo scegliere $a_n \in \R$ tale che $A_n \subset (0, 1)$, dato che $(0, 1)$ è un aperto e $q_n \in (0, 1)$, quindi esiste sempre un intorno di $q_n$ sufficientemente piccolo contenuto in $(0, 1)$. Sia $A := \bigcup_{n \in \N} A_n$, notiamo che
-    \begin{align}
+    \begin{align*}
         0 < \lambda(A) \leq \sum_{n \in \N} \lambda(A_n) = \sum_{n \in \N} \frac{a_n}{2^n}
-    \end{align}
+    \end{align*}
     Possiamo supporre $0 < a_n < 1$ per ogni $n \in \N$ (a meno di sostituire $a_n$ con $1/2a_n$ se $a_n \geq 1$), in tal caso
-    \begin{align}
+    \begin{align*}
         0 < \lambda(A) < \sum_{n \in \N}\frac{1}{2^n} = 1
-    \end{align}
+    \end{align*}
     Pertanto
-    \begin{align}
+    \begin{align*}
         0 < \lambda([0, 1] \setminus A) = \lambda([0, 1]) - \lambda(A) = 1 - \lambda(A) < 1
-    \end{align}
+    \end{align*}
     dato che $A \subset [0, 1]$. Poniamo $C := [0, 1] \setminus A$ e osserviamo che $0 < \lambda(C) < 1$, $C$ è chiuso dato che è il complementare di un aperto ($A$ è unione di intervalli aperti) e che $\mathring{C} = \emptyset$ dato che $C \subset [0, 1] \setminus \Q$ e $[0, 1] \setminus \Q$ ha interno vuoto dato che $\Q$ è denso in $\R$. 
 \end{proof}
 

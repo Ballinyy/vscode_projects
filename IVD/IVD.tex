@@ -531,17 +531,17 @@
 \begin{defn}
     uno spazio topologico $M$ è detto \co{varietà topologica} se soddisfa le seguenti: \\
     \gr{1.} $M$ è di Hausdorff \\
-    \gr{2.} per ogni $p \in M$ esistono $U \subset M$ intorno aperto di $p$ e $\vp : U \mapsto \vp(U) \subset \R^n$ omeomorfismo, ovvero ogni punto possiede un intorno omeomorfo a $\R^n$, per qualche $n \in \mathbb{N}$. \\
+    \gr{2.} per ogni $p \in M$ esistono $U \subset M$ intorno aperto di $p$ e $\vp : U \mapsto \vp(U) \subset \R^n$ omeomorfismo per qualche $n \in \mathbb{N}$. \\
     \gr{3.} $M$ soddisfa il secondo assioma di numerabilità, ovvero possiede una base numerabile $\B$ della topologia. \\ \\
     Una coppia $(U, \vp)$ come nel punto $(2)$ è detta \co{carta locale} di $M$. Ogni carta induce delle \co{coordinate locali} su $M$, infatti, dato $p \in M$, si ha
-    \begin{align}
+    \begin{align*}
         \vp(p) = (x_1, \dots, x_n) = (x_1(p), \dots, x_n(p)) \in \R^n.
-    \end{align}
+    \end{align*}
     Quindi chiamiamo coordinate locali le mappe $x_i : U \longrightarrow \R$, $i = 1, \dots, n$ definite da
-    \begin{align}
-        x_i : p \in U \mapsto (\vp(p), e_i)
-    \end{align}
-    dove con $(e_i)_{1 \leq i \leq n}$ identifichiamo la base canonica di $\R^n$ e con $(\cdot, \cdot)$ il prodotto scalare euclideo in $\R^n$. \\ \\
+    \begin{align*}
+        x_i : p \in U \mapsto \pi_i \circ \vp(p)
+    \end{align*}
+    dove $\pi_i : \R^n \longrightarrow \R$ è la proiezione sull'$i$-esima coordinata, per ogni $i = 1, \dots, n$. \\ \\
     Mentre $\vp^{-1} : \vp(U) \longrightarrow U$ è detta \co{parametrizzazione locale} di $M$.
 \end{defn}
 \begin{defn}
@@ -566,82 +566,89 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{rmk}
 \begin{ex}
     \gr{1.} $M = \R$ è varietà differenzabile con atlante canonico $(\R, \id_\R)$\\
-    \gr{2.} $(\R, f)$ dove $f : x \in \R \mapsto x^3 \in \R$ \\ \\
-    Osserviamo che gli atlanti $(\R, \id)$ e $(\R, f)$ non sono compatibili. Infatti, $\R \cap \R = \R$, tuttavia
-    \begin{align}
+    \gr{2.} $M = \R$ è varietà differenziabile con atlante $(\R, f)$ dove $f : x \in \R \mapsto x^3 \in \R$ \\ \\
+    Osserviamo che gli atlanti $(\R, \id)$ e $(\R, f)$ non sono compatibili. Infatti, $\R \cap \R = \R$ e
+    \begin{align*}
         f \circ \id^{-1} = f
-    \end{align}
+    \end{align*}
     è un omeomorfismo ma la funzione inversa
-    \begin{align}
+    \begin{align*}
         f^{-1} : y \in \R \mapsto y^{1/3}
-    \end{align}
+    \end{align*}
     non è differenziabile in $y = 0$.
 \end{ex}
 \begin{ex}
     sia $n \geq 2$ e consideriamo la sfera unitaria $S^{n - 1} := \{x \in \R^n : \|x\| = 1\}$ e poniamo
-    \begin{align}
-        p_N = (0, \dots, 0, 1) \qquad p_S = (1, 0, \dots, 0)
-    \end{align}
+    \begin{align*}
+        p_N = (0, \dots, 0, 1) \qquad p_S = (0, 0, \dots, -1)
+    \end{align*}
     e definiamo gli aperti
-    \begin{align}
+    \begin{align*}
         U_N = S^{n - 1} \setminus \{p_N\} \qquad U_S := S^{n - 1} \setminus \{p_S\}
-    \end{align}
+    \end{align*}
     Osserviamo immediatamente che $\{U_N, U_S\}$ è un ricoprimento aperto di $S^{n - 1}$. \\
     Ora vogliamo definire le mappe $\vp_N, \vp_S$ da associare agli aperti $U_N, U_S$. In particolare, immaginiamo di dividere la sfera all'equatore con un iperpiano e di tracciare una retta che parte da $p_N$ e interseca un punto qualsiasi $x$ della sfera fino a raggiungere anche l'iperpiano. Vogliamo definire $\vp_N$ come la mappa che ad ogni punto $x$ associa il punto dell'iperpiano che la retta passante per $p_N$ e $x$ interseca. La retta $r$ passante per $p_N$ e $x = (x_1, \dots, x_n)$ è data da
-    \begin{align}
+    \begin{align*}
         r = \{(1 - t)p_N + tx : t \in \mathbb{R}\} = \{(tx_1, \dots, 1 - t(1 - x_n)) \in \R^n : t \in \R\}
-    \end{align}
+    \end{align*}
     mentre l'iperpiano che passa per l'equatore è
-    \begin{align}
+    \begin{align*}
         E = \{x = (x_1, \dots, x_n) \in \R^n : x_n = 0\} \cong \R^{n - 1}
-    \end{align}
+    \end{align*}
     Notiamo che per $t^* = \frac{1}{1 - x_n}$ si ha $(1 - t^*)p_N + t^*x \in E$, pertanto definiamo $\vp_N$ come la mappa
-    \begin{align}
+    \begin{align*}
         \vp_N : x = (x_1, \dots, x_n) \in U_N \mapsto \frac{1}{1 - x_n}(x_1, \dots, x_{n - 1}) \in \R^{n - 1}
-    \end{align}
-    Verifichiamo che $\vp_N$ sia un omeomorfismo. Si vede immediatamente che $\vp_N$ è iniettiva, infatti
-    \begin{align}
+    \end{align*}
+    Verifichiamo che $\vp_N$ sia un omeomorfismo. Osserviamo che
+    \begin{align*}
         \frac{1}{1 - x_n}(x_1, \dots, x_{n - 1}) = \frac{1}{1 - y_n}(y_1, \dots, y_{n - 1})
-    \end{align}
-    se e solo se $x_i = y_i$ per ogni $i = 1, \dots, n$. Inoltre, dato $z \in \R^{n - 1}$, esiste $\wtz = (\wtz_1, \dots, \wtz_n) \in S^{n - 1}$ tale che $\varphi_N(\wtz) = z$, infatti, affinché
-    \begin{align}
+    \end{align*}
+    se e solo se 
+    \begin{align*}
+        \frac{x_i}{1 - x_n} = \frac{y_i}{1 - y_n}
+    \end{align*}
+    per ogni $i = 1, \dots, n - 1$, questo è vero se e solo se $x_i = y_i$ per ogni $i = 1, \dots, n$, infatti ricordiamo che
+    \begin{align*}
+        1 = \sum_{i = 1}^n x_i^2 = \left(\frac{1 - x_n}{1 - y_n}\right)^2\sum_{i = 1}^n y_i^2 = \left(\frac{1 - x_n}{1 - y_n}\right)^2
+    \end{align*}
+    quindi $x_n = y_n$. Inoltre, dato $z \in \R^{n - 1}$, esiste $\wtz = (\wtz_1, \dots, \wtz_n) \in S^{n - 1}$ tale che $\varphi_N(\wtz) = z$, infatti, affinché
+    \begin{align*}
         \frac{1}{1 - \wtz_n}(\wtz_1, \dots, \wtz_{n - 1}) = (z_1, \dots, z_{n - 1})
-    \end{align}
+    \end{align*}
     basta scegliere $\wtz_i = z_i/\lambda$ per $i = 1, \dots, n - 1$ per qualche opportuno $\lambda > 0$ e
-    \begin{align}
+    \begin{align*}
         \wtz_n = 1 - \frac{1}{\lambda}
-    \end{align}
+    \end{align*}
     In particolare $\wtz_n$ deve soddisfare
-    \begin{align}
+    \begin{align*}
         \wtz_1^2 + \dots + \wtz_n^2 = 1
-    \end{align}
+    \end{align*}
     ovvero
-    \begin{align}
+    \begin{align*}
         \frac{1}{\lambda^2}\|z\|^2 + 1 + \frac{1}{\lambda^2} - \frac{2}{\lambda} = 1
-    \end{align}
+    \end{align*}
     che equivale a
-    \begin{align}
+    \begin{align*}
         \frac{1}{\lambda}\left(\frac{\|z\|^2 + 1}{\lambda} - 2\right) = 0
-    \end{align}
+    \end{align*}
     Quindi si ottiene
-    \begin{align}
+    \begin{align*}
         \lambda = \frac{\|z\|^2 + 1}{2}
-    \end{align}
-    Pertanto $\vp_N$ suriettiva. \\
-    L'inversa di $\vp_N$ è data da
-    \begin{align}
-        \vp_N^{-1} : x = (x_1, \dots, x_{n - 1}) \in \R^{n - 1} \mapsto \left(x_1, \dots, x_{n - 1}, \frac{\|x\|^2 - 1}{\|x\|^2 + 1}\right)
-    \end{align}
+    \end{align*}
+    Pertanto $\vp_N$ suriettiva. L'inversa di $\vp_N$ è data da
+    \begin{align*}
+        \vp_N^{-1} : x = (x_1, \dots, x_{n - 1}) \mapsto \left(\frac{2x_1}{\|x\|^2 + 1}, \dots, \frac{2x_{n - 1}}{\|x\|^2 + 1}, \frac{\|x\|^2 - 1}{\|x\|^2 + 1}\right)
+    \end{align*}
     Si vede immediatamente che $\vp_N^{-1}$ è biettiva e continua. \\
     Infine, si vede immediatamente che $\vp_N$ è continua su $U_N$ (dato che $p_N \not\in U_N)$, quindi $\vp_N$ omeomorfismo. \\ 
     Analogamente si costruisce $\vp_S$, in particolare si ottiene
-    \begin{align}
+    \begin{align*}
         \vp_S : x = (x_1, \dots, x_n) \in S^n \mapsto \frac{1}{1 + x_n}(x_1, \dots, x_{n - 1}) \in \R^{n - 1}
-    \end{align}
-    Verifichiamo ora che le carte locali $(U_N, \vp_N)$ e $(U_S, \vp_S)$ sono $\C^\infty$-compatibili, ovvero che $\vp_S \circ \vp_N^{-1} : \vp_N(U_S \cap U_N) \longrightarrow \vp_S(U_N \cap U_S)$ è di classe $\C^\infty$. Dato $x \vp_N(\in U_N \cap U_S)$ si ha che
-    \begin{align}
-        \vp_S \circ \vp_N^{-1}(x) = \frac{2\|x\|^2}{\|x\|^2 + 1}(x_1, \dots, x_{n - 1})
-    \end{align}
+    \end{align*}
+    Verifichiamo ora che le carte locali $(U_N, \vp_N)$ e $(U_S, \vp_S)$ sono $\C^\infty$-compatibili, ovvero che $\vp_S \circ \vp_N^{-1} : \vp_N(U_S \cap U_N) \longrightarrow \vp_S(U_N \cap U_S)$ è di classe $\C^\infty$. Dato $x \in \vp_N(U_N \cap U_S)$ si ha che
+    \begin{align*}
+        \vp_S \circ \vp_N^{-1}(x) = \frac{x}{\|x\|^2}
+    \end{align*}
     quindi si vede immeditamente che $\vp_S \circ \vp_N^{-1}$ è $\C^\infty$.
 \end{ex}
 
@@ -653,14 +660,14 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \chapter{Funzioni e mappe lisce}
 \begin{defn}\label{C^k(M, R)}
     sia $M$ una varietà $\C^k$-differenziabile, dato $p \in M$ diciamo che $f : M \longrightarrow \R$ è $\C^k$ in un intorno di $p$ se esiste una carta $(U, \vp)$ di $M$ tale che $p \in U$ e
-    \begin{align}
+    \begin{align*}
         f \circ \vp^{-1} : \vp(U) \longrightarrow \R
-    \end{align} 
+    \end{align*} 
     è $\C^k$ in un intorno di $\vp(p)$. \\ \\
     Se $f$ è $\C^k$ in un intorno di $p$ per ogni $k \geq 0$ diciamo che $f$ è \co{liscia}. Inoltre, se $f$ è $\C^k$ ($\C^\infty$) in un intorno di ogni $p \in M$ diciamo che $f$ è $\C^k$ ($\C^\infty$). Poniamo
-    \begin{align}
+    \begin{align*}
         \C^k(M) := \{f : M \longrightarrow \R : f \text{ è } \C^k\}
-    \end{align}
+    \end{align*}
 \end{defn}
 \begin{prop}\label{ChartIndipC^k(M, R)}
     la definizione \ref{C^k(M, R)} non dipende dalla scelta della carta.
@@ -668,16 +675,16 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \begin{proof}
     siano $p \in M$, $f$ $\C^k$ in un intorno di $p$ e $(U, \vp)$ e $(V, \psi)$ due carte $\C^k$-compatibili di $M$ con $p \in U \cap V$, ovvero tali che $\vp \circ \psi^{-1}$ è $\C^k$ su $\psi(U \cap V)$. \\
     Supponiamo (senza perdita di generalità) che $f \circ \vp^{-1}$ è $\C^k$ in un intorno di $\vp(p)$, allora
-    \begin{align}
+    \begin{align*}
         f \circ \vp^{-1} \circ (\vp \circ \psi^{-1}) = f \circ \psi^{-1}
-    \end{align}
+    \end{align*}
     è $\C^k$ in un intorno di $\psi(p)$ contenuto in $\psi(U \cap V)$ poiché composizione di mappe $\C^k$ nel medesimo intorno.
 \end{proof}
 \begin{defn}\label{C^k(M, N)}
     siano $M, N$ varietà $\C^k$-differenziabili e $f : M \longrightarrow N$ continua. Diciamo che $f$ è $\C^k$ in un intorno di $p \in M$ se esistono $(U, \vp)$ carta locale di $M$ tale che $p \in U$ e $(V, \psi)$ carta locale di $N$ tale che $f(p) \in V$ tali che
-    \begin{align}
+    \begin{align*}
         \psi \circ f \circ \vp^{-1} : \vp(U \cap f^{-1}(V)) \longrightarrow \psi(V \cap f(U))
-    \end{align}
+    \end{align*}
     è $\C^k$ in un intorno di $\vp(p)$.
 \end{defn}
 \begin{rmk}
@@ -694,13 +701,13 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{lemma}
 \begin{proof}
     fissato $p \in M$, per ipotesi esistono $(U, \vp), (V \psi)$ e $(W, \eta)$ carte locali di $M, N$ e $L$ rispettivamente tali che $p \in U$, $f(p) \in V$ e $g(f(p)) \in W$ e
-    \begin{align}
+    \begin{align*}
         \psi \circ f \circ \vp^{-1} \qquad \eta \circ g \circ \psi^{-1}
-    \end{align}
+    \end{align*}
     sono $\C^k$ in un intorno di $\vp(p)$ e in un intorno di $\psi(f(p))$ rispettivamente. Allora
-    \begin{align}
+    \begin{align*}
         (\eta \circ g \circ \psi^{-1}) \circ (\psi \circ f \circ \vp^{-1}) = \eta \circ (g \circ f) \circ \vp^{-1}
-    \end{align}
+    \end{align*}
     è $\C^k$ in un intorno di $\vp(p)$.
 \end{proof}
 \begin{defn}
@@ -712,11 +719,10 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
     Ovviamente notiamo che ogni diffeomorfismo è anche un diffeomorfismo locale.
 \end{defn}
 \begin{rmk}
-    data $f : X \longrightarrow Y$ omeomorfismo locale tra spazi topologici, si ha che $f$ è una mappa aperta. Infatti, dato $U \subset X$ aperto, per ipotesi, per ogni $x \in U$ esiste $U_x \subset X$ intorno aperto di $x$ tale che $f|_{U_x} : U_x \longrightarrow f(U_x)$ è un omeomorfismo. Inoltre, dato che $U$ è un aperto, per ogni $x \in U$ esiste $V_x \subset U$ intorno aperto di $x$. \\
-    Concludiamo che
-    \begin{align}
-        f(U) = \bigcup_{x \in U} f|_{U_x}(U_x \cap V_x)
-    \end{align}
+    data $f : X \longrightarrow Y$ omeomorfismo locale tra spazi topologici, si ha che $f$ è una mappa aperta. Infatti, dato $A \subset X$ aperto, per ipotesi, per ogni $x \in U$ esiste $U_x \subset X$ intorno aperto di $x$ tale che $f|_{U_x} : U_x \longrightarrow f(U_x)$ è un omeomorfismo. Pertanto
+    \begin{align*}
+        f(U) = \bigcup_{x \in U} f(A \cap U_x)
+    \end{align*}
     unione di una famiglia di aperti, pertanto $f(U)$ aperto, quindi $f$ mappa aperta.
 \end{rmk}
 
@@ -737,10 +743,10 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{rmk}
 \begin{ex}
     $GL_n(\R)$ ammette struttura di gruppo di Lie, infatti per definizione
-    \begin{align}
+    \begin{align*}
         GL_n(\R) = \{A \in M_n(\R) : \det A \neq 0\}
-    \end{align}
-    e $\det : M_n(\R) \cong \R^{n^2} \longrightarrow \R$ è continua, dato che è essenzialmente una funzione polinomiale. Inoltre, la moltiplicazione tra matrici è liscia, dato he è quadratica in ogni entrata, e anche l'inversione è liscia in $GL_n(\R)$ dato che $\det A \neq 0$ se $A \in GL_n(\R)$.
+    \end{align*}
+    e $\det : M_n(\R) \cong \R^{n^2} \longrightarrow \R$ è continua (funzione polinomiale), quindi $GL_n(\R) = \det^{-1}(\R \setminus \{0\})$ che è essenzialmente un aperto di $\R^{n^2}$. Inoltre, la moltiplicazione tra matrici è liscia, dato che è quadratica in ogni entrata, e anche l'inversione è liscia in $GL_n(\R)$ dato che $\det A \neq 0$ se $A \in GL_n(\R)$ (funzione razionale).
 \end{ex}
 \begin{prop}
     se $G, H$ sono gruppi di Lie, allora $G \times H$ ammette struttura di gruppo di Lie.
@@ -756,7 +762,7 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
     Diciamo che $f$ è un \co{isomorfismo di gruppi di Lie} se anche l'inversa è un omomorfismo di gruppi di Lie.
 \end{defn}
 \begin{ex}
-    $\det : GL_n(\R) \longrightarrow (\R^*, \cdot)$ è un omeomorfismo di gruppi, infatti $\det AB = \det A \cdot \det B$.
+    $\det : GL_n(\R) \longrightarrow (\R^*, \cdot)$ è un omomorfismo di gruppi, infatti $\det AB = \det A \cdot \det B$.
 \end{ex}
 
 
@@ -784,14 +790,14 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
     consideriamo $\wtp \neq \wtq$ in $\wtM$, se $\pi(\wtp) = \pi(\wtq)$ e consideriamo l'intorno ben ricoperto $U$ di $\pi(\wtp) = \pi(\wtq)$. Necessariamente $\wtp$ e $\wtq$ non possono appartenere alla stessa componente connessa di $\pi^{-1}(U)$, dato che la restrizione di $\pi$ su di essa è un omeomorfismo. Siano $V_{i_0}, V_{i_1}$ le componenti connesse di $\pi^{-1}(U)$ che contengono $\wtp$ e $\wtq$ rispettivamente ($V_{i_0} \cap V_{i_1} = 0$). \\
     Se $\pi(\wtp) \neq \pi(\wtq)$ esistono $U_1, U_2$ intorni aperti di $\pi(\wtp)$ e $\pi(\wtq)$ rispettivamente tali che $U_1 \cap U_2 = \emptyset$. Poniamo $\wtU_1 := \pi^{-1}(U_1)$ e $\wtU_2 := \pi^{-1}(U_2)$, allora $\wtU_1 \cap \wtU_2 = \emptyset$. \\
     Dato $\wtp \in \wtM$ e $U$ intorno ben ricoperto di $\pi(\wtp)$, possiamo assumere che $U$ è una carta di $M$ (a meno di restringere), pertanto esiste $\vp$ omemomorfismo di $U$ in $\R^n$. Sia $V$ la componente connessa di $\pi^{-1}(U)$ che contiene $\wtp$, allora
-    \begin{align}
+    \begin{align*}
         \wt{\vp} : V \longrightarrow \vp(U)
-    \end{align}
+    \end{align*}
     la mappa $\wt{\vp} : \wtq \in \wtM \mapsto \vp \circ \pi (\wtq)$ è un omeomorfismo. \\
     Facciamo vedere che i cambi di carta sono lisci, siano $(V, \wt{\vp})$ e $(W, \wt{\psi})$ due carte di $\wtM$, come sopra definita. Poniamoci nel caso interessante $V \cap W \neq \emptyset$, allora
-    \begin{align}
+    \begin{align*}
         \wt{\psi} \circ \wt{\vp}^{-1} = (\psi \circ \pi|_W) \circ (\vp \circ \pi|_{V})^{-1} = \psi \circ \vp^{-1} 
-    \end{align}
+    \end{align*}
     che è liscia in $\vp(V \cap W)$.
 \end{proof}
 
@@ -818,38 +824,38 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{prop}
 \begin{proof}
     $(\rightarrow)$ sia $(x_n)_{n \in \N} \subset X$ che esce da ogni compatto e consideriamo la successione in $Y$ data da $(f(x_n))_{n \in N}$. Supponiamo che $(f(x_n))_{n \in \N}$ è contenuta in un compatto $K$ di $Y$, allora $(x_n)_{n \in \N} \subset f^{-1}(K)$ che è un compatto in $X$ dato che $f$ è propria, che è assurdo. \\
-    $(\leftarrow)$ sia $K \subset Y$ compatto e consideriamo l'insieme $f^{-1}(K) \subset X$. Per ipotesi $X$ è secondo numerabile e $T_2$, pertanto $f^{-1}(K)$ è compatto se e solo se è compatto per successioni, ovvero se e solo se ogni successione $(x_n)_{n \in \N} \subset f^{-1}(K)$ ammette sottosuccessione convergente in $f^{-1}(K)$. Supponiamo che $f^{-1}(K)$ non è compatto, allora $(x_n)_{n \in \N}$ non ammette sottosuccessione convergente in $Y$, ovvero esce da ogni compatto, quindi anche $(f(x_n))_{n \in \N}$ esce da ogni compatto, ma $(f(x_n))_{n \in \N} \subset K$, quindi si ottiene un assurdo.
+    $(\leftarrow)$ sia $K \subset Y$ compatto e consideriamo l'insieme $f^{-1}(K) \subset X$. Per ipotesi $X$ è secondo numerabile e $T_2$, pertanto $f^{-1}(K)$ è compatto se e solo se è compatto per successioni, ovvero se e solo se ogni successione $(x_n)_{n \in \N} \subset f^{-1}(K)$ ammette sottosuccessione convergente in $f^{-1}(K)$. Supponiamo che $f^{-1}(K)$ non è compatto, allora esiste una successione $(x_n)_{n \in \N}$ che non ammette sottosuccessione convergente in $Y$, ovvero esce da ogni compatto, quindi anche $(f(x_n))_{n \in \N}$ esce da ogni compatto, ma $(f(x_n))_{n \in \N} \subset K$, quindi si ottiene un assurdo.
 \end{proof}
 \begin{lemma}
     siano $M, N$ varietà topologiche e $f : M \longrightarrow N$ propria, allora $f$ è chiusa.
 \end{lemma}
 \begin{proof}
-    sia $C \subset M$ chiuso e consideriamo $(y_n)_{n \in \N} \subset f(C)$ successione convergente in $N$, mostriamo che $y := \lim y_n \in C$. $N$ è localmente euclideo, pertanto esistono $U$ intorno aperto di $y$ e $\vp : U \longrightarrow \vp(U)$ omeomorfismo, inoltre esiste $K_y \subset \R^n$ intorno compatto di $\vp(y)$. Poniamo $K := \vp^{-1}(K_y)$, che è compatto dato che $\vp$ è un omeomorfismo, per definizione di convergenza in spazi topologici si ha che $y_n \in K$ definitivamente ($n \geq N$). Per ogni $n > N$ prendiamo $x_n \in f^{-1}(K \cap C)$ (una delle preimmagini di $y_n$). Allora esiste una sottosuccessione $(x_{n_k})_{k \in \N} \subset f^{-1}(K \cap C)$ convergente in $x \in f^{-1}(K \cap C)$, dato che $f^{-1}(K \cap C)$ è compatto ($f$ propria). Concludiamo che
-    \begin{align}
+    sia $C \subset M$ chiuso e consideriamo $(y_n)_{n \in \N} \subset f(C)$ successione convergente in $N$, mostriamo che $y := \lim y_n \in f(C)$. $N$ è localmente euclideo, pertanto esistono $U$ intorno aperto di $y$ e $\vp : U \longrightarrow \vp(U)$ omeomorfismo, inoltre esiste $K_y \subset \R^n$ intorno compatto di $\vp(y)$. Poniamo $K := \vp^{-1}(K_y)$, che è compatto dato che $\vp$ è un omeomorfismo, per definizione di convergenza in spazi topologici si ha che $y_n \in K$ definitivamente ($n \geq N$). Per ogni $n > N$ prendiamo $x_n \in f^{-1}(K \cap C)$ (una delle preimmagini di $y_n$). Allora esiste una sottosuccessione $(x_{n_k})_{k \in \N} \subset f^{-1}(K \cap C)$ convergente in $x \in f^{-1}(K \cap C)$, dato che $f^{-1}(K \cap C)$ è compatto ($f$ propria, $K$ compatto e $C$ chiuso, pertanto $K \cap C$ chiuso contenuto in un compatto $T_2$). Concludiamo che
+    \begin{align*}
         y := \lim_{n \rightarrow \infty} y_n = \lim_{k \rightarrow \infty} f(x_{n_k}) \in f(C)
-    \end{align}
-    quindi $C$ chiuso.
+    \end{align*}
+    quindi $f(C)$ chiuso.
 \end{proof}
 \begin{prop}
     siano $M, N$ varietà differenziabili connesse e $f : M \longrightarrow N$ diffeomorfismo locale e propria. Allora $f$ è un rivestimento liscio (finito).
 \end{prop}
 \begin{proof}
-    Notiamo immediatamente che se $f$ è un diffeomorfismo locale si ha $f$ aperta, chiusa. Segue che $f(M)$ è un aperto e chiuso in $N$, che è connesso, quindi $f(M) = N$, ovvero $f$ suriettiva. \\
+    Notiamo immediatamente che se $f$ è un diffeomorfismo locale si ha $f$ aperta, e chiusa per il lemma precedente. Segue che $f(M)$ è un aperto e chiuso in $N$, che è connesso, quindi $f(M) = N$, ovvero $f$ suriettiva. \\
     Dato $y \in N$, per ogni $x \in f^{-1}(y)$ esiste $U_x$ intorno aperto di $x$ in $M$ tale che $f|_{U_x} : U_x \longrightarrow f(U_x)$ è un diffeomorfismo. Inoltre, $f^{-1}(y)$ è un compatto ($f$ propria) discreto (in topologia di sottoinsieme), infatti i punti non possono accumularsi attorno a qualche altra preimmagine dato che $f$ è un diffeomorfismo locale. Segue che $f^{-1}(y)$ è un insieme finito (un compatto discreto è sempre finito). \\
     Costruiamo l'intorno ben ricoperto di $y$, quindi poniamo
-    \begin{align}
+    \begin{align*}
         f^{-1}(y) = \{x_1, \dots, x_k\}
-    \end{align}
+    \end{align*}
     e
-    \begin{align}
+    \begin{align*}
         V := \bigcap_{i = 1}^k f(U_{x_i}) \setminus f\left(M \setminus \bigcup_{i = 1}^k U_{x_i}\right)
-    \end{align}
-    La necessità di sottrarre l'insieme $f\left(M \setminus \bigcup_{i = 1}^k U_{x_i}\right)$ viene dal fatto che $f$ è un diffeomorfismo locale, non globale, pertanto, in generale, potrebbero esserci dei punti $x \in M \setminus \bigcup_{i = 1}^k U_{x_i}$ che vengono mappati in $f(U_{x_i})$ da $f$, per qualche $i = 1, \dots, k$, quindi, in tal caso, $f$ non sarebbe biettiva sulle componenti connesse di $f^{-1}(V)$ se non eliminassimo l'immagine tramite $f$ di $M \setminus \bigcup_{i = 1}^k U_{x_i}$ da $V$. \\
+    \end{align*}
+    La necessità di sottrarre l'insieme $f\left(M \setminus \bigcup_{i = 1}^k U_{x_i}\right)$ (che è chiuso dato che $f$ è chiusa) viene dal fatto che $f$ è un diffeomorfismo locale, non globale, pertanto, in generale, potrebbero esserci dei punti $x \in M \setminus \bigcup_{i = 1}^k U_{x_i}$ che vengono mappati in $f(U_{x_i})$ da $f$, per qualche $i = 1, \dots, k$, quindi, in tal caso, $f$ non sarebbe biettiva sulle componenti connesse di $f^{-1}(V)$ se non eliminassimo l'immagine tramite $f$ di $M \setminus \bigcup_{i = 1}^k U_{x_i}$ da $V$. \\
     Notiamo che $V$ è un aperto, dato che è la differenza tra un aperto e un chiuso. Se $V$ è sconnesso consideriamo la componente connessa di $V$ che contiene $y$. \\
     Mostriamo che $V$ è ben ricoperto. Poniamo $\wtU_{x_i} := f^{-1}(V) \cap U_{x_i}$ per ogni $i = 1, \dots, k$ e osserviamo che
-    \begin{align}
+    \begin{align*}
         f^{-1}(V) = \bigcup_{i = 1}^k \wtU_{x_i}
-    \end{align}
+    \end{align*}
     Infatti se $x \in f^{-1}(V)$ si ha $f(x) \in V$, quindi $f(x) \in f(U_{x_i})$ per ogni $i = 1, \dots, k$ e $f(x) \not\in f\left(M \setminus \bigcup_{i = 1}^k U_{x_i}\right)$, quindi necessariamente $x \in U_{x_i}$ per qualche $i = 1, \dots, k$. Mentre, se $x \in \bigcup_{i = 1}^k \wtU_{x_i}$ necessariamente $x \in f^{-1}(V)$. \\
     Facciamo vedere che la restrizione suriettiva di $f$ su $\wtU_{x_i}$ è un diffeomorfismo per ogni $i = 1, \dots, k$. Osserviamo che è suriettiva per definizione di restrizione suriettiva, iniettiva dato che $\wtU_{x_i} \subset U_{x_i}$ e diffeomorfismo poiché restrizione di $f|_{U_{x_i}} : U_{x_i} \longrightarrow f(U_{x_i})$ che è un diffeomorfismo. 
 \end{proof}
@@ -860,13 +866,13 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \chapter{Varietà complesse}
 \begin{defn}
     siano $M$ una varietà topologica di dimensione $2n$ per qualche $n \geq 1$ e $(U, \vp)$, $(V, \psi)$ due carte di $M$
-    \begin{align}
+    \begin{align*}
         \vp : U \longrightarrow \vp(U) \subset \cC^n \qquad \psi : V \longrightarrow \psi(V) \subset \cC^n
-    \end{align}
+    \end{align*}
     $(U, \vp)$ e $(V, \psi)$ sono dette \co{olomorficamente compatibili} se $U \cap V = \emptyset$ o se $U \cap V \neq \emptyset$ e
-    \begin{align}
+    \begin{align*}
         \psi \circ \vp^{-1} : \vp(U \cap V) \longrightarrow \psi(U \cap V)
-    \end{align}
+    \end{align*}
     è olomorfa.
 \end{defn}
 \begin{defn}
@@ -882,17 +888,17 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{defn}
 \begin{ex}
     sia $\hat{\cC}$ la compattificazione ad un punto di $\cC$, ovvero $\hat{\cC} = \cC \cup \{\infty\}$. Consideriamo le carte
-    \begin{align}
+    \begin{align*}
         (\cC, \id_\cC) \qquad (\cC^* \cup \{\infty\}, \psi)
-    \end{align}
+    \end{align*}
     dove
-    \begin{align}
+    \begin{align*}
         \psi : z \in \cC^* \mapsto \frac{1}{z}
-    \end{align}
+    \end{align*}
     con la convenzione $\psi(\infty) = 0$. Osserviamo che le due carte definite sono olomorficamente compatibili, infatti
-    \begin{align}
+    \begin{align*}
         \psi \circ \id^{-1}_\cC : \cC^* \longrightarrow \cC^*
-    \end{align}
+    \end{align*}
     è olomorfa, dato che $z \mapsto 1/z$ è olomorfa in $\cC^*$.
 \end{ex}
 
@@ -924,22 +930,22 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{defn}
 \begin{rmk}
     Osserviamo che se $X$ è uno spazio topologico localmente euclideo, allora $X$ è anche localmente compatto. Infatti, dato $x \in X$ esiste $U$ intorno aperto di $x$ in $X$ e $\vp : U \longrightarrow \vp(U) \subset \R^n$ omeomorfismo, quindi, fissato $0 < \e < \inf \{\|\vp(x) - z\| : z \in \R^n \setminus \vp(U)\}$, consideriamo
-    \begin{align}
+    \begin{align*}
         V_\e := \overline{D(\vp(x), \e)} := \{y \in \R^n : \|\vp(x) - y\| \leq \e\}
-    \end{align}
+    \end{align*}
     Allora $\vp^{-1}(V_\e) \subset U$ è un intorno compatto di $x$ ($\vp$ omeomorfismo).
 \end{rmk}
 \begin{rmk}\label{RelCptBase}
     se $X$ è uno spazio topologico secondo numerabile, $T_2$ e localmente compatto, data $\B$ una base numerabile della topologia di $X$, possiamo supporre che gli aperti di $\B$ siano relativamente compatti. \\
     Infatti la sottofamiglia
-    \begin{align}
+    \begin{align*}
         \B' = \{B \in \B : \overline{B} \text{ è compatto}\}
-    \end{align}
+    \end{align*}
     è una famiglia numerabile di aperti ($\B' \subset B$) ed è ancora una base della topologia. \\
     Per verificarlo mostriamo che per ogni aperto $U \subset X$ e per ogni $x \in U$ esiste $B \in \B'$ tale che $x \in B \subset U$. Dato che $X$ è localmente compatto esiste $K$ compatto tale che $x \in \mathring{K}$, pertanto consideriamo l'aperto
-    \begin{align}
+    \begin{align*}
         V := \mathring{K} \cap U
-    \end{align}
+    \end{align*}
     Osserviamo che $V$ è relativamente compatto, infatti $\overline{V} \subset K$ e $X$ è $T_2$ per ipotesi. Inoltre, dato che $\B$ è una base della topologia di $X$, esiste $B \in \B$ tale che $x \in B \subset V$, segue che $B$ è relativamente compatto, ovvero $B \in \B'$, quindi $\B'$ è una base numerabile della topologia di $X$.
 \end{rmk}
 \begin{thm}\label{SecNumConsVTop}
@@ -948,35 +954,35 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \begin{proof}
     sia $X$ secondo numerabile e consideriamo una base numerabile $\B = (B_i)_{i \in \N}$ della topologia di $X$, per l'osservazione \ref{RelCptBase} possiamo supporre che $\B$ sia composta da aperti relativamente compatti. \\
     Per ogni $n \in \N$ poniamo
-    \begin{align}
+    \begin{align*}
         C_n := \overline{\bigcup_{i = 1}^n B_i}
-    \end{align}
+    \end{align*}
     Osserviamo che la famiglia $(C_i)_{i \in \N}$ è un'esaustione di compatti, infatti
-    \begin{align}
+    \begin{align*}
         C_i \subset C_{i + 1} \qquad X = \bigcup_{i \in \N} C_i
-    \end{align}
+    \end{align*}
     Tuttavia non è detto che sia normale, ovvero non è detto che $C_i \subset \mathring{C}_{i + 1}$. \\
     Ragioniamo per induzione, fissiamo $K_1 := \overline{B}_1$, supponiamo di aver definito anche $K_n$ per qualche $n > 1$ e costruiamo $K_{n + 1}$ compatto tale che $K_n \subset \mathring{K}_{n + 1}$. Per ipotesi $K_n$ è compatto, pertanto esistono finiti $x_1, \dots, x_k \in K_n$ e loro intorno aperti relativamente compatti $V_{x_1}, \dots, V_{x_k} \subset X$ tali che
-    \begin{align}
+    \begin{align*}
         K_n \subset V_{x_1} \cup \dots \cup V_{x_k}
-    \end{align}
+    \end{align*}
     Allora poniamo
-    \begin{align}
+    \begin{align*}
         K_{n + 1} := \overline{\bigcup_{i = 1}^{n + 1} B_i} \cup \overline{\bigcup_{j = 1}^k V_{x_j}}
-    \end{align}
+    \end{align*}
     Si vede immediatamente che $K_{n + 1}$ è compatto dato che è unione finita di chiusure di aperti relativemente compatti in un $T_2$. Inoltre, $K_n \subset \mathring{K}_{n + 1}$, infatti contiene $V_{x_1}, \dots, V_{x_k}$ e anche $B_1, \dots, B_{n + 1}$. Infine, si vede immediatamente che
-    \begin{align}
+    \begin{align*}
         \bigcup_{i \in \N} K_i = X
-    \end{align}
+    \end{align*}
     A questo punto consideriamo un ricoprimento aperto $\U = (U_\alpha)_\alpha$ di $X$ e costruiamo un raffinamento localmente finito di $\U$. \\
     Per ogni $j \in \N$ consideriamo l'insieme
-    \begin{align}
+    \begin{align*}
         A_j := \mathring{K}_{j + 1} \setminus K_{j - 1}
-    \end{align}
+    \end{align*}
     con la convenzione $K_0 = \emptyset$. Osserviamo che $A_j$ è un aperto per ogni $j \in \N$, dato che $K_{j - 1} \subset \mathring{K}_{j + 1}$, inoltre, è relativamente compatto, infatti la sua chiusura è contenuta in $K_{j + 1}$, pertanto esiste un numero finito di elementi $U^j_{\alpha_1}, \dots, U^j_{\alpha_k}$ tali che
-    \begin{align}
+    \begin{align*}
         A_j \subset U^j_{\alpha_1} \cup \dots \cup U^j_{\alpha_{k_j}}
-    \end{align}
+    \end{align*}
     Consideriamo ora gli aperti $W^j_{\alpha_i} := A_j \cap U^j_{\alpha_i}$ per ogni $j \in \N$ e ogni $i = 1, \dots, k_j$. Gli aperti $\W = \{W^j_{\alpha_i} : j \in \N, i = 1, \dots, k_j\}$ formano un ricoprimento aperto numerabile di $X$ (dato che si tratta di unione numerabile di famiglie finite di aperti). Inoltre, per ogni $x \in X$ esiste $j \in \N$ tale che $x \in A_j$ e quindi esiste un intorno aperto $V$ di $x$ tale che $V \subset A_j$. Segue che $V$ interseca solamente con un numero finito di elementi di $\W$, quindi $\W$ raffinamento localmente finito di $\U$, ovvero $X$ paracompatto. \\
     Dimostriamo ora che $X$ è metrizzabile, ovvero costruiamo una funzione distanza $d : X \longrightarrow [0, +\infty)$ (da fare).
 \end{proof}
@@ -1000,26 +1006,26 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{thm}
 \begin{proof}
     (funzioni \co{cut-off}) consideriamo la funzione $f : \R \longrightarrow \R$ definita da
-    \begin{align}
+    \begin{align*}
         f : t \mapsto \begin{cases}
             e^{-1/t} &\qquad t > 0 \\
             0 &\qquad t \leq 0
         \end{cases}
-    \end{align}
+    \end{align*}
     Osserviamo che $f$ è di classe $\C^\infty$, infatti si vede immediatamente che è $\C^\infty$ in $(0, +\infty)$ e $(-\infty, 0)$, inoltre si 'incolla' in modo liscio nell'origine
-    \begin{align}
+    \begin{align*}
         \lim_{t \rightarrow 0^+} \frac{1}{t^k}e^{-1/t} = \lim_{s \rightarrow \infty} s^ke^{-s} = 0
-    \end{align}
+    \end{align*}
     per ogni $k \in \N$. \\
     Mostriamo che esiste $h : [0, +\infty) \longrightarrow \R$ di classe $\C^\infty$, detta funzione \co{cut-off}, tale che: \\
     \gr{1.} $h(t) = 1$ per $0 \leq t \leq 1$. \\
     \gr{2.} $0 < h(t) < 1$ per $1 < t < 2$. \\
     \gr{3.} $h(t) = 0$ per $t \geq 2$. \\
     Notiamo che la seguente definizione di $h$ soddisfa tutte le proprietà sopra discusse
-    \begin{align}
+    \begin{align*}
         h : t \in [0, +\infty) \mapsto \frac{f(2 - t)}{f(2 - t) + f(t - 1)}
-    \end{align}
-    Infatti, per $t \in [0, 1]$ si ha $f(t - 1) = 0$ e $f(2 - t) > 0$, pertanto $h(t) = 1$, per $t \in [2, +\infty)$ si ha $f(2 - t) = 0$ e $f(t - 1) > 0$ quindi $h(t) = 0$, infine per $t \in (0, 1)$ si ha necessariamente $0 < h(t) < 1$. Inoltre, $h$ è di classe $\C^\infty$ poiché somma e prodotto di funzioni $\C^\infty$. \\
+    \end{align*}
+    Infatti, per $t \in [0, 1]$ si ha $f(t - 1) = 0$ e $f(2 - t) > 0$, pertanto $h(t) = 1$, per $t \in [2, +\infty)$ si ha $f(2 - t) = 0$ e $f(t - 1) > 0$ quindi $h(t) = 0$, infine per $t \in (1, 2)$ si ha necessariamente $0 < h(t) < 1$. Inoltre, $h$ è di classe $\C^\infty$ poiché somma e prodotto di funzioni $\C^\infty$. \\
     Estendiamo questa costruzione ad $\R^n$, ovvero mostriamo che esiste una funzione cut-off $\psi : \R^n \longrightarrow \R$ di classe $\C^\infty$ tale che: \\
     \gr{1.} $\psi(x) = 1$ se $x \in \overline{D(0, 1)}$. \\
     \gr{2.} $0 < \psi(x) < 1$ se $x \in D(0, 2) \setminus \overline{D(0, 1)}$. \\
@@ -1037,40 +1043,40 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
     \gr{2.} $V^j_x \subset A_j$, a meno di prendere l'intersezione. \\
     \gr{3.} $V^j_x \subset U_\alpha$ per qualche indice $\alpha$, a meno di prendere l'intersezione. \\
     \gr{4.} $\vp^j_x(V^j_x) \supset D(0, 3)$, a meno di dilatare la carta $\vp^j_x \mapsto \lambda\vp^j_x$ per qualche $\lambda > 1$ opportuno, per poi ridefinire $V^j_x := (\vp^j_x)^{-1}(D(0, 3))$, in modo tale da ottenere
-    \begin{align}
+    \begin{align*}
         \vp^j_x : V^j_x \longrightarrow D(0, 3)
-    \end{align}
+    \end{align*}
     diffeomorfismo. \\
     A questo punto, per ogni $x \in M$ poniamo $W^j_x := (\vp^j_x)^{-1}(D(0, 1))$ e osserviamo che $(W^j_x)_{x \in A_j}$ è un ricoprimento aperto di $A_j$, che è relativamente compatto, pertanto esistono finiti $x_{j, 1}, \dots, x_{j, s_j} \in A_j$ tali che
-    \begin{align}
+    \begin{align*}
         A_j \subset W^j_{x_{j, 1}} \cup \dots \cup W^j_{x_{j, s_j}}
-    \end{align}
+    \end{align*}
     Osserviamo quindi che $\W := \{W^j_{x_{j, \mu}} : j \in \N, \mu = 1, \dots, s_j\}$ è un ricoprimento aperto numerabile, localmente finito e $\C^\infty$ regolare di $M$. \\
     (Partizione dell'unità) Per semplicità riscriviamo $\W = (W_i)_{i \in I}$ per un opportuno insieme numerabile di indici $I$. Consideriamo le carte $(\vp_j, W_j)$ su $M$, dove
-    \begin{align}
+    \begin{align*}
         \vp_j : W_j \longrightarrow D(0, 3)
-    \end{align}
+    \end{align*}
     Poniamo $U_j := \vp^{-1}_j(D(0, 1))$ e osserviamo che $(U_i)_{i \in I}$ è un ricoprimento aperto di $M$ per quanto visto sopra. Definiamo le mappe
-    \begin{align}
+    \begin{align*}
         f_j : M \longrightarrow \R \qquad f_j(x) = \begin{cases}
             0 &\qquad x \in M \setminus W_j \\
             \psi(\vp_j(x)) &\qquad x \in W_j
         \end{cases}
-    \end{align}
-    per ogni $j \in I$ e ogni $x \in M$, dove $\psi$ è la funzione cut-off definita in $\eqref{CutOffFunc}$. Osserviamo che $f_j$ è di classe $\C^\infty$ e $\operatorname{supp} f_j \subset W_j$ per ogni $j \in I$. Inoltre, dato che $(U_i)_{i \in I}$ ricopre $M$, per ogni $x \in M$ esiste $i \in I$ tale che $x \in U_i$ e $f_i(x) > 0$. \\
+    \end{align*}
+    per ogni $j \in I$ e ogni $x \in M$, dove $\psi$ è la funzione cut-off definita in \eqref{CutOffFunc}. Osserviamo che $f_j$ è di classe $\C^\infty$ e $\operatorname{supp} f_j \subset W_j$ per ogni $j \in I$. Inoltre, dato che $(U_i)_{i \in I}$ ricopre $M$, per ogni $x \in M$ esiste $i \in I$ tale che $x \in U_i$ e $f_i(x) > 0$. \\
     Ora definiamo
-    \begin{align}
+    \begin{align*}
         g_j : M \longrightarrow \R \qquad g_j(x) = \frac{f_j(x)}{\sum_j f_j(x)}
-    \end{align}
+    \end{align*}
     In particolare ha senso scrivere $\sum_j f_j(x)$ puntualmente dato che $\operatorname{supp} f_j$ interseca solamente con un numero finito di elementi del ricoprimento, quindi si tratta di una somma finita (escludendo i termini identicamente nulli). \\
     Infine, per ottenere una partizione dell'unità indicizzata come il ricoprimento iniziale $(U_\alpha)_\alpha$ prendiamo una mappa
-    \begin{align}
+    \begin{align*}
         \tau : \N \longrightarrow A \qquad (\alpha \in A)
-    \end{align}
+    \end{align*}
     tale che $\tau(j) = \alpha$ se $W_j \subset U_\alpha$ e definiamo
-    \begin{align}
+    \begin{align*}
         \rho_\alpha = \sum_{\tau(j) = \alpha} g_j
-    \end{align}
+    \end{align*}
     con la convenzione $\rho_\alpha = 0$ se $\tau^{-1}(\alpha) = \emptyset$ (dato che dobbiamo fare una scelta sulla mappa $\tau$). Allora $\{\rho_\alpha\}_{\alpha \in A}$ è una partizione dell'unità subordinata a $(U_\alpha)_\alpha$.
 \end{proof}
 \begin{cor}
@@ -1089,17 +1095,17 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \chapter{Spazio tangente}
 \begin{defn}
     sia $M$ una varietà liscia e $p \in M$, poniamo
-    \begin{align}
+    \begin{align*}
         \mathscr{F}_p := \{(U, f) : U \text{ intorno aperto di } p, f \in \C^\infty(U)\}
-    \end{align}
+    \end{align*}
     Su $\mathscr{F}_p$ possiamo introdurre una relazione di equivalenza $\sim$ definita come segue
-    \begin{align}
+    \begin{align*}
         (U, f), (V, g) \in \mathscr{F}_p \qquad (U, f) \sim (V, g)
-    \end{align}
+    \end{align*}
     se esiste $W \subset U \cap V$ tale che $f|_W = g|_W$. Definiamo
-    \begin{align}
+    \begin{align*}
         \C^\infty_p(M) := \mathscr{F}_p / \sim
-    \end{align}
+    \end{align*}
     detto \co{spazio dei germi di} $p$ e indichiamo una classe di equivalenza $[(U, f)]$ con $\f$, omettendo l'intorno.
 \end{defn}
 \begin{lemma}
@@ -1107,22 +1113,22 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{lemma}
 \begin{proof}
     per ogni $\f = [(U, f)], \g = [(V, g)] \in \C^\infty_p(M)$ e $\lambda \in \R$ poniamo
-    \begin{align}
+    \begin{align*}
         \f + \g &= [(U \cap V, f + g)] \\
         \f\g &= [(U \cap V, fg)] \\
         \lambda \f &= [(U, \lambda f)]
-    \end{align}
+    \end{align*}
     si vede immediatamente che le operazioni sono ben poste, ovvero che non dipendono dalla scelta del rappresentante.
 \end{proof}
 \begin{defn}
     dati $F : M \longrightarrow N$ mappa liscia tra varietà differenziabili e $\g \in \C^\infty_{F(p)}(M)$, poniamo
-    \begin{align}
+    \begin{align*}
         F^*_p(\g) = [g \circ F]
-    \end{align}
+    \end{align*}
     dove se $\g = (V, g)$ si ha $F^*_p(\g) = (F^{-1}(V), g \circ F)$. Questa operazione induce una mappa detta \co{pull-back} tramite $F$ sullo spazio dei germi $F(p)$ nello spazio dei germi di $p$
-    \begin{align}
-        F^*_p : \C^\infty_{F(p)}(M) \longrightarrow \C^\infty_p(M)
-    \end{align}
+    \begin{align*}
+        F^*_p : \C^\infty_{F(p)}(N) \longrightarrow \C^\infty_p(M)
+    \end{align*}
     controvariante.
 \end{defn}
 \begin{prop}
@@ -1130,72 +1136,72 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{prop}
 \begin{proof}
     siano $\f, \g \in \C^\infty_{F(p)}(M)$, allora
-    \begin{align}
+    \begin{align*}
         F^*_p(\f\g) = [(F^{-1}(U \cap V), fg \circ F)]
-    \end{align}
+    \end{align*}
     Inoltre $F^{-1}(U \cap V) = F^{-1}(U) \cap F^{-1}(V)$ e $fg \circ F = (f \circ F)(g \circ F)$, pertanto
-    \begin{align}
+    \begin{align*}
         F^*_p(\f\g) &= [(F^{-1}(U) \cap F^{-1}(V), (f \circ F)(g \circ F))] \notag \\
         &= F^*_p(\f)F^*_p(\g)
-    \end{align}
+    \end{align*}
     Analogamente si dimostra per somma e prodotto per scalare. Osserviamo che
-    \begin{align}
+    \begin{align*}
         \id^*_p(\f) = [(U, f \circ \id)] = [(U, f)]
-    \end{align}
+    \end{align*}
     ovvero $\id^*_p = \id_{\C^\infty_p(M)}$. \\
     Data un'altra mappa liscia tra varietà $G : N \longrightarrow P$ si ha
-    \begin{align}
+    \begin{align*}
         (G \circ F)^*_p(\f) &= [((G \circ F)^{-1}(U), f \circ (G \circ F))] \notag \\
         &= [(F^{-1}(G^{-1}(U)), f \circ (G \circ F))] \notag \\
         &= F^*_p(G^*_p(\f))
-    \end{align}
+    \end{align*}
     proprio a causa della natura controvariante. \\
     Ora supponiamo che $F$ sia una diffeomorfismo e verifichiamo che $F^*_p$ è un isomorfismo di algebre, pertanto bast verificare che $F^*_p$ sia anche biettiva. Siano $\f, \g \in \C^\infty_{F(p)}(M)$ tali che
-    \begin{align}
+    \begin{align*}
         F^*_p\f = F^*_p\g
-    \end{align}
+    \end{align*}
     Questo significa che
-    \begin{align}
+    \begin{align*}
         (f \circ F)|_{F^{-1}(U \cap V)} = (g \circ F)|_{F^{-1}(U \cap V)}
-    \end{align}
+    \end{align*}
     per ogni $f \in \f$ e ogni $g \in \g$, dove $U, V$ sono gli aperti che definiscono le classi di equivalenza di $f$ e $g$ rispettivamente. Questo comporta immediatamente
-    \begin{align}
+    \begin{align*}
         f|_{U \cap V} = g|_{U \cap V}
-    \end{align}
+    \end{align*}
     dato che $F$ è un diffeomorfismo, ovvero $\f = \g$ e $F^*_p$ iniettiva. \\
     Infine, data $\h = [(W, h)] \in \C^\infty_p(M)$ vogliamo trovare $\wth \in \C^\infty_{F(p)}(M)$ tale che $\h = F^*_p\bf{\wth}$. A tale scopo poniamo
-    \begin{align}
+    \begin{align*}
         \wth = h \circ F^{-1}
-    \end{align}
+    \end{align*}
     Osserviamo che $\wth$ è una mappa liscia definita su $F(W)$, inoltre
-    \begin{align}
+    \begin{align*}
         F^*_p\bf{\wth} = [(F^{-1}(F(W)), \wth \circ F)] = [(W, h)] = \h
-    \end{align}
+    \end{align*}
 \end{proof}
 \begin{defn}
     sia $M$ una varietà differenziabile, una \co{derivazione} $v$ di un punto $p \in M$ è un'applicazione lineare
-    \begin{align}
+    \begin{align*}
         v : \C^\infty_p(M) \longrightarrow \R
-    \end{align}
+    \end{align*}
     che soddisfa la \co{regola di Leibniz}, ovvero
-    \begin{align}
+    \begin{align*}
         v(\f\g) = v(\f)\g(p) + \f(p)v(\g)
-    \end{align}
+    \end{align*}
     per ogni $\f, \g \in \C^\infty_p(M)$, dove con $\f(p)$ e $\g(p)$ intendiamo $f(p)$ e $g(p)$ rispettivamente (indipendente dalla scelta del rappresentante).
 \end{defn}
 \begin{defn}
     sia $M$ una varietà differenziabile e $p \in M$, lo \co{spazio tangente a $M$ in $p$} è lo spazio delle derivazioni di $p$, e lo denotiamo con $T_pM$. \\
     Dotiamo $T_pM$ di struttura di spazio vettoriale definendo le seguenti operazioni di somma e prodotto per scalare
-    \begin{align}
+    \begin{align*}
         v, w \in T_pM \qquad &(v + w)(\f) = v(\f) + w(\f) \\
         \lambda \in \R, v \in T_pM \qquad &(\lambda v)(\f) = \lambda(v(\f))
-    \end{align}
+    \end{align*}
 \end{defn}
 \begin{ex}
     sia $v = (v_1, \dots, v_n) \in \R^n$ e $f : \R^n \longrightarrow \R$ una mappa liscia in un intorno di $p \in \R^n$. Allora la mappa $D_v|_p : \C^\infty_p(\R^n) \longrightarrow \R$ definita come
-    \begin{align}
+    \begin{align*}
         D_v|_p(f) = \lim_{t \rightarrow 0} \frac{f(p + tv) - f(p)}{t}
-    \end{align}
+    \end{align*}
     è una derivazione di $p$. Infatti, il limite esiste finito dato che per ipotesi $f$ è liscia intorno a $p$, inoltre si vede immediatamente che $D_v|_p$ è una mappa lineare e che soddisfa la regola di Leibniz.
 \end{ex}
 \begin{rmk}
@@ -1203,29 +1209,29 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{rmk}
 \begin{defn}
     dati $F : M \longrightarrow N$ mappa liscia tra varietà differenziabili e $p \in M$, definiamo il \co{differenziale di $F$ in $P$} come segue
-    \begin{align}
+    \begin{align*}
         d_pF : T_pM \longrightarrow T_{F(p)}N \qquad d_pF(v) = v \circ F^*_p
-    \end{align}
+    \end{align*}
     per ogni $v \in T_pM$. In particolare, questo significa che la mappa $d_pF(v) : C^\infty_{F(p)}(N) \longrightarrow \R$ è data da
-    \begin{align}
+    \begin{align*}
         d_pF(v)(\f) = v(\f \circ F)
-    \end{align}
+    \end{align*}
     per ogni $\f \in \C^\infty_{F(p)}(N)$.
 \end{defn}
 \begin{rmk}
     sia $M$ una varietà differenziale di dimensione $n$, sia $p \in M$ e consideriamo una carta $(U_\alpha, \vp_\alpha)$ di $M$ tale che $p \in U_\alpha$. Dato che $\vp : U \longrightarrow \vp(U)$ è un diffeomorfismo, si ha che
-    \begin{align}
+    \begin{align*}
         d_p\vp : T_pU \cong T_pM \longrightarrow T_{\vp(p)}\vp(U) \cong T_p\R^n
-    \end{align}
+    \end{align*}
     è un isomorfismo di spazi vettoriali. Infatti, consideriamo $v \in T_pM$ derivazione non nulla, allora esiste $\f \in \C^\infty_p(M)$ tale che $v(\f) \neq 0$. Sia poi $\g = (\vp^{-1})^*_{\vp(p
     )}\f$, allora $\g \in \C^\infty_{\vp(p)}(\R^n)$. Per definizione
-    \begin{align}
+    \begin{align*}
         d_p\vp(v)(\g) = v(\g \circ \vp) = v(\f \circ \vp^{-1} \circ \vp) = v(\f) \neq 0
-    \end{align}
+    \end{align*}
     pertanto $d_p\vp$ è iniettiva. Inoltre, data $w \in T_{\vp(p)}\R^n$, definiamo $v = w \circ (\vp^{-1})^*_{\vp(p)}$ derivazione in $T_pM$ , allora
-    \begin{align}
+    \begin{align*}
         d_p\vp(v)(\f) = v(\f \circ \vp) = (w \circ (\vp^{-1})^*_{\vp(p)})(\f \circ \vp) = w(\f)
-    \end{align}
+    \end{align*}
     per ogni $\f \in \C^\infty_{\vp(p)}(\R^n)$, pertanto $d_p\vp$ suriettiva. \\
     Infine ovviamente $d_p\vp$ è un'applicazione lineare, quindi è un isomorfismo tra spazi vettoriali. Concludiamo che $T_pM \cong T_{\vp(p)}\R^n$.
 \end{rmk}
@@ -1234,12 +1240,12 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{lemma}
 \begin{proof}
     per la struttura di algebra nello spazio dei germi di funzioni e per la regola di Leibniz si ha
-    \begin{align}
+    \begin{align*}
         v(\bf{1}) = v(bf{1}\bf{1}) = 2v{\bf{1}} 
-    \end{align}
+    \end{align*}
     quindi $v(\bf{1}) = 0$, allora $v(\bf{c}) = cv(\bf{1}) = 0$.
 \end{proof}
-\begin{lemma}
+\begin{lemma}\label{DecTaylor}
     siano $p = (p_1, \dots, p_n) \in \R^n$ e $\f \in \C^\infty_p(\R^n)$, allora esistono $\g_1, \dots, \g_n \in \C^\infty_p(\R^n)$ tali che: \\
     \gr{1.} $\g_i(p) = \left.\frac{\partial \f}{\partial x_i}\right|_p$ per ogni $i = 1, \dots, n$. \\
     \gr{2.} $\f = \f(p) + \sum_{i = 1}^n (\bf{x}_i - p_i)\g_i$. \\
@@ -1247,55 +1253,59 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{lemma}
 \begin{proof}
     sia $(U, f)$ un rappresentante di $\f$, con $p \in U$, allora
-    \begin{align}
+    \begin{align*}
         f(x) - f(p) &= \int_0^1 \frac{\partial}{\partial t}f(p + t(x - p)) \, dt \\
         &= \int_0^1 \sum_{i = 1}^n (x_i - p_i)\frac{\partial f}{\partial x_i}(p + t(x - p)) \, dt \\
         &= \sum_{i = 1}^n (x_i - p_i)\int_0^1 \frac{\partial f}{\partial x_i}(p + t(x - p)) \, dt
-    \end{align}
-    Allora basta porre $g_i = \int_0^1 \frac{\partial f}{\partial x_i}(p - t(x - p)) \, dt$ e considerare la loro classe di equivalenza.
+    \end{align*}
+    Allora basta porre
+    \begin{align*}
+        g_i = \int_0^1 \frac{\partial f}{\partial x_i}(p + t(x - p)) \, dt
+    \end{align*}
+    e considerare la loro classe di equivalenza.
 \end{proof}
 \begin{rmk}
     il lemma precedente non è valido per $\f \in C^k_p(\R^n)$ per qualche $k \geq 1$, infatti in tal caso si ha $g_i \in C^{k - 1}_p(\R^n)$
 \end{rmk}
 \begin{prop}
     sia $p \in \R^n$, la mappa $\iota : \R^n \longrightarrow T_p\R^n$ definita come
-    \begin{align}
+    \begin{align*}
         \iota : v = (v_1, \dots, v_n) \in \R^n \mapsto \iota(v) := v_1\frac{\partial}{\partial x_1} + \dots + v_n\frac{\partial}{\partial x_n}
-    \end{align}
+    \end{align*}
     è un isomorfismo di spazi vettoriali, quindi $\dim T_p\R^n = n$.
 \end{prop}
 \begin{proof}
     chiaramente $\iota$ è una mappa lineare, mostriamo prima che è iniettiva. Sia $v \neq 0$, allora esiste $k = 1, \dots, n$ tale che $v_k \neq 0$, pertanto
-    \begin{align}
+    \begin{align*}
         \iota(v)(\bf{x}_k) = \sum_{i = 1}^n v_i\frac{\partial}{\partial x_i}\bf{x}_k = \sum_{i = 1}^n \delta_{ik}v_i = v_k \neq 0
-    \end{align}
+    \end{align*}
     ovvero $\iota(v)$ non è la derivazione nulla. \\
-    Mostriamo che $\iota$ è suriettiva. Sia $w \in T_p\R^n$ una derivazione, poniamo $v_k = w(\bf{x}_k)$ per ogni $k = 1, \dots, n$, allora si ha che
-    \begin{align}
-        w(\f) &= \iota(v)\left(\f(p) + \sum_{i = 1}^n (\bf{x}_i - \bf{p}_i)\g_i\right) = \sum_{i = 1}^n w\left(\f(p) + \sum_{i = 1}^n (\bf{x}_i - \bf{p}_i)\g_i\right)
-    \end{align}
-    dove si è usato il lemma precedente. A questo punto ricordiamo che $w(\bf{c}) = 0$ se $\bf{c}$ è il germe di una funzione costante, quindi
-    \begin{align}
+    Mostriamo che $\iota$ è suriettiva. Sia $w \in T_p\R^n$ una derivazione, poniamo $v_k = w(\bf{x}_k)$ per ogni $k = 1, \dots, n$. Per il lemma \ref{DecTaylor}, si ha che
+    \begin{align*}
+        w(\f) &= w\left(\f(p) + \sum_{i = 1}^n (\bf{x}_i - \bf{p}_i)\g_i\right)
+    \end{align*}
+    A questo punto ricordiamo che $w(\bf{c}) = 0$ se $\bf{c}$ è il germe di una funzione costante, quindi
+    \begin{align*}
         w(\f) &= \sum_{i = 1}^n (\bf{x}_i - p_i)|_pw(\g_i) + (w(\bf{x}_i) - w(\bf{p}_i))\g_i(p) \\
-        &= w(\bf{x}_i)\g_i(p)
-    \end{align}
+        &= \sum_{i = 1}^n w(\bf{x}_i)\g_i(p)
+    \end{align*}
     e analogamente, sfruttando le propietà delle derivazioni, si ottiene che 
-    \begin{align}
+    \begin{align*}
         \iota(v)(\f) = \sum_{i = 1}^n \iota(v)(\bf{x}_i)\g_i(p)
-    \end{align}
+    \end{align*}
     per ogni $\f \in \C^\infty_p(\R^n)$, ovvero $\iota(v) = w$.
 \end{proof}
 \begin{rmk}
     la mappa inversa $\iota^{-1} : T_p\R^n \longrightarrow \R^n$ è data da
-    \begin{align}
+    \begin{align*}
         \iota^{-1} : v \in T_p\R^n \mapsto (v(\bf{x}_1, \dots, \bf{x}_n))
-    \end{align}
+    \end{align*}
 \end{rmk}
 \begin{cor}
     segue immediatamente dalla proposizione precedente che data $\{e_i\}_{i = 1, \dots, n}$ base canonica di $\R^n$ si ha che
-    \begin{align}
+    \begin{align*}
         (\iota(e_i))_{i = 1, \dots, n} = \left(\left.\frac{\partial}{\partial x_i}\right|_p\right)_{i = 1, \dots, n}
-    \end{align}
+    \end{align*}
     è una base di $T_p\R^n$.
 \end{cor}
 \begin{rmk}
@@ -1303,43 +1313,43 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{rmk}
 \begin{rmk}
     data $M$ varietà liscia e $(U, \vp)$ carta di $M$, sia $p \in U$, allora
-    \begin{align}
+    \begin{align*}
         d_p\vp : T_pU \cong T_pM \longrightarrow T_{\vp(p)}\vp(U) \cong T_{\vp(p)}\R^n
-    \end{align}
+    \end{align*}
     è un isomorfismo di spazi vettoriali. Infatti, dato $v \in T_pM$ si ha
-    \begin{align}
+    \begin{align*}
         d_p\vp(v) := v \circ \vp^*_p
-    \end{align}
+    \end{align*}
     Mostriamo che è iniettiva. Sia $v \neq 0$ derivazione non nulla in $T_pM$, allora esiste $\f \in \C^\infty_p(M)$ tale che $v(\f) \neq 0$. Poniamo
-    \begin{align}
+    \begin{align*}
         \wt{\f} = (\vp^{-1})^*_{\vp(p)}\f
-    \end{align}
+    \end{align*}
     $\wt{\f}$ è un germe di $\vp(p) \in \R^n$, dato che $\vp$ è un $\C^\infty$-diffeomorfismo. Segue che
-    \begin{align}
+    \begin{align*}
         d_p\vp(v)(\wt{\f}) = v \circ \vp^*_p((\vp^{-1})^*_{\vp(p)}\f) = v(\f) \neq 0
-    \end{align}
+    \end{align*}
     Mostriamo ora che suriettiva. Sia $w \in T_{\vp(p)}\R^n$, allora poniamo $v = w \circ (\vp^{-1})^*_{\vp(p)} \in T_pM$, quindi
-    \begin{align}
+    \begin{align*}
         d_p\vp(v) = v \circ \vp^*_p = (w \circ (\vp^{-1})^*_{\vp(p)}) \circ \vp^*_p = w
-    \end{align}
+    \end{align*}
     Concludiamo che $T_pM \cong T_{\vp(p)}\R^n$.
 \end{rmk}
 \begin{defn}
     dati $M$ varietà differenziabile e $(U_\alpha, \vp_\alpha)$ una carta di $M$ tale che $p \in U$, definiamo la \co{base canonica} di $T_pM$ quella composta dalle derivazioni
-    \begin{align}
+    \begin{align*}
         \left.\frac{\partial}{\partial x^\alpha_i}\right|_p := (d_p\vp)^{-1}\left(\left.\frac{\partial}{\partial x_i}\right|_p\right)
-    \end{align}
+    \end{align*}
     per $i = 1, \dots, n$ (è effettivamente una base dato che $d_p\vp$ è un isomorfismo di spazi vettoriali).
 \end{defn}
 \begin{defn}\label{GeomInter}
     siano $M$ una varietà differenziabile, $p \in M$, $\e > 0$ e $\s : (-\e, \e) \longrightarrow M$ una curva liscia tale che $\s(0) = p$. Definiamo il \co{vettore velocità} della curva $\s$ come segue
-    \begin{align}
+    \begin{align*}
         \s'(0) := d_0\sigma\left(\frac{\partial}{\partial t}\right)
-    \end{align}
+    \end{align*}
     Data $\f \in \C^\infty_p(M)$ si ha
-    \begin{align}
+    \begin{align*}
         \s'(0)(\f) = d_0\s\left(\frac{\partial}{\partial t}\right)(\f) = \left.\frac{\partial}{\partial t}\right|_{t = 0}(f \circ \s)
-    \end{align}
+    \end{align*}
     dove $\frac{\partial}{\partial t} \in T_0\R$.
 \end{defn}
 \begin{prop}
@@ -1348,36 +1358,36 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \begin{proof}
     si vede immediatamente che data $\s : (-\e, \e) \longrightarrow M$ liscia, $\s'(0)$ è una derivazione su $\C^\infty_p(M)$. \\
     Siano ora $v \in T_pM$ e $(U_\alpha, \vp_\alpha)$ una carta di $M$ tale che $p \in U_\alpha$, allora sappiamo che
-    \begin{align}
+    \begin{align*}
         \left\{\left.\frac{\partial}{\partial x^\alpha_1}\right|_p, \dots, \left.\frac{\partial}{\partial x^\alpha_n}\right|_p\right\}
-    \end{align}
+    \end{align*}
     è una base di $T_pM$, pertanto
-    \begin{align}
+    \begin{align*}
         v = \sum_{i = 1}^n v_i\left.\frac{\partial}{\partial x^\alpha_i}\right|_p
-    \end{align}
+    \end{align*}
     per opportuni $v_1, \dots, v_n \in \R$, allora
-    \begin{align}
+    \begin{align*}
         v(\f) = \sum_{i = 1}^n v_i\left.\frac{\partial}{\partial x^\alpha_i}\right|_p(\f) = \sum_{i = 1}^n v_i \left(\left.\frac{\partial}{\partial x_i}\right|_{\vp(p)}\right)(\f \circ \vp^{-1}_\alpha)
-    \end{align}
+    \end{align*}
     per ogni $\f \in \C^\infty_p(M)$. \\
     Mentre
-    \begin{align}
+    \begin{align*}
         \s'(0)(\f) = \left.\frac{\partial}{\partial t}\right|_{t = 0}(\f \circ \s) &= \left.\frac{\partial}{\partial t}\right|_{t = 0}(\f \circ \vp^{-1}_\alpha \circ \vp_\alpha \circ \s) \\
         &= \operatorname{grad}_{\vp_\alpha(\s(0))}(\f \circ \vp^{-1}_\alpha) \cdot \left.\frac{\partial}{\partial t}\right|_{t = 0}(\vp_\alpha \circ \s) \\
         &= \sum_{i = 1}^n v_i\left.\frac{\partial}{\partial x_i}\right|_{\vp_\alpha(p)}(\f \circ \vp^{-1}_\alpha)
-    \end{align}
+    \end{align*}
     dove si è scelto $\s$ tale che
-    \begin{align}
+    \begin{align*}
         v_i = \s'(0)(\vp_\alpha) \cdot e_i
-    \end{align}
+    \end{align*}
     per ogni $i = 1, \dots, n$, con $e_i$ $i$-esimo elemento della base canonica di $\R^n$ (identificando $T_{\vp_\alpha(p)}\R^n$ con $\R^n$ stesso). Osserviamo che è sempre possibile trovare una tale curva $\s$, infatti poniamo
-    \begin{align}
+    \begin{align*}
         \s : t \in (-\e, \e) \mapsto \vp^{-1}_\alpha(\vp_\alpha(p) + tv)
-    \end{align}
+    \end{align*}
     Notiamo che $\s(0) = p$, mentre
-    \begin{align}
+    \begin{align*}
         \left.\frac{\partial}{\partial t}\right|_{t = 0}(\vp_\alpha \circ \s) = \left.\frac{\partial}{\partial t}\right|_{t = 0}(\vp_\alpha(p) + tv) = v
-    \end{align}
+    \end{align*}
 \end{proof}
 
 \section{Esercizi}
@@ -1389,57 +1399,57 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
     \gr{1.} $E_p := \pi^{-1}(p)$ ha struttura di spazio vettoriale reale di dimensione $r$ per ogni $p \in M$. \\
     \gr{2.} per ogni $p \in M$ esiste un intorno aperto $U \subset M$ di $p$,
     detto \co{aperto banalizzante}, e un diffeomorfismo
-    \begin{align}
+    \begin{align*}
         \chi : \pi^{-1}(U) \longrightarrow U \times \R^r
-    \end{align}
+    \end{align*}
     detto \co{banalizzazione locale}, tale che $\pi_1 \circ \chi = \pi$, dove $\pi_1$ è la proiezione sulla prima coordinata
-    \begin{align}
-        \pi_1 : (p, v) \in U \times \R^r \mapsto q \in U
-    \end{align}
+    \begin{align*}
+        \pi_1 : (p, v) \in U \times \R^r \mapsto p \in U
+    \end{align*}
     Infine la mappa
-    \begin{align}
+    \begin{align*}
         \chi|_{E_p} : E_p \longrightarrow \{p\} \times \R^r \cong \R^r
-    \end{align}
+    \end{align*}
     è un isomorfismo di spazi vettoriali.
 \end{defn}
 \begin{ex}[Fibrato banale]
-    sia $M$ una varietà differenziabile, allora la coppia $(E, \pi)$ con $E = M \times \R$ e $\pi$ la proiezione sulla prima coordinata
-    \begin{align}
+    sia $M$ una varietà differenziabile, allora la coppia $(E, \pi)$ con $E = M \times \R^r$ e $\pi$ la proiezione sulla prima coordinata
+    \begin{align*}
         \pi : (p, v) \in M \times \R^r \mapsto p \in M
-    \end{align}
-    è un fibrato vettoriale, detto \co{fibrato banale}, con $\chi = \id$ su ogni aperto $U$ di $M$. \\
+    \end{align*}
+    è un fibrato vettoriale di rango $r$, detto \co{fibrato banale}, con $\chi = \id$ su ogni aperto $U$ di $M$. \\
 \end{ex}
 \begin{ex}
-    consideriamo $S^1 \subset \R^2$, il \co{nastro di Moebius} è un fibrato vettoriale non banale di $S_1$.
+    consideriamo $S^1 \subset \R^2$, il \co{nastro di Moebius} è un fibrato vettoriale non banale di $S^1$.
 \end{ex}
 \begin{rmk}\label{PropBanLocali}
     sia $M$ una varietà differenziabile, $(E, \pi)$ un fibrato vettoriale di rango $r$ e $(U_\alpha)_\alpha$ un ricoprimento aperto di aperti banalizzanti di $M$. Allora per ogni $\alpha$ esiste $\chi_\alpha : \pi^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r$ diffeomorfismo tale che $\pi_1 \circ \chi_\alpha = \pi$ e $\chi_\alpha|_{E_p} : E_p \longrightarrow \{p\} \times \R^r$ è un isomorfismo di spazi vettoriali. \\
     Supponiamo che $U_\alpha \cap U_\beta \neq \emptyset$, allora si ha che
-    \begin{align}
+    \begin{align*}
         \chi_\alpha \circ \chi_\beta^{-1} : (U_\alpha \cap U_\beta) \times \R^r \longrightarrow (U_\alpha \cap U_\beta) \times \R^r
-    \end{align}
+    \end{align*}
     è della forma
-    \begin{align}
+    \begin{align*}
         \chi_\alpha \circ \chi^{-1}_\beta : (p, v) \mapsto (p, g_{\alpha\beta}(p)v)
-    \end{align}
+    \end{align*}
     dove $g_{\alpha\beta}(p) \in GL_r(\R)$ per ogni $p \in U_\alpha \cap U_\beta$. Infatti per ipotesi si ha che
-    \begin{align}
+    \begin{align*}
         \pi_1 \circ (\chi_\alpha \circ \chi^{-1}_\beta) = (\pi_1 \circ \chi_\alpha) \circ (\chi^{-1}_\beta) = \pi \circ \chi^{-1}_\beta = \pi_1
-    \end{align}
+    \end{align*}
     Pertanto $\chi_\alpha \circ \chi^{-1}_\beta$ lascia invariata la prima coordinata. Infine, dato che sia $\chi_\alpha|_{E_p}$ che $\chi_\beta|_{E_p}$ sono isomorfismi di spazi lineare, deve valere che puntalmente (ovvero per ogni $p \in U_\alpha \cap U_\beta$) la seconda coordinata trasformi con una matrice invertibile $g_{\alpha\beta}(p)$.
 \end{rmk}
 \begin{lemma}\label{CostrVarDiff}
     sia $M$ un insieme e $(U_\alpha)_\alpha$ una famiglia di sottinsiemi di $M$. Supponiamo che per ogni $\alpha$ esiste
-    \begin{align}
+    \begin{align*}
         \vp_\alpha : U_\alpha \longrightarrow \vp_\alpha(U_\alpha) \subset \R^r
-    \end{align}
+    \end{align*}
     biezione tale che: \\
     \gr{1.} per ogni $\alpha$ si ha che $\vp_\alpha(U_\alpha) \subset \R^r$ è un aperto. \\
     \gr{2.} per ogni $\alpha, \beta$ tali che $U_\alpha \cap U_\beta \neq 0$ si ha che $\vp_\alpha(U_\alpha \cap U_\beta)$ e $\vp_\beta(U_\alpha \cap U_\beta)$ sono aperti di $\R^r$. \\
     \gr{3.} se $U_\alpha \cap U_\beta \neq \emptyset$ si ha che
-    \begin{align}
+    \begin{align*}
         \vp_\alpha \circ \vp^{-1}_\beta : \vp_\beta(U_\alpha \cap U_\beta) \longrightarrow \vp_\alpha(U_\alpha \cap U_\beta)
-    \end{align}
+    \end{align*}
     è un diffeomorfismo. \\
     \gr{4.} esiste una sottofamiglia $(U_{\alpha_n})_{n \in \N}$ che ricopre $M$. \\
     \gr{5.} per ogni $p, q \in M$ tali che $p \neq q$ si ha che $p, q \in U_\alpha$ per qualche $\alpha$ oppure $p \in U_\alpha$ e $q \in U_\beta$ e $U_\alpha \cap U_\beta = \emptyset$. \\
@@ -1447,79 +1457,79 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{lemma}
 \begin{proof}
     definiamo la topologia su $M$ prendendo come base
-    \begin{align}
+    \begin{align*}
         \B = \{\vp^{-1}_\alpha(V) : V \subset \R^r \text{ aperto}\}
-    \end{align}
+    \end{align*}
     in modo da rendere $\vp_\alpha : U_\alpha \longrightarrow \vp_\alpha(U_\alpha)$ un omeomorfismo per ogni $\alpha$ e $(U_\alpha)_\alpha$ un ricoprimento aperto di $M$ (come spazio topologico). \\
     Mostriamo che $\B$ soddisfa le proprietà necessarie per essere la base di una topologia $\tau$ su $M$, ovvero mostriamo che $\vp^{-1}_\alpha(V) \cap \vp^{-1}_\beta(W)$ è un aperto per ogni $\alpha, \beta$ e ogni $V \subset \vp_\alpha(U_\alpha)$ e $W \subset \vp_\beta(U_\beta)$ aperti. In particolare si ha
-    \begin{align}
+    \begin{align*}
         \vp^{-1}_\alpha(V) \cap \vp^{-1}_\beta(W) = \vp^{-1}_\alpha(V \cap \vp_\alpha \circ \vp^{-1}_\beta(W \cap \vp_\beta(U_\alpha \cap U_\beta)))
-    \end{align}
+    \end{align*}
     dove $\vp_\beta(U_\alpha \cap U_\beta)$ è un aperto per ipotesi, $\vp_\alpha \circ \vp^{-1}_\beta(W \cap \vp_\beta(U_\alpha \cap U_\beta))$ è un aperto, dato che $\vp_\alpha \circ \vp^{-1}_\beta$ è un diffeomorfismo per ipotesi e infine l'intero membro di destra è un aperto per come abbiamo costruito la base $B$. \\
     Concludiamo che con questa topologia $M$ ha struttura di varietà differenziabile con atlante $\{(U_\alpha, \vp_\alpha)\}_\alpha$.
 \end{proof}
 \begin{lemma}\label{TrasfCompDiStruttLin}
     siano $(V_\alpha)_\alpha$ una famiglia di $\K$-spazi vettoriali, $S$ un insieme e supponiamo che per ogni $\alpha$ esiste
-    \begin{align}
+    \begin{align*}
         b_\alpha : S \longrightarrow V_\alpha
-    \end{align}
+    \end{align*}
     biezione tale che
-    \begin{align}
+    \begin{align*}
         b_\alpha \circ b^{-1}_\beta : V_\beta \longrightarrow V_\alpha
-    \end{align}
+    \end{align*}
     è un isomorfismo di spazi vettoriali per ogni $\alpha, \beta$. Allora esiste unica struttura di spazio vettoriale su $S$ tale che $b_\alpha$ è un isomorfismo di spazi vettoriali per ogni $\alpha$.
 \end{lemma}
 \begin{proof}
     definiamo le operazioni su $S$ grazie alla struttura di spazio vettoriale su $V_\alpha$ e alla biezione $b_\alpha$. \\
     Dati $s_1, s_2 \in S$, poniamo
-    \begin{align}
+    \begin{align*}
         s_1 + s_2 := b^{-1}_\alpha(b_\alpha(s_1) + b_\alpha(s_2))
-    \end{align}
+    \end{align*}
     Dato $s \in S$ e $\lambda \in \K$, poniamo
-    \begin{align}
+    \begin{align*}
         \lambda s := b^{-1}_\alpha(\lambda b_\alpha(s))
-    \end{align}
+    \end{align*}
     La struttura definita su $S$ da $b_\alpha$ è isomorfa alla struttura su $V_\alpha$, pertanto le definizioni non dipendono dalla scelta dell'indice a meno di isomorfismi tra spazi vettoriali ($b_\alpha \circ b^{-1}_\beta$ isomorfismo per ipotesi)
 \end{proof}
 \begin{prop}\label{CostrFibr}
     siano $M$ una varietà differenziabile, $E$ un insieme, $\pi : E \longrightarrow M$ una mappa suriettiva, $(U_\alpha)_\alpha$ un ricoprimento aperto di $M$ e $(\chi_\alpha)_\alpha$ una famiglia di mappe biettive
-    \begin{align}
+    \begin{align*}
         \chi_\alpha : \pi^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r
-    \end{align}
+    \end{align*}
     tali che: \\
     \gr{1.} $\pi_1 \circ \chi_\alpha = \pi$ per ogni $\alpha$ (dove $\pi_1$ è sempre la proiezione sulla prima coordinata). \\
     \gr{2.} per ogni $\alpha, \beta$ tali che $U_\alpha \cap U_\beta \neq \emptyset$ esiste $g_{\alpha\beta} : U_\alpha \cap U_\beta \longrightarrow GL_r(\R)$ mappa liscia tale che
-    \begin{align}
+    \begin{align*}
         \chi_\alpha \circ \chi^{-1}_\beta : (p, v) \in (U_\alpha \cap U_\beta) \times \R^r \mapsto (p, g_{\alpha\beta}(p)v) \in (U_\alpha \cap U_\beta) \times \R^r
-    \end{align}
+    \end{align*}
     Allora $E$ ammette unica struttra di fibrato vettoriale di rango $r$ su $M$ con $\{(U_\alpha, \chi_\alpha)\}_\alpha$ banalizzazioni locali.
 \end{prop}
 \begin{proof}
     sia $p \in M$ e poniamo $E_p := \pi^{-1}(p)$. Consideriamo un aperto $U_\alpha$ tale che $p \in U_\alpha$, allora per il lemma \ref{TrasfCompDiStruttLin} esiste unica struttura di spazio vettoriale reale su $E_p$ (costruita grazie alla biezione $\chi_\alpha|_{E_p}$). \\
     Costruiamo ora la struttura di varietà differenziabile su $E$. Sia $p \in U_\alpha$ e sia $(V, \vp)$ una carta di $M$ tale che $p \in V$, possiamo supporre che $V \subset U_\alpha$ (a meno di restringere la carta). Definiamo
-    \begin{align}
+    \begin{align*}
         \wt{\vp} : \pi^{-1}(V) \mapsto \vp(V) \times \R^r
-    \end{align}
+    \end{align*}
     come
-    \begin{align}
+    \begin{align*}
         \wt{\vp} = (\vp \times \id_{\R^r}) \circ \chi_\alpha|_{\pi^{-1}(V)}
-    \end{align}
+    \end{align*}
     dove
-    \begin{align}
+    \begin{align*}
         \vp \times \id_{\R^r} : (q, x) \in V \times \R^r \mapsto (\vp(q), x) \in \vp(V) \times \R^r
-    \end{align}
+    \end{align*}
     Si vede immediatamente che $\wt{\vp}$ soddisfa le ipotesi del lemma \ref{CostrVarDiff}. \\
     Mostriamo che $\chi_\alpha : \pi^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r$ è un diffeomorfismo. Sia $(\pi^{-1}(V), \wt{\vp})$ come prima e come carta di $U_\alpha \times \R^r$ prendiamo $(V \times \R^r, \vp \times \id_{\R^r})$, allora si ha che
-    \begin{align}
+    \begin{align*}
         (\vp \times \id_{\R^r}) \circ \chi_\alpha|_{V} \circ \wt{\vp}^{-1} = \id_{\vp(V) \times \R^r}
-    \end{align}
+    \end{align*}
     pertanto è liscia.
 \end{proof}
 \begin{defn}\label{MorfDiFibrati}
     siano $(E_1, \pi_1), (E_2, \pi_2)$ fibrati vettoriali delle varietà differenziabili $M_1, M_2$ rispettivamente. Un \co{morfismo di fibrati} è una coppia di mappe $(L, F)$ lisce
-    \begin{align}
+    \begin{align*}
         L : E_1 \longrightarrow E_2 \qquad F : M_1 \longrightarrow M_2
-    \end{align}
+    \end{align*}
     tali che: \\
     \gr{1.} $\pi_2 \circ L = F \circ \pi_1$, quindi $L(E_{1, p}) \subset E_{2, F(p)}$. \\
     \gr{2.} $L|_{E_{1, p}} : E_{1, p} \longrightarrow E_{2, F(p)}$ è un omomorfismo di spazi vettoriali. \\
@@ -1536,206 +1546,206 @@ Da ora in poi, $k \geq 1$ sarà sempre un intero e quando ometteremo la classe d
 \end{prop}
 \begin{proof}
     poniamo
-    \begin{align}
+    \begin{align*}
         X := \bigsqcup_\alpha (U_\alpha \times \R^r)
-    \end{align}
+    \end{align*}
     Dati $(p, v) \in U_\alpha \times \R^r$ e $(q, w) \in U_\beta \times \R^r$, diciamo che $(p, v) \sim (q, w)$ se e solo se $p = q$ e esiste $g_{\alpha\beta}$ tale che $v = g_{\alpha\beta}(p)w$. Dato che $(g_{\alpha\beta})_{\alpha, \beta}$ soddisfano le proprietà di cociclo, si ha che $\sim$ è una relazione di equivalenza, quindi è ben definito $E := X / \sim$ e la proiezione
-    \begin{align}
+    \begin{align*}
         \pi : E \longrightarrow M \qquad \pi : [(p, v)] \mapsto p
-    \end{align}
+    \end{align*}
     dato che se $[(p, v)] = [(q, w)]$ si ha $p = q$. \\
     Costruiamo le banalizzazioni locali, per ogni $\alpha$ poniamo
-    \begin{align}
+    \begin{align*}
         h_\alpha : U_\alpha \times \R^r \longrightarrow \pi^{-1}(U_\alpha) \subset E \qquad h_\alpha : (p, v) \mapsto [(p, v)]
-    \end{align}
+    \end{align*}
     In particolare $h_\alpha$ è una biezione, infatti se $[(p, v)] = [(q, w)]$ in $U_\alpha$ implica che $p = q$ e $v = g_{\alpha\alpha}(p)w = w$. Allora definiamo la banalizzazione locale $\chi_\alpha := h^{-1}_\alpha$. \\
     Osserviamo che
-    \begin{align}
+    \begin{align*}
         \chi_\alpha \circ \chi^{-1}_\beta : (p, v) \in (U_\alpha \cap U_\beta) \times \R^r \mapsto (p, g_{\alpha\beta}(p)v) \in (U_\alpha \cap U_\beta) \times \R^r
-    \end{align}
+    \end{align*}
     Pertanto, per la proposizione \ref{CostrFibr}, esiste unica struttura di fibrato vettoriale su $(E, \pi)$.
 \end{proof}
 \begin{ex}\label{FibrMoebius}
     costruiamo un fibrato vettoriale di rango $1$ non banale su $S^1$. Poniamo
-    \begin{align}
+    \begin{align*}
         U_1 = S^1 \setminus \{(1, 0)\} \qquad U_2 = S^1 \setminus \{(0, 1)\}
-    \end{align}
+    \end{align*}
     e
-    \begin{align}
+    \begin{align*}
         V_1 = S^1 \cap \{y > 0\} \qquad V_2 = S^2 \cap \{y < 0\}
-    \end{align}
+    \end{align*}
     Definiamo le funzioni di transizione
-    \begin{align}
+    \begin{align*}
         g_{12}(p) = \begin{cases}
             1 \qquad &p \in V_1 \\
             -1 \qquad &p \in V_2
         \end{cases}
-    \end{align}
+    \end{align*}
     Notiamo che le funzioni di transizione sono lisce sulle componenti connesse, dato che sono costanti su di esse, inoltre soddisfano le ipotesi di cociclo, pertanto per la proposizione \ref{CostrFibrConFzTrns} esiste unica struttura di fibrato vettoriale con tali funzioni di transizione, il nastro di Moebius.
 \end{ex}
 \begin{prop}
     siano $M$ una varietà differenziabile, $(E, \pi), (\wh{E}, \wh{\pi})$ fibrati vettoriali su $M$, $(U_\alpha)_\alpha$ un ricoprimento di aperti banalizzanti sia per $(E, \pi)$ che per $(\wh{E}, \wh{\pi})$ e $g_{\alpha\beta}, \wh{g}_{\alpha\beta}$ rispettivamente le loro funzioni di transizione. Allora $(E, \pi)$ e $(\wh{E}, \wh{\pi})$ sono isomorfi se e solo se per ogni $\alpha$ esiste
-    \begin{align}
+    \begin{align*}
         \s_\alpha : U_\alpha \longrightarrow GL_r(\R)
-    \end{align}
+    \end{align*}
     liscia tale che se $U_\alpha \cap U_\beta \neq \emptyset$ si ha
-    \begin{align}
+    \begin{align*}
         \s_\beta(p) = \wh{g}_{\beta\alpha}(p)\s_{\alpha}(p)g_{\alpha\beta}(p)
-    \end{align}
+    \end{align*}
     per ogni $p \in U_\alpha \cap U_\beta$.
 \end{prop}
 \begin{proof}
     $(\rightarrow)$ sia $L : E \longrightarrow \wh{E}$ un isomorfismo di fibrati, per definizione $\wh{\pi} \circ L = \pi$ e 
-    \begin{align}
+    \begin{align*}
         L|_{E_p} : E_p \longrightarrow \wh{E}_p
-    \end{align}
+    \end{align*}
     è un isomorfismo di spazi vettoriali. Per ogni $\alpha$ abbiamo le banalizzazioni locali
-    \begin{align}
+    \begin{align*}
         \chi_\alpha : \pi^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r \qquad \wh{\chi}_\alpha : \wh{\pi}^{-1}(U_\alpha) \longrightarrow U_\alpha \times \R^r
-    \end{align}
+    \end{align*}
     Consideriamo la mappa
-    \begin{align}
+    \begin{align*}
         \wh{\chi}_\alpha \circ L \circ \chi_\alpha^{-1} : U_\alpha \times \R^r \longrightarrow U_\alpha \times \R^r
-    \end{align}
+    \end{align*}
     Dato $(p, v) \in U_\alpha \times \R^r$, questo viene mappa in qualche elemento $(p, w) \in U_\alpha \times \R^r$ da $\wh{\chi}_\alpha \circ L \circ \chi_\alpha^{-1}$, infatti
-    \begin{align}
+    \begin{align*}
         \chi^{-1}_\alpha|_{p} : \{p\} \times \R^r \longrightarrow E_p, \quad L|_{E_p} : E_p \longrightarrow \wh{E}_p, \quad \wh{\chi}_\alpha|_{\wh{E}_p} : \wh{E}_p \longrightarrow \{p\} \times \R^r
-    \end{align}
+    \end{align*}
     sono tutti isomorfismi di spazi vettoriali, quindi anche la loro composizione ristretta a $\{p\} \times \R^r$ è un isomorfismo di spazi vettoriali (inoltre è liscia poiché composizione di funzioni lisce), segue che esiste $\s_\alpha : U_\alpha \longrightarrow GL_r(\R)$ tale che
-    \begin{align}
+    \begin{align*}
         \wh{\chi}_\alpha \circ L \circ \chi_\alpha^{-1} : (p, v) \in \{p\} \times \R^r \mapsto (p, \s_\alpha(p)v)
-    \end{align}
+    \end{align*}
     Sia $U_\alpha \cap U_\beta \neq \emptyset$ e consideriamo $p \in U_\alpha \cap U_\beta$, sappiamo che
-    \begin{align}
+    \begin{align*}
         \chi_\alpha \circ \chi_\beta^{-1} : (p, v) \in (U_\alpha \cap U_\beta) \times \R^r \mapsto (p, g_{\alpha\beta}(p)v) \in (U_\alpha \cap U_\beta) \times \R^r
-    \end{align}
+    \end{align*}
     Osserviamo che
-    \begin{align}
+    \begin{align*}
         \wh{\chi}_\alpha \circ \wh{\chi}_\beta^{-1} = (\wh{\chi}_\alpha \circ L \circ \chi_\alpha^{-1}) \circ (\chi_\alpha \circ \chi_\beta^{-1}) \circ (\wh{\chi}_\beta \circ L \circ \chi_\beta^{-1})^{-1}
-    \end{align}
+    \end{align*}
     quindi necessariamente
-    \begin{align}
+    \begin{align*}
         (p, \wh{g}_{\alpha\beta}(p)v) = (p, \s_\alpha(p)g_{\alpha\beta}(p)\s_\beta(p)v)
-    \end{align}
+    \end{align*}
     per ogni $(p, v) \in (U_\alpha \cap U_\beta) \times \R^r$, pertanto
-    \begin{align}
+    \begin{align*}
         \s_\beta = \wh{g}_{\beta\alpha}\s_\alpha g_{\alpha\beta}
-    \end{align}
+    \end{align*}
     $(\leftarrow)$ Ora supponiamo che per ogni $p \in U_\alpha \cap U_\beta$ si abbia
-    \begin{align}
+    \begin{align*}
         \s_\beta(p) = \wh{g}_{\beta\alpha}(p)\s_\alpha(p)g_{\alpha\beta}(p)
-    \end{align}
+    \end{align*}
     e costruiamo un isomorfismo di fibrati $L : E \longrightarrow \wh{E}$. Sia $q \in E$ e sia $\alpha$ tale che $p := \pi(q) \in U_\alpha$, poniamo
-    \begin{align}
+    \begin{align*}
         (p, v) := \chi_\alpha(q) \in U_\alpha \times \R^r
-    \end{align}
+    \end{align*}
     Definiamo $L$ puntualmente come segue
-    \begin{align}
+    \begin{align*}
         L(q) = \wh{\chi}_\alpha^{-1}(p, \s_\alpha(p)v)
-    \end{align}
+    \end{align*}
     Controlliamo che la definizione non dipende dalla scelta della banalizzazione locale. Pertanto supponiamo che $p \in U_\alpha \cap U_\beta$ e mostriamo che
-    \begin{align}
+    \begin{align*}
         \wh{\chi}_\alpha^{-1}(p, \s_\alpha(p)v) = \wh{\chi}_\beta^{-1}(p, \s_\beta(p)w)
-    \end{align}
+    \end{align*}
     dove ora $\chi_\beta(q) = (p, w)$. In particolare
-    \begin{align}
+    \begin{align*}
         (p, v) = \chi_\alpha(q) = \chi_\alpha \circ \chi_\beta^{-1}(p, w) = (p, g_{\alpha\beta}(p)w)
-    \end{align}
+    \end{align*}
     ovvero $v = g_{\alpha\beta}(p)w$. Inoltre, per ipotesi
-    \begin{align}
+    \begin{align*}
         \wh{\chi}_\beta^{-1}(p, \s_\beta(p)w) &= \wh{\chi}_\beta^{-1}(p, \wh{g}_{\beta\alpha}(p)\s_\alpha(p)g_{\alpha\beta}(p)w) \\
         &= \wh{\chi}_\beta^{-1}(p, \wh{g}_{\beta\alpha}(p)\s_\alpha(p)v) \\
         &= \wh{\chi}_\alpha^{-1}(p, \s_\alpha(p)v)
-    \end{align}
+    \end{align*}
     dove alla fine sono state applicate le regole di transizione delle banalizzazioni locali. Dunque $L$ è ben definita e liscia, inoltre ovviamente è un isomorfismo di spazi vettoriali, poiché composizione di isomorfismi.
 \end{proof}
 Vogliamo ora dare una struttura di fibrato vettoriale all'insieme
-\begin{align}
+\begin{align*}
     TM := \bigsqcup_{p \in M} T_pM
-\end{align}
+\end{align*}
 che chiameremo \co{fibrato tangente}, pertanto dobbiamo definire le banalizzazioni locali su $TM$. \\
 Sia $\{(U_\alpha, \vp_\alpha)\}_\alpha$ un atlante di $M$, poniamo
-\begin{align}
+\begin{align*}
     \chi_\alpha : v \in \pi^{-1}(U_\alpha) \mapsto (p, d_p\vp_\alpha(v)) \in U_\alpha \times \R^n
-\end{align}
+\end{align*}
 se e solo se $v \in T_pM$, dove si è identificato $T_{\vp_\alpha(p)}\R^n$ con $\R^n$ stesso. Ricordiamo che
-\begin{align}
+\begin{align*}
     \left\{\frac{\partial}{\partial x^\alpha_1}, \dots, \frac{\partial}{\partial x^\alpha_n}\right\}
-\end{align}
+\end{align*}
 è una base di $T_pM$ (fissato $p \in U_\alpha$), pertanto
-\begin{align}
+\begin{align*}
     v = \sum_{i = 1}^n v_i\frac{\partial}{\partial x^\alpha_i}
-\end{align}
+\end{align*}
 quindi
-\begin{align}
+\begin{align*}
     \chi_\alpha\left(\sum_{i = 1}^n v_i\frac{\partial}{\partial x^\alpha_i}\right) = (p, (v_1, \dots, v_n))
-\end{align}
+\end{align*}
 dato che per definizione si ha
-\begin{align}
+\begin{align*}
     d_p\vp_\alpha\left(\frac{\partial}{\partial x^\alpha_i}\right) = \frac{\partial}{\partial x_i} \cong e_i
-\end{align}
+\end{align*}
 per ogni $i = 1, \dots, n$, dove $e_i$ è l'$i$-esimo elemento della base canonica di $\R^n$. \\
 Verifichiamo che la famiglia di mappe $(\chi_\alpha)_\alpha$ soddisfa le ipotesi della proposizione \ref{CostrFibr}. In particolare
-\begin{align}
+\begin{align*}
     \pi_1 \circ \chi_\alpha(v) = \pi_1(p, (v_1, \dots, v_n)) = p = \pi(v)
-\end{align}
+\end{align*}
 dove $\pi : TM \longrightarrow M$ è la mappa
-\begin{align}
+\begin{align*}
     v \in T_pM \implies \pi(v) = p
-\end{align}
+\end{align*}
 per ogni $v \in TM$. Inoltre, supponiamo che $U_\alpha \cap U_\beta \neq \emptyset$, allora
-\begin{align}
+\begin{align*}
     \chi_\alpha \circ \chi_\beta^{-1}(p, v) = (p, d_p\vp_\alpha \circ d_p\vp_\beta^{-1}(v)) = (p, d_p(\vp_\alpha \circ \vp_\beta))
-\end{align}
+\end{align*}
 e $d_p(\vp_\alpha \circ \vp_\beta^{-1}) : \R^n \longrightarrow \R^n$ è un isomorfismo di spazi vettoriali, infatti per ipotesi $\vp_\alpha$ e $\vp_\beta$ sono diffeomorfismi, segue che $d_p(\vp_\alpha \circ \vp_\beta^{-1})$ è della forma $g_{\alpha\beta}(p)$ con $g_{\alpha\beta} : (U_\alpha \cap U_\beta) \longrightarrow GL_n(\R)$, pertanto concludiamo che esiste struttura di fibrato vettoriali su $TM$ e la chiamiamo \co{fibrato tangente}. \\ \\
 Ora dato $p \in M$ consideriamo lo spazio duale $T^*_pM := (T_pM)^*$ e dotiamo
-\begin{align}
+\begin{align*}
     T^*M := \bigsqcup_{p \in M} T^*_pM
-\end{align}
+\end{align*}
 di struttura di fibrato vettoriale, che chiameremo \co{fibrato cotangente}. Ricordiamo che
-\begin{align}
+\begin{align*}
     T^*_pM := \{f : T_pM \longrightarrow \R : f \text{ lineare}\}
-\end{align}
-Sappiamo che $T^*_pM \cong T_pM$ canonicamente per il \co{teorema di Riesz}. Fissata
-\begin{align}
+\end{align*}
+Sappiamo che $\dim T_p^*M = n$ per ogni $p \in M$, dato che è lo spazio vettoriale duale di $T_pM$ che ha dimensione $n$. Fissata
+\begin{align*}
     \left\{\left.\frac{\partial}{\partial x^\alpha_1}\right|_p, \dots, \left.\frac{\partial}{\partial x^\alpha_n}\right|_p\right\}
-\end{align}
+\end{align*}
 base di $T_pM$, denotiamo con 
-\begin{align}
+\begin{align*}
     \{dx^\alpha_1|_p, \dots, dx^\alpha_n|_p\}
-\end{align}
+\end{align*}
 la base duale in $T^*_pM$, allora per definizione si ha
-\begin{align}
+\begin{align*}
     dx^\alpha_i|_p\left(\left.\frac{\partial}{\partial x^\alpha_j}\right|_p\right) = \delta_{ij}
-\end{align}
+\end{align*}
 per ogni $i, j = 1, \dots, n$.
 \begin{rmk}
     siano $V, W$ spazi vettoriali e $f : V \longrightarrow W$ lineare, allora è ben definita la \co{mappa duale} di $f$
-    \begin{align}
+    \begin{align*}
         f^* : W^* \longrightarrow V^* \qquad f^* : \eta \in W^* \mapsto \eta \circ f \in V^*
-    \end{align}
+    \end{align*}
 \end{rmk}
 Definiamo le banalizzazioni locali su $T^*M$ come segue
-\begin{align}
+\begin{align*}
     \chi_\alpha : \eta \in \pi^{-1}(U_\alpha) \mapsto (p, ((d_p\vp_\alpha)^*)^{-1}(\eta)) \in U_\alpha \times \R^n
-\end{align}
+\end{align*}
 se e solo se $\eta \in T^*_pM$, dove si è identificato $\R^n$ con $(\R^n)^*$. Per definizione
-\begin{align}
+\begin{align*}
     ((d_p\vp_\alpha)^*)^{-1} : T^*_pM \longrightarrow (\R^n)^* \qquad ((d_p\vp_\alpha)^*)^{-1} : \eta \mapsto \eta \circ d_p\vp_\alpha^{-1}
-\end{align}
+\end{align*}
 Definiamo le banalizzazioni locali come segue
-\begin{align}
+\begin{align*}
     \chi_\alpha : \sum_{i = 1}^n \eta_i dx^\alpha_i|_p \mapsto (p, (\eta_1, \dots, \eta_n))
-\end{align}
+\end{align*}
 Analogamente al caso del fibrato tangente si dimostra che $(\chi_\alpha)_\alpha$ è soddisfa le ipotesi della proposizione \ref{CostrFibr} con $g_{\alpha\beta}(p) = (d_p(\vp_\beta \circ \vp_\alpha^{-1}))^*$.
 
 \section{Esercizi}
 \gr{1.} Dimostrare che il fibrato di Moebius su $S^1$ non è isomorfo al fibrato banale. \\
  
 \gr{2.} Data $F : M \longrightarrow N$ liscia, mostrare che la mappa $dF : TM \longrightarrow TN$ definita da
-\begin{align}
+\begin{align*}
     dF : v \in TM \mapsto d_pF(v) \in TN
-\end{align}
+\end{align*}
 se e solo se $v \in T_pM$, è un morfismo di fibrati sopra $F$.
 
 \chapter{Campi vettoriali e $1$-forme differenziali}
@@ -1748,47 +1758,47 @@ se e solo se $v \in T_pM$, è un morfismo di fibrati sopra $F$.
 \end{defn}
 \begin{ex}
     siano $M$ una varietà differenziabile e $f : M \longrightarrow \R$ una funzione liscia, allora per ogni $p \in M$ è definito il differenziale
-    \begin{align}
+    \begin{align*}
         d_pf : T_pM \longrightarrow \R \qquad d_pf \in T^*_pM
-    \end{align}
+    \end{align*}
     Quindi è indotta una mappa
-    \begin{align}
+    \begin{align*}
         df : M \longrightarrow T*M \qquad df : p \in M \mapsto d_pf \in T^*M
-    \end{align}
+    \end{align*}
     Mostriamo che è una mappa liscia, sia $\{(U_\alpha, \vp_\alpha)\}_\alpha$ un atlante di $M$, per ogni $p \in U_\alpha$ si ha
-    \begin{align}
+    \begin{align*}
         d_pf = \sum_{i = 1}^n d_pf\left(\left.\frac{\d}{\d x^\alpha_i}\right|_p\right)dx^\alpha_i|_p
-    \end{align}
+    \end{align*}
     Verifichiamo che $\wt{\chi}_\alpha \circ df \circ \vp_\alpha^{-1} : \vp_\alpha(U_\alpha) \longrightarrow \vp_\alpha(U_\alpha) \times \R^n$ è una mappa liscia ($\wt{\chi}_\alpha = (\vp_\alpha \times \id_{\R^n}) \circ \chi_\alpha$ carta sul fibrato). In particolare si ha
-    \begin{align}
+    \begin{align*}
         \chi_\alpha(d_pf) &= \left(p, d_pf\left(\left.\frac{\d}{\d x^\alpha_1}\right|_p\right), \dots, d_pf\left(\left.\frac{\d}{\d x^\alpha_n}\right|_p\right)\right) \\
         &= \left(p, d_p(f \circ \vp_\alpha^{-1})\left(\left.\frac{\d}{\d x_1}\right|_p\right), \dots, d_p(f \circ \vp_\alpha^{-1})\left(\left.\frac{\d}{\d x_n}\right|_p\right)\right) \\
         &= \left(p, \left.\frac{\d \wt{f}}{\d x_1}\right|_{\vp_\alpha(p)}, \dots, \left.\frac{\d \wt{f}}{\d x_n}\right|_{\vp_\alpha(p)}\right)
-    \end{align}
+    \end{align*}
     dove si è posto $\wt{f} = f \circ \vp_\alpha^{-1}$ la sua rappresentazione locale. Concludiamo che $df$ è liscia dato che $\chi_\alpha \circ df \circ \vp_\alpha^{-1}$ è liscia e ovviamente la composizione con $\vp_\alpha \times \id_{\R^n}$ è ancora una funzione liscia.
 \end{ex}
 \begin{rmk}
     Siano $M$ una varietà differenziale e $(U_\alpha, \vp_\alpha)$ una carta di $M$, per ogni $i = 1, \dots, n$ definiamo i campi vettoriali
-    \begin{align}
+    \begin{align*}
         \frac{\d}{\d x^\alpha_i} : U_\alpha \longrightarrow TM \qquad \frac{\d}{\d x^\alpha_i} : p \mapsto \left.\frac{\d}{\d x^\alpha_i}\right|_p
-    \end{align}
+    \end{align*}
     Notiamo che date $a_1, \dots, a_n \in \C^\infty(M)$ si ha che
-    \begin{align}
+    \begin{align*}
         X = \sum_{i = 1}^n a_i \frac{\d}{\d x^\alpha_i} \qquad X : p \in M \mapsto \sum_{i = 1}^n a_i(p) \left.\frac{\d}{\d x^\alpha_i}\right|_p
-    \end{align}
+    \end{align*}
     è una sezione liscia, ovvero un campo vettoriale, inoltre ogni campo vettoriale si scrive localmente in questa forma, infatti tutte le funzioni lisce $h$ da $U_\alpha$ a $U_\alpha \times \R^n$ che soddisfano $\pi_1 \circ h = \pi$ sono della forma
-    \begin{align}
+    \begin{align*}
         p \mapsto (p, a_1(p), \dots, a_n(p))
-    \end{align}
+    \end{align*}
     per opportune $a_1, \dots, a_n \in \C^\infty(U_\alpha)$. \\ \\
     Analogamente ogni $1$-forma differenziale $\eta$ si scrive in modo unico come
-    \begin{align}
+    \begin{align*}
         \eta = \sum_{i = 1}^n a_i dx^\alpha_i
-    \end{align}
+    \end{align*}
     per opportune $a_1, \dots, a_n \in \C^\infty(U_\alpha)$, dove
-    \begin{align}
+    \begin{align*}
         dx^\alpha_i : p \in M \mapsto dx^\alpha_i|_p \in T^*_pM
-    \end{align}
+    \end{align*}
     per ogni $i = 1, \dots, n$.
 \end{rmk}
 \begin{defn}
@@ -1804,34 +1814,34 @@ se e solo se $v \in T_pM$, è un morfismo di fibrati sopra $F$.
 Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \begin{defn}
     sia $M$ una varietà differenziabile e $f : M \longrightarrow \R$ una funzione liscia, dato $X \in \fX(M)$ è ben definito il campo vettoriale
-    \begin{align}
+    \begin{align*}
         fX \in \fX(M) \qquad fX : p \in M \mapsto f(p)X_p \in T_pM \subset TM
-    \end{align}
+    \end{align*}
     Segue che $\fX(M)$ ha struttura di $\C^\infty(M)$-\co{modulo}.
 \end{defn}
 \begin{defn}
     sia $M$ una varietà differenziabile, data $f \in \C^\infty(M)$ e $X \in \fX(M)$ è ben definita la funzione
-    \begin{align}
+    \begin{align*}
         Xf : M \longrightarrow \R \qquad Xf : p \in M \mapsto X_p(\f) \in \R
-    \end{align}
+    \end{align*}
 \end{defn}
 \begin{prop}\label{CritSezLisce}
     siano $M$ una varietà differenziabile e $X : M \longrightarrow TM$ una sezione grezza. Allora $X$ è liscia se e solo per ogni $U \subset M$ aperto e ogni $f \in \C^\infty(U)$ si ha che $Xf : U \longrightarrow \R$ è liscia.
 \end{prop}
 \begin{proof}
     $(\rightarrow)$ siano $U \subset M$ un aperto, $p \in U$, $f \in \C^\infty(U)$, $(U_\alpha, \vp_\alpha)$ una carta di $M$ tale che $p \in U_\alpha$ e $X$ una sezione lisca del fibrato tangente, allora per definizione
-    \begin{align}
+    \begin{align*}
         Xf(p) = X_p(\f) = \sum_{i = 1}^n X_i(p)\left.\frac{\d}{\d x^\alpha_i}\right|_p(\f)
-    \end{align}
+    \end{align*}
     dove si è scritto $X$ rispetto alla riferimento locale canonico definito su $U_\alpha$ e si è identificato $\C^\infty_p(U) \cong \C^\infty_p(U_\alpha)$. In particolare
-    \begin{align}
+    \begin{align*}
         \sum_{i = 1}^n X_i(p)\left.\frac{\d}{\d x^\alpha_i}\right|_p(\f) &= \sum_{i = 1}^n X_i(p)\left.\frac{\d \wt{f}}{\d x_i}\right|_{\vp_\alpha(p)}
-    \end{align}
+    \end{align*}
     dove come sempre $\wt{f} = f \circ \vp_\alpha^{-1}$, che è liscia per ipotesi, pertanto $Xf$ liscia. \\
     $(\leftarrow)$ Supponiamo che per ogni $f \in \C^\infty(U_\alpha)$ si ha che $Xf$ è liscia e mostriamo che $X_i$ è una funzione liscia su $U_\alpha$ per ogni $i = 1, \dots, n$. Consideriamo la funzione coordinata $j$-esima $x^\alpha_j$ definita dalla carta $\vp_\alpha$, allora
-    \begin{align}
+    \begin{align*}
         Xx^\alpha_j(p) = X_p(\bf{x}^\alpha_j) = \sum_{i = 1}^n X_i(p)\left.\frac{\partial x_j}{\partial x_i}\right|_{\vp_\alpha(p)} = X_j(p)
-    \end{align}
+    \end{align*}
     Per ipotesi $Xx^\alpha_j$ è liscia, quindi segue che $X_j$ è una funzione liscia per ogni $j = 1, \dots, n$.
 \end{proof}
 \begin{rmk}
@@ -1839,24 +1849,24 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \end{rmk}
 \begin{rmk}
     Fissato $X \in \fX(M)$, per la proposizione \ref{CritSezLisce} è ben definita la mappa
-    \begin{align}
+    \begin{align*}
         D_X : \C^\infty(M) \longrightarrow \C^\infty(M) \qquad D_X : f \in \C^\infty(M) \mapsto Xf \in \C^\infty(M)
-    \end{align}
+    \end{align*}
     In particolare, date $f, g \in \C^\infty(M)$ si ha
-    \begin{align}
+    \begin{align*}
         D_X(fg)(p) = X_p(\f\g) = X_p(\f)\g(p) + \f(p)X_p(\g)
-    \end{align}
+    \end{align*}
     ovvero $D_X$ è una derivazione.
 \end{rmk}
 \begin{defn}
     sia $A$ un'algebra e $D : A \longrightarrow A$ lineare, $D$ è detta derivazione se per ogni $a, b \in A$ si ha che
-    \begin{align}
+    \begin{align*}
         D(ab) = D(a)b + aD(b)
-    \end{align}
+    \end{align*}
     In generale, dato $N$ un $A$-modulo, una mappa lineare $D : A \longrightarrow N$ è detta derivazione se
-    \begin{align}
+    \begin{align*}
         D(ab) = D(a)b + aD(b)
-    \end{align}
+    \end{align*}
     per ogni $a, b \in A$, in questo caso il prodotto di un elemento di $A$ con un elemento di $N$ è ben definito proprio perché $N$ è un $A$-modulo.
 \end{defn}
 \begin{rmk}
@@ -1867,89 +1877,89 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \end{prop}
 \begin{proof}
     supponiamo che $D_X$ è la derivazione nulla, mostriamo che $X$ è il campo vettoriale nullo. Sia $p \in M$ e prendiamo $(U_\alpha, \vp_\alpha)$ carta di $M$, allora localmente
-    \begin{align}
+    \begin{align*}
         X = \sum_{i = 1}^n X_i \frac{\d}{\d x^\alpha_i}
-    \end{align}
+    \end{align*}
     con $X_i \in \C^\infty(U_\alpha)$. Consideriamo la funzione coordinata $x^\alpha_j : U_\alpha \longrightarrow \R$, allora
-    \begin{align}
+    \begin{align*}
         0 = D_X(x^\alpha_j)(p) = X_p(\bf{x}^\alpha_j) = \sum_{i = 1}^n X_i(p)\left.\frac{\d}{\d x^\alpha_i}\right|_p(\bf{x}^\alpha_j) = X_j(p)
-    \end{align}
+    \end{align*}
     per ogni $p \in U_\alpha$, segue che $X = 0$. \\
     Sia $D : \C^\infty(M) \longrightarrow \C^\infty(M)$ una derivazione, mostriamo che esiste $X \in \fX(M)$ tale che $D = D_X$. Definiamo $X$ come segue
-    \begin{align}
+    \begin{align*}
         X_p(\f) = D(f)(p)
-    \end{align}
+    \end{align*}
     Ovviamente $X_p$ è una derivazione di $\C^\infty_p(M)$ per ogni $p \in M$, inoltre $X$ è un campo vettoriale, infatti $Xf$ è liscia per ogni $f \in \C^\infty(U)$, $U \subset M$ aperto. \\
     Mostriamo che la definizione di $X$ non dipende dalla scelta del rappresentante della classe $\f$. Siano $f, \wt{f} \in \f$, poniamo $g = f - \wt{f}$ e mostriamo che $D(g) = 0$ è la funzione nulla di $\C^\infty(M)$. Per definizione esiste $V$ intorno aperto di $p$ tale che $f|_V = \wt{f}|_V$, pertanto $D(g)|_V = 0$. Sia $h \in \C^\infty(M)$ tale che $h(p) = 0$ e $h|_{M \setminus U} = 1$ (funzione di cut-off), allora $g = hg$ in $M$, infatti se $p \in U$ si ha $g(p) = 0 = h(p)g(p)$, mentre se $p \in M \setminus U$ si ha $h(p) = 1$, quindi $g(p) = g(p)h(p)$. Allora
-    \begin{align}
+    \begin{align*}
         D(g)(p) = D(gh)(p) = g(p)D(h)(p) + D(g)(p)h(p) = 0
-    \end{align}
+    \end{align*}
     per ogni $p \in M$, quindi $D(f) = D(\wt{f})$.
 \end{proof}
 \begin{defn}
     siano $M, N$ varietà differenziabili, $F : M \longrightarrow N$ liscia e $X, Y \in \fX(M)$, $X, Y$ sono detti $F$-\co{correlati} se per ogni $p \in M$ si ha che
-    \begin{align}
+    \begin{align*}
         Y_{F(p)} = d_pF(X_p)
-    \end{align}
+    \end{align*}
 \end{defn}
 \begin{ex}
     siano $M = \R$ e $N = \R^2$ e consideriamo la mappa liscia $F : \R \longrightarrow \R^2$ definita come
-    \begin{align}
+    \begin{align*}
         F : t \in \R \mapsto \begin{pmatrix}
             \cos t \\
             \sin t
         \end{pmatrix} \in \R^2
-    \end{align}
+    \end{align*}
     Osserviamo che $\frac{\d}{\d t} \in \fX(\R)$ è $F$-correlato a $-y\frac{\d}{\d x} + x\frac{\d}{\d y} \in \fX(\R^2)$, infatti dati $s \in \R$ e $h \in \C^\infty(\R^2)$ si ha che
-    \begin{align}
+    \begin{align*}
         d_sF\left(\left.\frac{\d}{\d t}\right|_s\right)(h) &=  \left.\frac{\d}{\d t}\right|_s \circ F^*_s(h) \\
         &= \left.\frac{\d}{\d t}\right|_s(h \circ F) \\
         &= \nabla_{F(s)}h \cdot \dot{F}(s) \\
         &= -\sin s\left.\frac{\d}{\d x}\right|_{F(s)}(h) + \cos s\left.\frac{\d}{\d y}\right|_{F(s)}(h)
-    \end{align}
+    \end{align*}
 \end{ex}
 \begin{lemma}\label{CarattCampiCorr}
     siano $M, N$ varietà differenziabile e $F : M \longrightarrow N$ liscia, $X \in \fX(M)$ e $Y \in \fX(N)$ sono $F$-correlati se e solo se per ogni aperto $U \subset N$ e ogni $f : U \longrightarrow \R$ liscia si ha che $X(F^*f) = F^*Y(f)$.
 \end{lemma}
 \begin{proof}
     $(\rightarrow)$ siano $X, Y$ $F$-correlati, allora per ogni $p \in M$ si ha che
-    \begin{align}
+    \begin{align*}
         Y_{F(p)} = d_pF(X_p)
-    \end{align}
+    \end{align*}
     Sia $U \subset N$ un aperto e $f \in \C^\infty(U)$, allora
-    \begin{align}
+    \begin{align*}
         F^*Y(f)(p) &= (Y(f) \circ F)(p) \\
         &= Y(f)(F(p)) \\
         &= Y_{F(p)}(\f) \\
         &= d_pF(X_p)(\f) \\
         &= X_p(\f \circ F) \\
         &= X(F^*f)(p)
-    \end{align}
+    \end{align*}
     per ogni $p \in F^{-1}(U)$. \\
     $(\leftarrow)$ Supponiamo che per ogni aperto $U \subset N$ e ogni $f \in \C^\infty(U)$ si ha che $X(F^*f) = F^*Y(f)$, allora
-    \begin{align}
+    \begin{align*}
         Y_{F(p)}(\f) &= Y(f)(F(p)) \\
         &= (Y(f) \circ F)(p) \\
         &= F^*Y(f)(p) \\
         &= X(F^*f)(p) \\
         &= X_p(\f \circ F) \\
         &= d_pF(X_p)(\f)
-    \end{align}
+    \end{align*}
     per ogni $p \in F^{-1}(U)$.
 \end{proof}
 \begin{prop}
-    siano $M, N$ varietà differenziabili e $F : M \longrightarrow N$ diffeomorfismo, allora per ogni $X \in \fX(M)$ esiste unico $Y \in \fY(N)$ tale che $X, Y$ sono $F$-correlati e denotiamo $Y$ con $F^*X$, \co{push-forward} di $X$ tramite $F$.
+    siano $M, N$ varietà differenziabili e $F : M \longrightarrow N$ diffeomorfismo, allora per ogni $X \in \fX(M)$ esiste unico $Y \in \fX(N)$ tale che $X, Y$ sono $F$-correlati e denotiamo $Y$ con $F_*X$, \co{push-forward} di $X$ tramite $F$.
 \end{prop}
 \begin{proof}
     per ogni $q \in N$ poniamo
-    \begin{align}
+    \begin{align*}
         Y_q = d_{F^{-1}(q)}F(X_{F^{-1}(q)})
-    \end{align}
+    \end{align*}
     Usiamo il criterio \ref{CritSezLisce} per dimostrare che $Y$ è liscio, data $f \in \C^\infty(N)$ si ha che
-    \begin{align}
+    \begin{align*}
         Y(f) = X(F^*f) \circ F^{-1}
-    \end{align}
-    che è liscia poiché per ipotesi $X$ è una sezione liscia, $F^*f \in \C^\infty(M)$ e $F^{-1}$ è un diffeomorfismo. Infine si vede immediatamente che $X$ e $Y$ sono $F$-correlati, infatti $F$ è un diffeomorfismo, pertanto per ogni $q \in N$ esiste unico $p \in M$ tale che $F(p) = q$, ovvero $p = F^{-1}(q)$.
+    \end{align*}
+    che è liscia poiché per ipotesi $X$ è una sezione liscia, $F_*f \in \C^\infty(M)$ e $F^{-1}$ è un diffeomorfismo. Infine si vede immediatamente che $X$ e $Y$ sono $F$-correlati, infatti $F$ è un diffeomorfismo, pertanto per ogni $q \in N$ esiste unico $p \in M$ tale che $F(p) = q$, ovvero $p = F^{-1}(q)$.
 \end{proof}
 
 
@@ -1960,68 +1970,68 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \begin{rmk}
     sia $M$ una varietà differenziabile, consideriamo $X, Y \in \fX(M)$, data $f \in \C^\infty(M)$ siamo interessati a studiare $X(Yf) \in \C^\infty(M)$. \\
     In particolare osserviamo che
-    \begin{align}
+    \begin{align*}
         f \in \C^\infty(M) \mapsto X(Yf) \in \C^\infty(M)
-    \end{align}
+    \end{align*}
     non è una derivazione. Ad esempio, se fissiamo $M = \R^2 = \{(x, y)\}$, $X = \frac{\d}{\d x}$, $Y = \frac{\d}{\d y}$, $f = x \mapsto x$ e $g = y \mapsto y$ si ottiene
-    \begin{align}
+    \begin{align*}
         X(Y(fg)) = \frac{\d}{\d x}\left(\frac{\d}{\d y}xy\right) = 1
-    \end{align}
+    \end{align*}
     Mentre usando la regola di Leibniz si ottiene
-    \begin{align}
+    \begin{align*}
         X(Y(fg)) = 0 + 0 = 0
-    \end{align}
+    \end{align*}
     Quindi $XY$ non è un campo vettoriale in generale.
 \end{rmk}
 \begin{defn}
     sia $M$ una varietà differenziabile, dati $X, Y \in \fX(M)$ definiamo
-    \begin{align}
+    \begin{align*}
         D_{[X, Y]} = f \in \C^\infty(M) \mapsto X(Yf) - Y(Xf) \in \C^\infty(M)
-    \end{align}
+    \end{align*}
 \end{defn}
 \begin{rmk}
     $D_{[X, Y]}$ è una derivazione, infatti
-    \begin{align}
+    \begin{align*}
         D_{[X, Y]}(fg) &= X(Y(f)g + fY(g)) - Y(X(f)g + fX(g)) \\
         &= X(Y(f))g + Y(f)X(g) + X(f)Y(g) + f(X(Y(g))) \, + \\
         &- Y(X(f))g - X(f)Y(g) - Y(f)X(g) - f(Y(X(g))) \\
         &= X(Y(f))g + f(X(Y(g))) - Y(X(f))g - f(Y(X(g))) \\
         &= D_{[X, Y]}(f)g + fD_{[X, Y]}(g)
-    \end{align}
+    \end{align*}
     Chiamiamo il campo vettoriale $[X, Y] \in \fX(M)$ \co{parentesi di Lie dei campi} $X, Y$. \\
     $[X, Y]$ agisce sui germi di funzione come segue
-    \begin{align}
+    \begin{align*}
         [X, Y]_p(\f) = (X(Yf) - Y(Xf))(p)
-    \end{align}
+    \end{align*}
 \end{rmk}
 \begin{lemma}
     siano $M$ una varietà differenziabile, $X, Y \in \fX(M)$ e $(U_\alpha, \vp_\alpha)$ una carta di $M$ tale che localmente $X, Y$ si scrivono come
-    \begin{align}
+    \begin{align*}
         X = \sum_{i = 1}^n X_i \frac{\d}{\d x^\alpha_i} \qquad Y = \sum_{j = 1}^n Y_i\frac{\d}{\d x^\alpha_j} 
-    \end{align}
+    \end{align*}
     Allora localmente
-    \begin{align}
+    \begin{align*}
         [X, Y] = \sum_{i, j = 1}^n \left(X_i\frac{\d Y_j}{\d x^\alpha_i} - Y_i\frac{\d X_j}{\d x^\alpha_i}\right)\frac{\d}{\d x^\alpha_i}
-    \end{align}
+    \end{align*}
 \end{lemma}
 \begin{proof}
     abbiamo osservato che $[X, Y]$ è un campo vettoriale su $M$, pertanto esistono $a_1, \dots, a_n \in \C^\infty(U_\alpha)$ tali che
-    \begin{align}
+    \begin{align*}
         [X, Y] = \sum_{k = 1}^n a_k\frac{\d}{\d x^\alpha_k}
-    \end{align}
+    \end{align*}
     localmente. In particolare
-    \begin{align}
+    \begin{align*}
         a_k &= [X, Y](\bf{x}^\alpha_k) \\
         &= X(Y(x^\alpha_k)) - Y(X(x^\alpha_k)) \\
         &= X(Y_k) - Y(X_k) \\
         &= \sum_{i = 1}^n X_i\frac{\d Y_k}{\d x^\alpha_i} - \sum_{j = 1}^n Y_j\frac{\d X_k}{\d x^\alpha_j}
-    \end{align}
+    \end{align*}
 \end{proof}
 \begin{rmk}
     su $\R^n$ si ha che
-    \begin{align}
+    \begin{align*}
         \left[\frac{\d}{\d x_i}, \frac{\d}{\d x_j}\right] = 0 \iff i = j
-    \end{align}
+    \end{align*}
 \end{rmk}
 \begin{prop}\label{PropParDiLie}
     siano $M$ varietà differenziabile e $X_1, X_2, X_3 \in \fX(M)$, allora: \\
@@ -2033,48 +2043,48 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \begin{proof}
     $(1), (2)$ si vedono immediatamente. \\
     $(3)$ Si ha che
-    \begin{align}
+    \begin{align*}
         [X_1, [X_2, X_3]] &= X_1[X_2, X_3] - [X_2, X_3]X_1
-    \end{align}
+    \end{align*}
     L'identità di Jacobi si ottiene per permutazione degli indici.
     $(4)$ Sia $h \in \C^\infty(M)$, allora
-    \begin{align}
+    \begin{align*}
         [fX_1, gX_2](h) &= fX_1(gX_2(h)) - gX_2(fX_1(h)) \\
         &= fX_1(g)X_2(h) + fgX_1(X_2(h)) \, + \\
         &- gX_2(f)X_1(h) - gfX_2(X_1(h)) \\
         &= fg[X_1, X_2](h) + fX_1(g)X_2(h) - gX_2(f)X_1(h)
-    \end{align}
+    \end{align*}
 \end{proof}
 \begin{rmk}
     la parentesi di Lie non è associativa, pertanto è importante l'ordine in cui si fanno le operazioni, ovvero in generale
-    \begin{align}
+    \begin{align*}
         [X_1, [X_2, X_3]] \neq [[X_1, X_2], X_3]
-    \end{align}
+    \end{align*}
 \end{rmk}
 \begin{prop}\label{CorrParLie}
     siano $M, N$ varietà differenziabili, $F : M \longrightarrow N$ liscia, $X_1, X_2 \in \fX(M)$ e $Y_1, Y_2 \in \fX(N)$ tali che $X_i, Y_i$ sono $F$-correlati, $i = 1, 2$. Allora $[X_1, X_2]$ e $[Y_1, Y_2]$ sono $F$-correlati.
 \end{prop}
 \begin{proof}
     per ipotesi, per il lemma \ref{CarattCampiCorr} per ogni $U \subset N$ aperto e ogni $f \in \C^\infty(U)$ si ha che
-    \begin{align}
-        X_i(F^*f) = F^*Y_i(f)
-    \end{align}
+    \begin{align*}
+        X_i(F_*f) = F_*Y_i(f)
+    \end{align*}
     per $i = 1, 2$. Allora
-    \begin{align}
-        X_1X_2(F^*f) = X_1(F^*Y_2(f)) = F^*(Y_1(Y_2(f)))
-    \end{align}
+    \begin{align*}
+        X_1X_2(F_*f) = X_1(F_*Y_2(f)) = F_*(Y_1(Y_2(f)))
+    \end{align*}
     e analogamente per la differenza, quindi $[X_1, X_2]$ e $[Y_1, Y_2]$ sono $F$-correlati.
 \end{proof}
 \begin{cor}\label{PllBckDiffeoLie}
-    siano $M$ varietà differenziabile, $F : M \longrightarrow N$ diffeomorfismo e $X, Y \in \fX(M)$, allora $F_*[X_1, X_2] = [F_*X_1, F^*X_2]$.
+    siano $M$ varietà differenziabile, $F : M \longrightarrow N$ diffeomorfismo e $X, Y \in \fX(M)$, allora $F_*[X_1, X_2] = [F_*X_1, F_*X_2]$.
 \end{cor}
 
 \chapter{Algebre di Lie}
 \begin{defn}
     sia $G$ un gruppo di Lie, per ogni $g \in G$ è indotta la mappa
-    \begin{align}
+    \begin{align*}
         L_g : G \longrightarrow G \qquad L_g : h \in G \mapsto gh \in G
-    \end{align}
+    \end{align*}
     ovvero la moltiplicazione a sinistra per $g$ (analogamente è definita la moltiplicazione a destra $R_g$).
 \end{defn}
 \begin{rmk}
@@ -2082,9 +2092,9 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \end{rmk}
 \begin{defn}
     sia $G$ un gruppo di Lie, $X \in \fX(G)$ è detto \co{invariante a sinistra} se $(L_g)_*X = X$, ovvero se
-    \begin{align}
+    \begin{align*}
         d_hL_g(X_h) = X_{gh}
-    \end{align}
+    \end{align*}
     per ogni $g, h \in G$. \\
     Si vede immediatamente che l'insieme dei campi vettoriali di $G$ invarianti a sinistra forma un sottospazio vettoriale di $\fX(G)$ (ricordiamo che $\fX(G)$ ha struttura di $\C^\infty(G)$-modulo).
 \end{defn}
@@ -2096,9 +2106,9 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \end{proof}
 \begin{defn}
     un'algebra di Lie è uno spazio vettoriale reale $\fg$ dotato di un prodotto
-    \begin{align}
+    \begin{align*}
         [\cdot, \cdot] : \fg \times \fg \longrightarrow \fg
-    \end{align}
+    \end{align*}
     antisimmetrico, bilineare e che soddisfa l'identità di Jacobi.
 \end{defn}
 \begin{ex}
@@ -2106,48 +2116,48 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \end{ex}
 \begin{defn}
     sia $G$ un gruppo di Lie, chiamiamo \co{algebra di Lie del gruppo G} l'algebra di Lie dei campi vettoriali invarianti a sinistra
-    \begin{align}
+    \begin{align*}
         Lie_G := \{X \in \fX(G) : X \text{ invariante a sinistra}\}
-    \end{align}
+    \end{align*}
     Spesso viene denotata anche con $\fg$.
 \end{defn}
 \begin{thm}\label{IsoAlgLie-T_eG}
     siano $G$ un gruppo di Lie, $e \in G$ l'elemento neutro, $\fg$ la sua algebra di Lie e $\e : \fg \longrightarrow T_eG$ la mappa
-    \begin{align}
+    \begin{align*}
         \e : X \in \fg \mapsto X_e \in T_eG
-    \end{align}
+    \end{align*}
     Allora $\e$ è un isomorfismo di spazi vettoriali, quindi $\dim_\R \g = \dim G$.
 \end{thm}
 \begin{proof}
     sia $X \in \fg$, $X \neq 0$ (campo non identicamente nullo), mostriamo che $\e(X) = X_e \neq 0$, ovvero che non è la derivazione nulla. Per ipotesi $X \neq 0$, pertanto esiste $g \in G$ e $\f \in \C^\infty_g(G)$ tale che
-    \begin{align}
+    \begin{align*}
         X_g(\f) \neq 0
-    \end{align}
+    \end{align*}
     Consideriamo il germe di funzione $\f \circ L_g \in \C^\infty_e(G)$, allora
-    \begin{align}
+    \begin{align*}
         X_e(\f \circ L_g) = d_eL_g(X_e)(\f) = X_g(\f) \neq 0
-    \end{align}
+    \end{align*}
     dato che per ipotesi $X$ è invariante a sinistra, quindi $d_hL_g(X_h) = X_{gh}$ per ogni $g, h \in G$, pertanto $\e$ è iniettiva. \\
     Sia ora $v \in T_eG$, mostriamo che esiste $X \in \fg$ tale che $v = X_e$, ovvero che ogni derivazione di $\C^\infty_e(G)$ è della forma $X_e$ per qualche $X$ campo vettoriale invariante a sinistra. \\
     Dato $g \in G$ definiamo
-    \begin{align}
+    \begin{align*}
         X_g := d_eL_g(v)
-    \end{align}
+    \end{align*}
     In questo modo $d_eL_g(v) \in T_gG$ e ovviamente $X_e = v$. Osserviamo che
-    \begin{align}
+    \begin{align*}
         d_hL_g(X_h) &= d_hL_g(d_eL_h(v)) \\
         &= d_e(L_g \circ L_h)(v) \\
         &= d_e(L_{gh})(v) \\
         &= X_{gh}
-    \end{align}
+    \end{align*}
     per ogni $g, h \in G$, ovvero $X$ invariante a sinistra. Infine $X$ è una sezione liscia, infatti siano $f \in \C^\infty(G)$ e $\s : (-\e, \e) \longrightarrow G$ una curva liscia tale che $\s(0) = e$ e $\s'(0) = X_e$, allora
-    \begin{align}
+    \begin{align*}
         Xf(g) &= X_g(\f) \\
         &= d_eL_g(X_e)(\f) \\
         &= X_e(\f \circ L_g) \\
         &= \s'(0)(\f \circ L_g) \\
         &= \left.\frac{d}{dt}\right|_{t = 0}(f \circ L_g \circ \s)
-    \end{align}
+    \end{align*}
     per ogni $g \in G$. Osserviamo che $f \circ L_g \circ \s : (-\e, \e) \longrightarrow \R$ è liscia, dato che per ipotesi $f, L_g$ e $\s$ sono mappe lisce, pertanto $Xf$ liscia.
 \end{proof}
 \begin{thm}
@@ -2155,28 +2165,28 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \end{thm}
 \begin{proof}
     per ipotesi $F$ è un morfismo di gruppi di Lie, pertanto
-    \begin{align}
+    \begin{align*}
         F \circ L_{g_1}(h) = F(g_1g_2) = F(g_1)F(g_2) = L_{F(g_1)} \circ F(g_2)
-    \end{align}
+    \end{align*}
     per ogni $g_1, g_2 \in G$, ovvero $F \circ L_{g} = L_{F(g)} \circ F$ per ogni $g \in G$. Sia $X \in Lie(G)$, per ipotesi
-    \begin{align}
+    \begin{align*}
         d_{g_2}L_{g_1}(X_{g_2}) = X_{g_1g_2}
-    \end{align}
+    \end{align*}
     per ogni $g_1, g_2 \in G$. Definiamo $Y$ come segue
-    \begin{align}
+    \begin{align*}
         Y_e := d_eF(X_e) \qquad Y_h := d_eL_h(Y_e)
-    \end{align}
+    \end{align*}
     per ogni $h \in H$, dove in questo caso con $e$ denotiamo sia l'elemento neutro di $X$ che l'elemento neutro di $Y$ e analogamente con $L_h$ in questo caso intendiamo la mappa $L_h : h' \in H \mapsto hh' \in H$. Osserviamo che
-    \begin{align}
+    \begin{align*}
         d_gF(X_g) &= d_gF(d_eL_g(X_e)) \\
         &= d_e(F \circ L_g)(X_e) \\
         &= d_e(L_{F(g)} \circ F)(X_e) \\
         &= Y_{F(g)}
-    \end{align}
+    \end{align*}
     Inoltre $Y$ è unico, infatti esiste un unico campo vettoriale invariante a sinistra tale che $Y_e = d_eF(X_e)$, infatti supponiamo che esiste $\wt{Y}$ invariante a sinistra tale che $\wt{Y}_e = d_eF(X_e)$, allora per ogni $h \in H$ si ha che
-    \begin{align}
+    \begin{align*}
         \wt{Y}_h = d_eL_h(X_e) = Y_h
-    \end{align}
+    \end{align*}
     per definizione di invarianza a sinistra, ovvero $\wt{Y} = Y$ (per campi invarianti a sinistra è sufficiente avere noto il loro comportamento nell'elemento neutro del gruppo di Lie). \\
     Infine $F_*$ è un morfismo di algebre di Lie, infatti, segue dal corollario \ref{CorrParLie} che $[F_*X_1, F_*X_2]$ è $F$-correlato a $[X_1, X_2]$.
 \end{proof}
@@ -2189,9 +2199,9 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \chapter{Sommersioni, immersioni e embedding}
 \begin{defn}
     siano $M, N$ varietà differenziabili e $F : M \longrightarrow N$ liscia, chiamiamo \co{rango di F in} $p \in M$ il numero
-    \begin{align}
+    \begin{align*}
         \operatorname{rank}_pF = \operatorname{rank} d_pF
-    \end{align}
+    \end{align*}
     Se per ogni $p \in M$ si ha $\operatorname{rank}_pF = k$ costante diciamo che il rango di $F$ è $k$.
 \end{defn}
 \begin{defn}
@@ -2218,96 +2228,96 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 \end{rmk}
 \begin{thm}\label{ThmFzImpl}
     siano $n > m$, $U \subset \R^n$ e $V \subset \R^n$ aperti che contengono l'origine e $F : U \longrightarrow V$ liscia tale che $F(0) = 0$. Se $d_0F : \R^n \longrightarrow \R^m$ è suriettiva, allora esiste $(U_0, \vp)$ carta di $U$ tale che
-    \begin{align}
+    \begin{align*}
         F \circ \vp^{-1}(x_1, \dots, x_n) = (x_1, \dots, x_m)
-    \end{align}
+    \end{align*}
     per ogni $(x_1, \dots, x_n) \in U$.
 \end{thm}
 \begin{thm}\label{ThmImmLoc}
     siano $n < m$, $U \subset \R^n$ e $V \subset \R^m$ aperti che contengono l'origine e $F : U \longrightarrow V$ liscia tale che $F(0) = 0$. Se $d_0F : \R^n \longrightarrow \R^m$ è iniettiva, allora esistono $(U_0, \vp)$ carta di e $(V_0, \psi)$ carta di $V$ tali che
-    \begin{align}
+    \begin{align*}
         \psi \circ F \circ \vp^{-1}(x_1, \dots, x_n) = (x_1, \dots, x_m, 0, \dots, 0)
-    \end{align}
+    \end{align*}
     per ogni $(x_1, \dots, x_n) \in U$.
 \end{thm}
 \begin{thm}\label{ThmDelRango}
     siano $k \leq n, m$, $U \subset \R^n$ e $V \subset \R^m$ aperti che contengono l'origine, $F : U \longrightarrow V$ liscia tale che $\operatorname{rank}_pF = k$ costantemente in un intorno dell'origine in $U \subset \R^n$. Allora esistono $(U_0, \vp)$ carta di $U$ e $(V_0, \psi)$ carta di $V$ tali che
-    \begin{align}
+    \begin{align*}
         \psi \circ F \circ \vp^{-1}(x_1, \dots, x_n) = (x_1, \dots, x_k, 0, \dots, 0)
-    \end{align}
+    \end{align*}
     per ogni $(x_1, \dots, x_n) \in U$.
 \end{thm}
 \begin{proof}
     fissato $\operatorname{rank}_pF = k$ in un intorno dell'origine contenuto in $U \subset \R^n$, indichiamo
-    \begin{align}
+    \begin{align*}
         \R^n = \{(x, y)\} \qquad \R^m = \{(u, v)\}
-    \end{align}
+    \end{align*}
     dove
-    \begin{align}
+    \begin{align*}
         x = (x_1, \dots, x_k) \qquad y = (y_1, \dots, y_{n - k}) \\
         u = (u_1, \dots, u_k) \qquad v = (v_1, \dots, v_{n - k})
-    \end{align}
+    \end{align*}
     Allora possiamo scrivere la funzione $F : U \longrightarrow V$ come
-    \begin{align}
+    \begin{align*}
         F : (x, y) \in \R^n \mapsto (Q(x, y), R(x, y)) \in \R^m
-    \end{align}
+    \end{align*}
     per opportune $Q : \R^n \longrightarrow \R^k$ e $R : \R^n \longrightarrow \R^{m - k}$ lisce. Allora
-    \begin{align}
+    \begin{align*}
         d_0F = \begin{pmatrix}
             \left.\frac{\d Q}{\d x}\right|_0 & \left.\frac{\d Q}{\d y}\right|_0 \\
             \left.\frac{\d R}{\d x}\right|_0 & \left.\frac{\d R}{\d y}\right|_0
         \end{pmatrix}
-    \end{align}
+    \end{align*}
     Per ipotesi $\operatorname{rank}_pF = k$ costantemente in un intorno dell'origine contenuto in $U \subset \R^n$, quindi, per il \co{teorema degli orlati}, esiste una sottomatrice $k \times k$ di $d_0F$ che ha determinante non nullo. A meno di riordinare gli elementi delle basi canoniche di $\R^n$ e $\R^m$ possiamo supporre che tale sottomatrice sia quella in alto a sinistra, ovvero che
-    \begin{align}
+    \begin{align*}
         \det \left.\frac{\d Q}{\d x}\right|_0 \neq 0
-    \end{align}
+    \end{align*}
     e per continuità di $\frac{\d Q}{\d x}$ anche in un intorno dell'origine. Sia $\vp : U \longrightarrow \R^n$ la mappa
-    \begin{align}
+    \begin{align*}
         \vp : (x, y) \in U \mapsto (Q(x, y), y) \in \R^n
-    \end{align}
+    \end{align*}
     Allora
-    \begin{align}
+    \begin{align*}
         d_0\vp = \begin{pmatrix}
             \left.\frac{\d Q}{\d x}\right|_0 & \left.\frac{\d Q}{\d y}\right|_0 \\
             0 & 1
         \end{pmatrix}
-    \end{align}
+    \end{align*}
     Osserviamo che $\det d_0\vp = \det \left.\frac{\d Q}{\d x}\right|_0 \neq 0$, pertanto per il \co{teorema della funzione inversa} esistono $U_0$ intorno dell'origine contenuto in $U$ e $\wt{U}_0$ intorno dell'origine in $\R^n$ tali che $\vp|_{U_0} : U_0 \longrightarrow \wt{U}_0$ è invertibile. Poniamo
-    \begin{align}
+    \begin{align*}
         \vp^{-1} : \wt{U}_0 \longrightarrow U_0 \qquad \vp^{-1} : (x, y) \in \wt{U}_0 \mapsto (A(x, y), B(x, y)) \in U_0
-    \end{align}
+    \end{align*}
     mappa inversa di $\vp$ in $\wt{U}_0$. Vediamo che forma hanno le mappe $A$ e $B$. Per definizione
-    \begin{align}
+    \begin{align*}
         (x, y) &= \vp \circ \vp^{-1}(x, y) \\
         &= (Q(A(x, y)), B(x, y))
-    \end{align}
+    \end{align*}
     per ogni $(x, y) \in \wt{U}_0$, pertanto necessariamente deve valere $x = Q(A(x, y))$ e $B(x, y) = y$ per ogni $(x, y) \in \wt{U}_0$. Ora per $(x, y) \in \wt{U}_0$ si ha
-    \begin{align}
+    \begin{align*}
         F \circ \vp^{-1}(x, y) &= F(A(x, y), y) \\
         &= (Q(A(x, y), y), R(A(x, y), y)) \\
         &= (x, \wt{R}(x, y))
-    \end{align}
+    \end{align*}
     dove si è posto $\wt{R}(x, y) := R(A(x, y), y)$ per ogni $(x, y) \in \wt{U}_0$. Osserviamo che se $m > n$ il teorema è dimostrato, $x \in \R^k$ e non comparirebbe la componente $\wt{R}$. \\
     Ora
-    \begin{align}
+    \begin{align*}
         d(F \circ \vp^{-1}) = \begin{pmatrix}
             1 & 0 \\
             \frac{\d \wt{R}}{\d x} & \frac{\d \wt{R}}{\d y}
         \end{pmatrix}
-    \end{align}
+    \end{align*}
     ed ha rango costante in $\wt{U}_0$ dato che $\vp^{-1}$ è un diffeomorfismo. Sempre per il \co{teorema degli orlati}, segue che ogni $k + 1 \times k + 1$ sottomatrice è singolare, pertanto concludiamo che $\frac{\d \wt{R}}{\d y} = 0$ in $\wt{U}_0$, ovvero $\wt{R}(x, y) = \wt{R}(x)$ per ogni $(x, y) \in \wt{U}_0$ (a meno di ridefinire $\wt{R})$. Quindi
-    \begin{align}
+    \begin{align*}
         F \circ \vp^{-1}(x, y) = (x, \wt{R}(x))
-    \end{align}
+    \end{align*}
     Allora poniamo $V_0 := \{(u, v) \in V : (u, 0) \in V\}$ e
-    \begin{align}
+    \begin{align*}
         \psi : (u, v) \in V_0 \mapsto (u, v - \wt{R}(u))
-    \end{align}
+    \end{align*}
     $\psi$ ovviamente è un diffoemorfismo
-    \begin{align}
+    \begin{align*}
         \psi \circ F \circ \vp^{-1}(x, y) = \psi(x, \wt{R}(x)) = (x, 0)
-    \end{align}
+    \end{align*}
     per ogni $(x, y) \in \wt{U}_0$, ovvero si ottiene la tesi.
 \end{proof}
 \begin{rmk}
@@ -2316,9 +2326,9 @@ Vediamo ora come sono in relazione i campi vettoriali e le derivazioni.
 Il teorema generale su varietà differenziabile segue immediamente come corollario del \co{teorema del rango globale} su spazi euclidei.
 \begin{thm}\label{ThmRankGlob}
     siano $M, N$ varietà differenziabili di dimensione $m$ e $n$ rispettivamente, $p \in M$ e $F : M \longrightarrow N$ liscia tale che $\operatorname{rank}_pF = k$ in un intorno di $p$. Allora esistono $(U_p, \vp)$ carta di $M$ e $(V_p, \psi)$ carta di $N$ tali che
-    \begin{align}
+    \begin{align*}
         \psi \circ F \circ \vp^{-1}(x_1, \dots, x_n) = (x_1, \dots, x_k, 0, \dots, 0)
-    \end{align}
+    \end{align*}
     per ogni $(x_1, \dots, x_n) \in \vp(U_p)$.
 \end{thm}
 \begin{prop}\label{PropUnivImm}
@@ -2328,23 +2338,23 @@ Il teorema generale su varietà differenziabile segue immediamente come corollar
     $(\rightarrow)$ ovviamente se $F$ è liscia si ha che $\iota \circ F$ è liscia dato che è composizione di funzioni lisce. \\
     $(\leftarrow)$ Supponiamo che $\iota \circ F : P \longrightarrow N$ è liscia e siano $p \in P$, $q = F(p) \in M$ e $r = \iota(q) \in N$.
     Per il \co{teorema del rango globale} \ref{ThmRankGlob}, esistono $(U, \vp)$ carta di $M$ in $q$ e $(V, \psi)$ carta di $N$ in $r$ tali che
-    \begin{align}
+    \begin{align*}
         \psi \circ \iota \circ \vp^{-1}(x_1, \dots, x_m) = (x_1, \dots, x_m, 0, \dots, 0) \in \psi(V) \subset \R^n
-    \end{align}
+    \end{align*}
     dato che $\operatorname{rank}\iota = m$ su $M$ per ipotesi. Poniamo
-    \begin{align}
+    \begin{align*}
         \pi = \vp^{-1} \circ \wt{\pi} \circ \psi : V \longrightarrow U
-    \end{align}
+    \end{align*}
     dove
-    \begin{align}
+    \begin{align*}
         \wt{\pi} : \R^n \longrightarrow \R^m \qquad \wt{\pi} : (x_1, \dots, x_n) \in \R^n \mapsto (x_1, \dots, x_m) \in \R^m
-    \end{align}
+    \end{align*}
     Osserviamo che
-    \begin{align}
+    \begin{align*}
         \pi \circ \iota &= \vp^{-1} \circ (\vp \circ \pi \circ \psi^{-1}) \circ (\psi \circ \iota \circ \vp^{-1}) \circ \vp \\
         &= \vp^{-1} \circ \wt{\pi} \circ (\psi \circ \iota \circ \vp^{-1}) \circ \vp \\
         &= \vp^{-1} \circ \id_{\vp(U)} \circ \vp = \id_{U}
-    \end{align}
+    \end{align*}
     Inoltre, per ipotesi di continuità di $F$, si ha che esiste $W$ intorno di $p$ in $M$ tale che $F(W) \subset U$, pertanto su $W$ si ha che $F = \pi \circ \iota F$, che è liscia dato che $\pi$ è liscia e $\iota \circ F$ è liscia per ipotesi.
 \end{proof}
 \begin{defn}
@@ -2352,19 +2362,19 @@ Il teorema generale su varietà differenziabile segue immediamente come corollar
 \end{defn}
 \begin{ex}
     consideriamo la curva
-    \begin{align}
+    \begin{align*}
         \gamma : \left(-\frac{\pi}{2}, \frac{3\pi}{2}\right) \longrightarrow \R^2 \qquad \gamma : t \mapsto \begin{pmatrix}
             \sin 2t \\
             \cos t
         \end{pmatrix}
-    \end{align}
+    \end{align*}
     Osserviamo che $\gamma$ è un immersione iniettiva. Sia
-    \begin{align}
+    \begin{align*}
         F : \left(-\frac{\pi}{2}, \frac{3\pi}{2}\right) \longrightarrow \left(-\frac{\pi}{2}, \frac{3\pi}{2}\right) \qquad F : t \mapsto \begin{cases}
             -t \quad &- \pi/2 < t \leq \pi/2 \\
             -t + 2\pi \quad &\pi/2 < t \leq 3\pi/2
         \end{cases}
-    \end{align}
+    \end{align*}
     Allora notiamo che $\gamma \circ F$ è liscia anche se $F$ non è liscia, pertanto $\gamma$ è un'immersione iniettiva ma non un embedding debole.
 \end{ex}
 
@@ -2372,6 +2382,973 @@ Il teorema generale su varietà differenziabile segue immediamente come corollar
 \gr{1.} siano $M, N, P$ varietà differenziabili e $\pi : M \longrightarrow N$ una sommersione suriettiva, dimostrare che $F : N \longrightarrow P$ è liscia se e solo se $F \circ \pi$ è liscia.
 
 \chapter{Sottovarietà}
+\begin{defn}
+    sia $\R^n = \R^k \times \R^m$ e sia $U \subset \R^n$ un aperto, una $k$-\co{slice} di $U$ è un sottoinsieme di $U$ della forma
+    \begin{align*}
+        \{x \in U : x_{k + 1} = a_{k + 1}, \dots, x_m = a_m\}
+    \end{align*}
+    per qualche $a_{k + 1}, \dots, a_m \in \R$ costanti, ovvero una $k$-slice di $U$ è un sotoinsieme di $U$ della forma $U \cap W$ dove $W$ è un sottospazio affine di dimensione $n - k$ di $\R^n$.
+\end{defn}
+\begin{defn}
+    sia $M$ una varietà differenziabile, $S \subset M$ è detta \co{sottovarietà embedded} di dimensione $k$ se per ogni $p \in S$ esiste $(U, \vp)$ carta di $M$, detta \co{carta $k$-slice}, tale che $p \in M$ e $\vp(U \cap S)$ è una $k$-slice di $\vp(U)$. \\
+    Chiamiamo \co{codimensione} di $S$ il numero $n - k$. In particolare le sottovarietà di codimensione $1$ sono dette ipersuperfici.
+\end{defn}
+\begin{thm}
+    siano $M$ una varietà differenziabile e $S$ una sottovarietà embedded di dimensione $k$ dotata della topologia di sottospazio. Allora esiste unica struttura differenziale su $S$ tale che l'inclusione $\iota : S \longrightarrow M$ è un embedding.
+\end{thm}
+\begin{proof}
+    denotiamo con $\pi$ la proiezione
+    \begin{align*}
+        \pi : (x_1, \dots, x_n) \in \R^n \mapsto (x_1, \dots, x_k) \in \R^k
+    \end{align*}
+    Sia $(U, \vp)$ una carta $k$-slice di $M$, poniamo $V = U \cap S$ e $\wt{V} = \pi(\vp(V))$ e definiamo
+    \begin{align*}
+        \psi = \pi \circ \vp|_V : V \longrightarrow \wt{V}
+    \end{align*}
+    Osserviamo che $\pi \circ \vp|_V$ è un omeomorfismo, infatti ammette inversa bilatera, ovvero
+    \begin{align*}
+        \vp|_V^{-1} \circ j : (x_1, \dots, x_k) \in \wt{V} \mapsto (x_1, \dots, x_k, a_{k + 1}, \dots, a_m) \in V
+    \end{align*}
+    dove $a_{k + 1}, \dots, a_m \in \R$ sono le costanti che definiscono la $k$-slice $\vp(V)$ in $\R^n$. \\
+    Controlliamo che le carte appena definite $\{(V_\alpha, \psi_\alpha)\}_\alpha$ sono due a due compatibili. In particolare si ha che
+    \begin{align*}
+        \psi_\beta \circ \psi_\alpha^{-1} = \pi \circ \vp|_{V_\beta} \circ \vp|_{V_\alpha}^{-1} \circ j
+    \end{align*}
+    che sappiamo essere diffeomorfismi dato che $\vp_\alpha, \vp_\beta$ sono carte di $M$. \\
+    Mostriamo che l'inclusione è una mappa liscia, siano $(V, \psi)$ una carta di $S$ (come appena definite) e $(U, \vp)$ una carta di $M$, allora
+    \begin{align*}
+        \vp \circ \iota \circ \psi^{-1} &= \vp \circ \iota \circ \vp|_V^{-1} \circ j = j
+    \end{align*}
+    dato che $\vp \circ \iota = \vp|_S$, pertanto l'inclusione è una mappa liscia. Inoltre $\iota$ è un'immersione infatti è localmente iniettiva ed è un omeomorfismo dato che abbiamo dotato $S$ della topologia di sottospazio. \\
+    Dimostriamo l'unicità della struttura differenziale, ovvero supponiamo che esista un altro atlante di $S$ per il quale l'inclusione è un embedding e dimostriamo che è compatibile con l'atlante appena definito. Sia $(W, \theta)$ una carta di questo atlante e $(V, \psi)$ una carta di $S$ come sopra definite, allora
+    \begin{align*}
+        \psi \circ \theta^{-1} : \theta(V \cap W) \longrightarrow \psi(V \cap W)
+    \end{align*}
+    Osserviamo che $\psi \circ \theta^{-1} = \pi \circ \vp|_V \circ \iota \circ \theta^{-1}$, ovvero è la composizione tra $\pi$ che è liscia e la rappresentazione locale di $\iota$, che è liscia per ipotesi. \\
+    Infine dimostriamo che $\psi \circ \theta^{-1}$ è un diffeomorfismo. Osserviamo che
+    \begin{align*}
+        \ker d\pi = \operatorname{span}\{x_{k + 1}, \dots, x_m\}
+    \end{align*}
+    mentre
+    \begin{align*}
+        \operatorname{range} d(\vp \circ \iota \circ \theta^{-1}) \subset \operatorname{span}\{x_1, \dots, x_k\}
+    \end{align*}
+    Pertanto la composizione è una mappa iniettiva, quindi anche suriettiva, allora un diffeomorfismo (locale).
+\end{proof}
+\begin{thm}
+    siano $M, N$ varietà differenziabili e $F : M \longrightarrow N$ un embedding, allora $F(M)$ è una sottovarietà embedded. 
+\end{thm}
+\begin{proof}
+    costruiamo un atlante slice per $F(M)$ in $N$. Per il \co{teorema del rango globale} \ref{ThmRankGlob}, per ogni $p \in M$ esiste $(U, \vp)$ carta di $M$ in $p$ e $(V, \psi)$ carta di $N$ in $F(p)$ tale che
+    \begin{align*}
+        \psi \circ F \circ \vp^{-1}(x_1, \dots, x_m) = (x_1, \dots, x_m, 0, \dots, 0)
+    \end{align*}
+    dato che per ipotesi $d_pF$ è iniettiva per ogni $p \in M$. $F(U)$ è aperto in $F(M)$, dato che per ipotesi $F$ è un omeomorfismo con l'immagine, pertanto esiste $W$ aperto di $N$ tale che $F(U) = F(M) \cap W$. Poniamo $\wt{W} = W \cap V$, e mostriamo che $(\wt{W}, \vp|_{\wt{W}})$ è una carta slice di $F(M)$. In particolare si ha che
+    \begin{align*}
+        \vp|_{\wt{W}}(F(M) \cap \wt{W}) \subset \vp|_{\wt{W}}(\wt{W}) \subset \operatorname{span}\{x_{m + 1}, \dots, x_n = 0\}
+    \end{align*}
+    ovvero è una carta slice.
+\end{proof}
+\begin{defn}
+    sia $M$ una varietà differenziabile, una \co{sottovarietà immersa di dimensione} $k$ è un sottoinsieme $S \subset M$ dotatato di una topologia e una struttura differenziale tale che l'inclusione è un'immersione. \\
+    È detta \co{debolmente embedded} se esiste una topologia e struttura differenziabile tali che l'immersione è un embedding debole.
+\end{defn}
+\begin{rmk}
+    siano $M, S$ varietà differenziabili e $F : S \longrightarrow M$ un'immersione iniettiva, allora possiamo dotare $F(S)$ di una topologia e una struttura differenziale tali che $F(S)$ è un sottovarietà immersa di $M$. \\
+    In particolare per farlo 'trasportiamo' la topologia e la struttura differenziale di $S$ su $F(S)$ tramite $F$. Definiamo la topologia $\tau$ su $F(S)$ come segue
+    \begin{align*}
+        \tau := \{A \subset F(S) : F^{-1}(A) \text{ è aperto}\}
+    \end{align*}
+    in questo modo $F$ è continua rispetto alla topologia $\tau$. Come carte di $F(S)$ scegliamo quelle della forma $(F(U), \vp \circ F^{-1})$, dove $(U, \vp)$ è una carta di $S$ e consideriamo l'inversa di $F$ dato che è un omeomorfismo con l'immagine. \\
+    Verifichiamo che con questa topologia e struttura differenziale l'inclusione è un'immersione, osserviamo che date $(F(U), \vp \circ F^{-1})$ carta di $F(S)$ e $(V, \psi)$ carta di $M$ si ha
+    \begin{align*}
+        \psi \circ \iota \circ F \circ \vp^{-1}
+    \end{align*}
+    che non è altro che la rappresentazione locale di $F$ rispetto alle strutture differenziali di $S$ e $M$, dato che l'inclusione non fa altro che restringere la mappa $\psi$.
+\end{rmk}
+\begin{thm}
+    siano $M, N$ varietà differenziabili, $F : M \longrightarrow N$ liscia con rango costante $k \leq n$ e $c \in F(M)$. Allora $F^{-1}(c) \subset M$ è una sottovarietà embedded di codimensione $k$.
+\end{thm}
+\begin{proof}
+    $F$ è liscia, pertanto $F^{-1}(c)$ è un sottoinsieme chiuso di $M$. Per il \co{teorema del rango globale} \ref{ThmRankGlob}, per ogni $p \in F^{-1}(c)$ esistono $(U, \vp)$ carta di $M$ in $p$ e $(V, \psi)$ carta di $N$ in $F(p) = c$ tali che
+    \begin{align*}
+        \psi \circ F \circ \vp^{-1}(x_1, \dots, x_m) = (x_1, \dots, x_k, 0, \dots, 0)
+    \end{align*}
+    Prendiamo come carta slice $(F^{-1}(c) \cap U, \psi \circ F)$, infatti
+    \begin{align*}
+        \psi \circ F(F^{-1}(c) \cap U) = \psi(c) \in \{x_{k + 1}, \dots, x_n = 0\}
+    \end{align*}
+\end{proof}
+\begin{defn}
+    siano $M, N$ varietà differenziabili e $F : M \longrightarrow N$, un punto $p \in M$ è detto \co{punto regolare} di $F$ se $d_pF : T_pM \longrightarrow T_{F(p)}N$ è suriettiva, altrimenti è detto \co{punto critico} di $F$. \\
+    Analogamente, diciamo che $c \in F(M)$ è un \co{valore regolare} di $F$ se $d_pF$ è suriettiva per ogni $p \in F^{-1}(c)$, altrimenti diciamo che $c$ è un \co{valore critico} di $F$.
+\end{defn}
+\begin{cor}
+    siano $M, N$ varietà differenziabili, $F : M \longrightarrow N$ liscia e $c \in F(M)$ un valore regolare per $F$, allora $F^{-1}(c)$ è una sottovarietà embedded di $M$.
+\end{cor}
+\begin{proof}
+    per ipotesi $\operatorname{rank}_pF = n$ per ogni $p \in F^{-1}(c)$, inoltre l'insieme
+    \begin{align*}
+        U := \{q \in M : \operatorname{rank}_qF = n\}
+    \end{align*}
+    è un aperto di $M$, pertanto possiamo applicare il teorema precedente per la restrizione di $F$ a $U$, $F|_U : U \longrightarrow N$.
+\end{proof}
+\begin{defn}
+    siano $M, M$ varietà differenziabili e $S \subset M$ una sottovarietà embedded. Una mappa liscia $F : M \longrightarrow N$ tale che $F^{-1}(c) = S$, con $c$ valore regolare di $F$, è detta \co{mappa di definizione}. Se $U \subset M$ è un aperto e $F : U \longrightarrow M$ è una mappa liscia tale che $S \cap U = F^{-1}(c)$ per qualche $c$ valore regolare di $F$, diciamo che $F$ è una \co{mappa di definizione locale} di $S$. \\
+    Infine, se $N = \R$ diciamo che $F : M \longrightarrow \R$ è una \co{funzione di definizione}.
+\end{defn}
+\begin{prop}
+    siano $M$ una varietà differenzabile e $S \subset M$ un sottoinsieme. $S$ è una sottovarietà embedded di dimensione $k$ se e solo se per ogni $p \in S$ esistono $U \subset M$ intorno aperto di $p$ e $F : U \longrightarrow \R^{n - k}$ mappa di definizione di locale di $F$.
+\end{prop}
+\begin{proof}
+    $(\leftarrow)$ ovvio perché è immediatamente definita una carta slice che rende l'inclusione un embedding. \\
+    $(\rightarrow)$ Supponiamo che $S \subset M$ sia una sottovarierà embedded e per ogni $p \in M$ costruiamo una mappa di definizione locale di $S$. Sappiamo che per ogni $p \subset S$ esiste $(U, \vp)$ carta $k$-slice tale che $\vp(S \cap U) \subset \{x_{k + 1}, \dots, x_n = 0\}$ (a meno di traslare). Poniamo
+    \begin{align*}
+        F : p \in U \mapsto (x_{k + 1}(p), \dots, x_n(p))
+    \end{align*}
+    dove come sempre denotiamo $\vp = (x_1, \dots, x_n)$. Allora $d_pF$ è suriettiva per ogni $p \in U$ e $S \cap U = F^{-1}(0)$, pertanto $F$ mappa di definizione locale.
+\end{proof}
+\begin{lemma}
+    siano $M, N$ varietà differenziabili, $S \subset M$ una sottovarietà embedded, $p \in S$, $U \subset M$ intorno aperto di $p$ e $F : U \longrightarrow N$ mappa di definizione locale. Allora
+    \begin{align*}
+        T_pS \cong \ker d_pF
+    \end{align*}
+    canonicamente.
+\end{lemma}
+\begin{proof}
+    per ipotesi sappiamo che l'inclusione $\iota : S \longrightarrow M$ è un embedding, pertanto $d_p\iota : T_pS \longrightarrow T_{\iota(p)}M$ è iniettiva, quindi possiamo identificare
+    \begin{align*}
+        T_pS \cong d_p\iota(T_pS) \subset T_{\iota(p)}M
+    \end{align*}
+    Mostriamo che $d_p\iota(T_pS) = \ker d_pF$. Notiamo che $F \circ \iota$ è la restrizione di $F$ a $S \cap U$ e $S \cap U = F^{-1}(c)$ per opportuno $c$ valore regolare di $F$. Segue che $F \circ \iota = c$ costantemente, pertanto $d_p(F \circ \iota) = 0$, allora
+    \begin{align*}
+        0 = d_p(F \circ \iota) = d_{\iota(p)}F \circ d_p\iota
+    \end{align*}
+    Pertanto $d_p\iota(T_pS) = \operatorname{Im}(d_p\iota) \subset \ker d_{\iota(p)}F$. Mostriamo ora che il sottospazio vettoriale $d_p\iota(T_pS)$ ha la stessa dimensione di $\ker d_{\iota(p)}F$ e che quindi sono uguali. Per ipotesi $c$ è un valore regolare di $F$, quindi sappiamo che $d_pF$ è suriettiva per ogni $p \in F^{-1}(c)$, allora
+    \begin{align*}
+        \dim \ker d_pF = \dim T_pM - \dim d_pF(T_pM)
+    \end{align*}
+    Sempre per suriettività di $d_pF$ si ha che $d_pF(T_pM) = T_{F(p)}N$, pertanto
+    \begin{align*}
+        \dim \ker d_pF &= \dim T_pM - \dim T_{F(p)}N \\
+        &= \dim M - \dim N \\
+        &= \dim S \\
+        &= \dim T_pS
+    \end{align*}
+    Quindi segue la tesi.
+\end{proof}
+\begin{cor}
+    siano $M, N$ varietà differenziabili, $S \subset M$ una sottovarietà immersa e $F : M \longrightarrow N$ liscia, allora anche $F|_S = F \circ \iota$ è liscia.
+\end{cor}
+\begin{cor}
+    siano $M, P$ varietà differenziabili, $S \subset M$ una sottovarietà immersa e $F : P \longrightarrow M$ continua, allora $F$ è liscia.
+\end{cor}
+\begin{proof}
+    segue immediatamente dalla \co{proprietà universale delle immersioni} \ref{PropUnivImm}.
+\end{proof}
+\begin{rmk}
+    se $S$ è debolmente embedded non serve supporre che $F$ sia continua.
+\end{rmk}
+\begin{defn}
+    siano $M$ una varietà differenziabile e $S \subset M$ una sottovarietà immersa, un campo vettoriale $X \in \fX(M)$ è detto \co{tangente} a $S$ se $X_p \in d_p\iota(T_pS)$ per ogni $p \in S$, dove $\iota : S \longrightarrow M$ è l'inclusione.
+\end{defn}
+\begin{prop}
+    siano $M$ una varietà differenziabile, $S \subset M$ una sottovarietà immersa e $X \in \fX(M)$, allora esiste un unico campo vettoriale su $S$ che sia $\iota$-correlato (inclusione) e lo denotiamo con $X|_S$.
+\end{prop}
+\begin{proof}
+    per ipotesi sappiamo che l'inclusione $\iota : S \longrightarrow M$ è immersione. Dato $X \in \fX(M)$, per ogni $p \in S$ poniamo
+    \begin{align*}
+        d_p\iota(Y_p) = X_p
+    \end{align*}
+    Osserviamo che la sezione $Y : S \longrightarrow TS$ è ben definita, infatti per ipotesi $d_p\iota$ è una mappa lineare iniettiva, pertanto esiste unico $Y_p \in T_pS$ tale che $d_p\iota(Y_p) = X_p$. \\
+    Mostriamo che $Y$ è una sezione liscia. Sappiamo che per ogni $p \in S$ esiste $U \subset S$ intorno aperto di $p$ tale che $\iota|_U$ è un embedding, ovvero $U \subset M$ è una sottovarietà embedded, pertanto esiste $(V, \psi)$ carta slice di $U \subset M$ tale che $p \in V$. Sia $f \in \C^\infty(V \cap U)$, sappiamo che esiste $\wt{f} \in \C^\infty(U)$ tale che $\wt{f}|_{V \cap U} = f|_{V \cap U}$. Allora
+    \begin{align*}
+        Y(f)(p) &= Y_p(\f) \\
+        &= Y_p(\wt{\f} \circ \iota|_U) \\
+        &= d_p\iota(Y_p)(\wt{\f}) \\
+        &= X_p(\wt{\f}) \\
+        &= X(\wt{f})(p)
+    \end{align*}
+    che è liscia per ipotesi, pertanto segue che anche $Y$ è una sezione liscia.
+\end{proof}
+\begin{cor}
+    siano $M$ una varietà differenziabile, $S \subset M$ una sottovarietà immersa e $X_1, X_2 \in \fX(M)$ tangenti a $S$, allora anche $[X_1, X_2]$ è tangente a $S$.
+\end{cor}
+\begin{proof}
+    sal risultato precedente sappiamo che esistono unici campi vettoriali su $S$ che sono $\iota$-correlati a $X_1, X_2$, pertanto la loro parentesi di Lie è $\iota$-correlata a $[X_1, X_2]$ per \ref{CorrParLie}.
+\end{proof}
+
+\chapter{Teoremi di Whitney}
+\begin{thm}[di immersione di Whitney]
+    sia $M$ una varietà differenziabile di dimensione $n$, allora esiste $\iota : M \longrightarrow \R^{2n + 1}$ embedding.
+\end{thm}
+\begin{thm}
+    sia $M$ una varietà differenziabile di dimensione $n$, allora esiste $\iota : M \longrightarrow \R^{2n}$ immersione.
+\end{thm}
+Dimostriamo una versione più debole del teorema di embedding di Whitney.
+\begin{thm}\label{WhitneyEmb}
+    sia $M$ una varietà differenziabile compatta, allora esiste $\iota : M \longrightarrow \R^N$ embedding per qualche $N \in \N$.
+\end{thm}
+\begin{proof}
+    consideriamo un atlante finito $\{(U_i, \vp_i)\}_{i \in I}$ di $M$ (esiste perché $M$ compatta) e la partizione dell'unità $(\rho_i)_{i \in I}$ subordinata al ricoprimento $(U_i)_{i \in I}$. Poniamo
+    \begin{align*}
+        F : p \in M \mapsto (\rho_1(p), \rho_1(p)\psi_1(p), \rho_2(p), \rho_2(p)\psi_2(p), \dots) \in \R^N
+    \end{align*}
+    con $N = |I|(|I| + 1)$. Mostriamo che $F$ è iniettiva, siano $p, q \in M$ tali che $F(p) = F(q)$, allora $\rho_i(p) = \rho_i(q)$ per ogni $i \in I$, inoltre, per definizione di partizione dell'unità, esiste $i_0 \in I$ tale che $\rho_{i_0}(p) \neq 0$, ovvero $p \in U_{i_0}$, e quindi anche $q \in U_{i_0}$. Segue che
+    \begin{align*}
+        \rho_{i_0}(p)\vp_{i_0}(p) = \rho_{i_0}(q)\vp_{i_0}(q)
+    \end{align*}
+    Quindi $\vp_{i_0}(p) = \vp_{i_0}(q)$, pertanto $p = q$ (dato che le carte sono biettive). \\
+    Controlliamo che $d_pF$ è iniettivo per ogni $p \in M$. Dato $v \in T_pM$ tale che $d_pF(v) = 0$ si ha che
+    \begin{align*}
+        0 = (\dots, d_p\rho_{i_0}(v), d_p\rho_{i_0}(v)\vp_{i_0}(p) + \rho_{i_0}(p)d_p\vp_{i_0}(v), \dots)
+    \end{align*}
+    ovvero $d_p\rho_{i_0}(v) = 0$ e quindi anche $d_p\vp_{i_0}(v) = 0$, ma allora $v = 0$ dato che $d_p\vp_{i_0} : T_pM \longrightarrow T_{\vp_{i_0}(p)}\R^n$ è un isomorfismo. \\
+    Infine, dato che $M$ è compatta si ha che $F(M) \subset \R^N$ è compatto, pertanto $F$ è chiusa e quindi $F^{-1} : F(M) \longrightarrow M$ è continua, quindi $F$ omeomorfismo.
+\end{proof}
+\begin{rmk}
+    nel caso di varietà complesse non esistono partizioni dell'unità olomorfe, infatti se una funzione olomorfa è nulla in un aperto del suo dominio segue che è identicamente nulla.
+\end{rmk}
+\begin{thm}[di Sard]
+    siano $U \subset \R^n$ e $V \subset \R^m$ aperti e $F : U \longrightarrow V$ una mappa liscia, allora l'insieme
+    \begin{align*}
+        V_{sing} := \{p \in V : p \text{ è valore singolare per } F\}
+    \end{align*}
+    ha misura di Lebesgue nulla.
+\end{thm}
+\begin{thm}\label{ThmRangGlob2}
+    siano $M, N$ varietà differenziabili e $F : M \longrightarrow N$ una mappa liscia con rango costante, allora: \\
+    \gr{1.} se $F$ è iniettiva si ha che $F$ è un'immersione. \\
+    \gr{2.} se $F$ è suriettiva si ha che $F$ è una sommersione. \\
+    \gr{3.} se $F$ è biettiva si ha che $F$ è un diffeomorfismo.
+\end{thm}
+\begin{proof}
+    fissiamo $r = \operatorname{rank} F$, $m = \dim M$ e $n = \dim n$. \\
+    $(1)$ Supponiamo $F$ iniettiva e dimostriamo che $d_pF$ è iniettiva per ogni $p \in M$. Per il teorema \ref{ThmRankGlob}, per ogni $p \in M$ esiste $(U, \vp)$ carta di $M$ in $p$ e $(V, \psi)$ carta di $N$ in $F(p)$ tali che
+    \begin{align*}
+        \psi \circ F \circ \vp^{-1}(x_1, \dots, x_m) = (x_1, \dots, x_m, 0, \dots, 0)
+    \end{align*}
+    dato che deve valere $r = m$ per iniettività di $F$ e dato che $\vp$ e $\psi$ sono diffeomorfismi. Inoltre, sempre perché $\vp$ e $\psi$ sono diffeomorfismi, si ha che
+    \begin{align*}
+        \operatorname{rank}_p F = \operatorname{rank} (\psi \circ F \circ \vp^{-1}) = m
+    \end{align*}
+    ovvero $d_pF$ iniettiva per ogni $p \in M$. \\
+    $(2)$ Assumiamo $F$ suriettiva e supponiamo per assurdo che $F$ non sia una sommersione, ovvero che $r < n$. Come prima, possiamo scrivere
+    \begin{align*}
+        \psi \circ F \circ \vp^{-1}(x_1, \dots, x_n) = (x_1, \dots, x_r, 0, \dots, 0)
+    \end{align*}
+    A meno di restringere le carte, possiamo supporre che $F(\overline{U}) \subset V$ sia compatto, osserviamo che
+    \begin{align*}
+        \psi(F(\overline{U})) \subset \{x_{r + 1}, \dots, x_m = 0\}
+    \end{align*}
+    ed ha parte interna vuota (come sottospazio topologico di $\R^m$), pertanto anche $F(\overline{U})$ ha parte interna vuota (dato che $\psi$ è un omeomorfismo). Dato che $M$ soddisfa il secondo assioma di numerabilità (per ipotesi), possiamo supporre che l'atlante sia numerabile, segue che
+    \begin{align*}
+        N = F(M) = \bigcup_i F(\overline{U}_i)
+    \end{align*}
+    unione numerabile di chiusi con interno vuoto, ovvero $N$ è uno spazio topologico di \co{prima categoria}, quindi, per il \co{lemma di Baire}, $N$ ha parte interna vuota, ma ciò è assurdo. \\
+    $(3)$ Segue da $(2) + (1)$.
+\end{proof}
+
+\section{Esercizi}
+\gr{1.} Siano $M$ una varietà differenziabile, $S \subset M$ un'ipersuperficie, $U \subset S$ un aperto e $f_1, f_2 : U \longrightarrow \R$ funzioni di definizione locale, dimostrare che esiste $h : U \longrightarrow \R$ mai nulla tale che $f_1 = hf_2$. \\
+
+\gr{2.} Sia $S \subset \R^n$ un'ipersuperficie, mostrare che esiste $f : \R^n \longrightarrow \R$ funzione di definizione globale. \\
+
+\gr{3.} Dimostrare il risultato precedente per $M$ varietà differenziabile generica. \\
+
+\gr{4.} Siano $M$ una varietà differenziabile e $S \subset M$ una sottovarietà immersa, dimostrare che per ogni $p \in S$ esiste $U$ intorno aperto di $p$ tale che $\iota|_U$ è un embedding, ovvero che ogni sottovarietà immersa è localmente una sottovarietà embedded. \\
+
+\gr{5.} Siano $M$ una varietà differenziabile, $S$ una sottovarietà embedded, $(U, \vp)$ una carta slice di $M$ e $f \in \C^\infty(S \cap U)$, dimostrare che esiste $\wt{f} \in \C^\infty(U)$ tale che $\wt{f}|_{S \cap U} = f$.
+
+\chapter{Sottogruppi di Lie}
+\begin{prop}\label{OmomGrupLie}
+    siano $G, H$ gruppi di Lie e $F : G \longrightarrow H$ un omomorfismo di gruppi di Lie, allora $F$ ha rango costante.
+\end{prop}
+\begin{proof}
+    sia $g \in G$ e poniamo $r = \operatorname{rank}_pF$, ricordiamo che che
+    \begin{align*}
+        F \circ L_g = L_{F(g)} \circ F
+    \end{align*}
+    Pertanto
+    \begin{align*}
+        d_e(F \circ L_g) = d_gF \circ d_eL_g = d_gL_{F(g)} \circ d_eF = d_e(L_{F(g)} \circ F)
+    \end{align*}
+    Segue che $\operatorname{rank}_gF = \operatorname{rank}_eF$ per ogni $g \in G$ dato che $L$ è un isomorfismo di gruppi di Lie, quindi il suo differenziale in ogni punto è un isomorfismo di spazi vettoriali.
+\end{proof}
+\begin{cor}
+    un omomorfismo biettivo di gruppi di Lie è sempre un isomorfismo di gruppi di Lie.
+\end{cor}
+\begin{defn}
+    sia $G$ un gruppo di Lie, un \co{sottogruppo di Lie} è un sottogruppo algebrico di $G$ dotato di una topologia e una struttura differenziale che lo rendono un gruppo di Lie e una sottovarietà immersa di $G$.
+\end{defn}
+\begin{prop}
+    siano $G$ un gruppo di Lie e $H \subset G$ un sottogruppo algebrico debolmente embedded, allora $H$ è un sottogruppo di Lie.
+\end{prop}
+\begin{proof}
+    mostriamo che con la struttura di debolmente embedded $H$ è un gruppo di Lie. Sappiamo che la moltiplicazione $m : G \times G \longrightarrow G$ è liscia, inoltre sappiamo che la sua restrizione su $H$ $m : H \times H \longrightarrow H$ è chiusa algebricamente, dato che $H$ è un sottogruppo algebrico. Infine, dato che $H$ è debolmente embedded, segue dalla \co{proprietà universale degli embedding deboli} che la restrizione su $H$ della moltiplicazione (che non è altro che la precomposizione con l'inclusione) è ancora una mappa liscia, stesso vale per l'operazione di inversione, pertanto $H$ è un sottogruppo di Lie.
+\end{proof}
+\begin{prop}
+    siano $G, H$ gruppi di Lie e $F : G \longrightarrow H$ un omomorfismo di gruppi di Lie, allora $\ker F = F^{-1}(e)$ è una sottogruppo di Lie chiuso ed embedded.
+\end{prop}
+\begin{proof}
+    da \ref{OmomGrupLie} sappiamo che $F$ ha rango costante, pertanto $F^{-1}(e)$ è una sottovarietà embedded, quindi, per la proposizione precedente, si ha che $F^{-1}(e)$ è un sottogruppo di Lie chiuso (preimmagine di un chiuso tramite mappa continua) ed embedded.
+\end{proof}
+\begin{prop}
+    siano $G$ un gruppo di Lie e $H \subset G$ un sottogruppo di Lie embedded, allora $H \subset G$ è un chiuso (rispetto alla topologia di $G$).
+\end{prop}
+\begin{proof}
+    mostriamo che $H$ è chiuso per successioni. Poniamo
+    \begin{align*}
+        F : G \times G \longrightarrow G \qquad F : (g_1, g_2) \mapsto g_1^{-1}g_2
+    \end{align*}
+    Sia $(h_k)_{k \in \N} \subset H$ una successione convergente a $h \in G$, mostriamo che $h \in H$. Dato che $G$ è un gruppo di Lie sappiamo che $F$ è liscia, sia $(U, \vp)$ una carta slice di $G$ in $e$ e sia $V \subset U$ intorno aperto di $e$ tale che $e \in V \subset \overline{V} \subset U$ con $V$ relativamente compatto (a meno di restringere le carte). Per continuità di $F$, esiste $W$ intorno aperto di $e$ tale che
+    \begin{align*}
+        F(W \times W) \subset V \subset \overline{V}
+    \end{align*}
+    Osserviamo che $h^{-1}h_k \rightarrow e$, per $k \rightarrow \infty$, pertanto definitivamente si ha che $h^{-1}h_k \in W$ e, per continuità di $F$, definitivamente si ha che $F(h^{-1}h_k, h^{-1}h_s) = h^{-1}_kh_s \in V$, pertanto anche
+    \begin{align*}
+        \lim_s h^{-1}_kh_s = h^{-1}_kh \in \overline{V} \subset U
+    \end{align*}
+    dato che è un compatto. Infine, osserviamo che $\overline{V} \cap H$ è chiuso in $U$, dato che viene mappato in un chiuso in $\vp(U)$ dalla carta slice, segue che $h^{-1}_kh \in H$, pertanto per la legge di gruppo si ha che
+    \begin{align*}
+        h = h_k(h^{-1}_kh) \in H
+    \end{align*}
+    ovvero la tesi.
+\end{proof}
+\begin{prop}
+    siano $G$ un gruppo di Lie e $H$ un sottogruppo di Lie, alloraì la sottoalgebra di Lie $\iota_*(Lie(H))$ è canonicamente isomorfa a $Lie(H)$.
+\end{prop}
+\begin{proof}
+    sappiamo che $\iota : H \longrightarrow G$ è un'immersione, pertanto il differenziale di $\iota$ è iniettivo e applichiamo il teorema \ref{ThmRankGlob}.
+\end{proof}
+
+\chapter{Azione di gruppi}
+\begin{defn}
+    siano $G$ un gruppo e $X$ un insieme, un'\co{azione sinistra} del gruppo $G$ su $X$ è una mappa
+    \begin{align*}
+        \theta : G \times X \longrightarrow X \qquad \theta : (g, x) \mapsto \theta(g, x) =: g \cdot x
+    \end{align*}
+    che soddisfa le seguenti proprietà: \\
+    \gr{1.} si ha $g_1 \cdot (g_2 \cdot x) = (g_1 \cdot g_2) \cdot x$ per ogni $g_1, g_2 \in G$ e ogni $x \in X$ (legge di gruppo). \\
+    \gr{2.} $e \cdot x = x$ per ogni $x \in X$. \\
+    Analogamente si definisce un'\co{azione destra}. \\
+    Fissato $g \in G$, denotiamo con $\theta_g$ la mappa
+    \begin{align*}
+        \theta_g : X \longrightarrow X \qquad \theta_g : x \mapsto g \cdot x
+    \end{align*}
+    Osserviamo che $\theta_g \circ \theta_{g^{-1}} = \id_X$.
+\end{defn}
+\begin{defn}
+    siano $G$ un gruppo di Lie, $M$ una varietà differenziabile e $\theta : G \times M \longrightarrow M$ un'azione del gruppo $G$ su $M$. Diciamo che $\theta$ è liscia (continua) se è liscia (continua) come mappa tra varietà differenziabili (nella struttura di prodotto di varietà per il dominio).
+\end{defn}
+\begin{rmk}
+    se $\theta$ è liscia si ha che $\theta_g : X \longrightarrow X$ è un diffeomorfismo (omeomorfismo) per ogni $g \in G$.
+\end{rmk}
+\begin{defn}
+    siano $G$ un gruppo di Lie, $M$ una varietà differenziabile e $\theta : G \times M \longrightarrow M$ un'azione. Introduciamo un po' di terminologia: \\
+    \gr{1.} dato $x \in X$ definiamo l'insieme
+    \begin{align*}
+        Gx := \{g \cdot x \in X : g \in G\}
+    \end{align*}
+    detto \co{orbita} di $x$. \\
+    \gr{2.} dato $x \in X$ definiamo l'insieme
+    \begin{align*}
+        G_x := \{g \in G : g \cdot x = x\}
+    \end{align*}
+    detto \co{stabilizzatore} di $x$. \\
+    \gr{3.} diciamo che l'azione è \co{transitiva} se per ogni $x, y \in X$ esiste $g \in G$ tale che $g \cdot x = y$. In tal caso esiste un'unica orbita, infatti $Gx = X$ per ogni $x \in X$. \\
+    \gr{4.} diciamo che l'azione è \co{fedele} se l'unico elemento che fissa tutto $X$ è l'elemento neutro $e$ del gruppo, ovvero se $\theta_g = \id_X$ se e solo se $g = e$. \\
+    \gr{5.} diciamo che l'azione è \co{libera} se l'unico $g \in G$ tale che $\theta_g$ ha punti fissi è l'elemento neutro $e \in G$, ovvero se $G_x = \{e\}$ per ogni $x \in X$.
+\end{defn}
+\begin{ex}
+    \gr{1.} $GL_n(\R)$ agisce su $\R^n$ come segue
+    \begin{align*}
+        \theta : GL_n(\R) \times \R^n \longrightarrow \R^n \qquad \theta : (A, x) \mapsto Ax
+    \end{align*}
+    dove $Ax$ è la moltiplicazione matrice-vettore. \\
+    \gr{2.} $O_n(\R)$ agisce su $S^{n - 1}$ come segue
+    \begin{align*}
+        \theta : O_n(\R) \times S^{n - 1} \longrightarrow S^{n - 1} \qquad \theta : (A, x) \mapsto Ax
+    \end{align*}
+    dove come prima $Ax$ è la moltiplicazione matrice-vettore e osserviamo che $\|Ax\| = \|x\|$, pertanto $Ax \in S^{n - 1}$. \\
+    \gr{3.} $\Z^2$ agisce su $\R^2$ tramite traslazioni discrete, ovvero
+    \begin{align*}
+        \theta : \Z^2 \times \R^2 \longrightarrow \R^2 \qquad \theta : ((m, n), (x, y)) \mapsto (x + m, y + n)
+    \end{align*}
+\end{ex}
+\begin{defn}
+    siano $X, Y$ insiemi, $G$ un gruppo, $\theta, \vp$ azioni di $G$ su $X$ e $Y$ rispettivamente e $F : X \longrightarrow Y$. Diciamo che $F$ è \co{equivariante} (rispetto alle azioni) se per ogni $x \in X$ e ogni $g \in G$ si ha
+    \begin{align*}
+        F(g \cdot x) = g \cdot F(x)
+    \end{align*}
+    ovvero se $F \circ \theta_g = \vp_g \circ F$.
+\end{defn}
+\begin{lemma}\label{EquivRangoCst}
+    siano $M, N$ varietà differenziabili, $G$ un gruppo di Lie, $\theta, \vp$ azioni lisce su $M$ e $N$ rispettivamente, con $\theta$ transitiva, e $F : M \longrightarrow N$ una mappa liscia equivariante, allora $F$ ha rango costante.
+\end{lemma}
+\begin{proof}
+    sia $p \in M$, dato $q \in M$, per ipotesi di transitività di $\theta$, esiste $g \in G$ tale che $\theta_g(p) = q$. Inoltre, $F$ è equivariante, pertanto $F \circ \theta_g = \vp_g \circ F$, quindi
+    \begin{align*}
+        d_qF \circ d_p\theta_g = d_{\theta_g(p)}F \circ d_p\theta_g = d_{F(p)}\vp_g \circ d_pF
+    \end{align*}
+    Dato che $\theta_g$ e $\vp_g$ sono diffeomorfismi segue che $d_p\theta_g$ e $d_{F(p)}\vp_g$ sono isomorfismi di spazi vettoriali, pertanto $\operatorname{rank}_p F = \operatorname{rank}_q F$, ovvero $F$ ha rango costante.
+\end{proof}
+\begin{defn}
+    siano $X$ un insieme, $G$ un gruppo e $\theta$ un'azione di $G$ su $X$, dato $x \in X$ definiamo la mappa
+    \begin{align*}
+        \theta^x : G \longrightarrow X \qquad \theta^x : g \mapsto g \cdot x
+    \end{align*}
+    detta \co{orbit map}.
+\end{defn}
+\begin{rmk}
+    si ha che $\theta^x(G) = Gx$, inoltre $(\theta^x)^{-1}(\{x\}) = G_x$, infatti
+    \begin{align*}
+        (\theta^x)^{-1}(\{x\}) = \{g \in G : g \cdot x = x\} = G_x
+    \end{align*}
+\end{rmk}
+\begin{prop}
+    siano $M$ una varietà differenziabile, $G$ un gruppo di Lie e $\theta$ un'azione liscia di $G$ su $M$, allora per ogni $p \in M$ si ha che $\theta^p : G \longrightarrow M$ è una mappa liscia con rango costante. Inoltre, se $G_p = \{e\}$ si ha che $\theta^p$ è un'immersione iniettiva, pertanto $\theta^p(G)$ è una sottovarietà immersa di $M$.
+\end{prop}
+\begin{proof}
+    ovviamente $\theta^p$ è liscia (dato che $\theta$ è liscia per ipotesi). Mostriamo che $\theta^p$ è equivariante, ovvero che $\theta^p \circ \theta_g = \theta_g \circ \theta^p$. In particolare si ha che
+    \begin{align*}
+        \theta^p \circ \theta_g(h) = \theta^p(gh) = (gh)p = g(hp) = \theta_g \circ \theta^p(h)
+    \end{align*}
+    per ogni $g, h \in G$, ovvero $\theta^p$ equivariante e, per il lemma \ref{EquivRangoCst}, segue che $\theta^p$ ha rango costante. \\
+    Supponiamo ora che $G_p = \{e\}$, ovvero che $\theta^p(g) = p$ se e solo se $g = e$, e consideriamo $g, h \in G$ tali che $\theta^p(g) = \theta^p(h)$, segue che $gp = hp$, ovvero $h^{-1}g = p$, quindi per ipotesi $h^{-1}g = e$ e per unicità dell'inverso in $G$ segue che $h = g$, pertanto $\theta^p$ è iniettiva. Dal teorema \ref{ThmRangGlob2} segue che $\theta^p$ è un'immersione (iniettiva).
+\end{proof}
+\begin{rmk}
+    anche se non supponiamo $G_p = \{e\}$ si ha che $\theta^p$ è un'immersione.
+\end{rmk}
+\begin{defn}
+    siano $G$ un gruppo di Lie, $M$ una varietà topologica e $\theta$ un'azione continua di $G$ su $M$, diciamo che $\theta$ è un'\co{azione propria} se la seguente mappa
+    \begin{align*}
+        \wt{\theta} : G \times M \longrightarrow M \times M \qquad \wt{\theta} : (g, p) \mapsto (gp, p)
+    \end{align*}
+    è propria nel senso di mappa tra spazi topologici (topologia prodotto).
+\end{defn}
+\begin{prop}
+    siano $G$ un gruppo di Lie, $M$ una varietà topologica e $\theta$ un'azione continua del gruppo $G$ su $M$, allora le seguenti sono equivalenti: \\
+    \gr{1.} $\theta$ è un'azione propria. \\
+    \gr{2.} se $(p_n)_n \subset M$ è una successione convergente a $p \in M$ e $(g_n)_n \subset G$ è una successione tale che $(g_n \cdot p_n)_n \subset M$ è ancora una successione convergente si ha che $(g_n)_n$ ammette sottosuccessione convergente in $G$. \\
+    \gr{3.} per ogni $K \subset M$ compatto, l'insieme
+    \begin{align*}
+        G_K := \{g \in G : gK \cap K \neq \emptyset\}
+    \end{align*}
+    è compatto in $G$.
+\end{prop}
+\begin{proof}
+    $(1 \rightarrow 2)$ supponiamo $g_n \cdot p_n \rightarrow q \in M$. Siano $U \subset M$ intorno aperto relativamente compatto di $p$ e $V \subset M$ intorno aperto relativamente compatto di $q$, allora $(p_n, g_np_n) \in U \times V$ definitivamente. Segue che $(p_n, g_n) \in \wt{\theta}^{-1}(\overline{U \times V})$ definitivamente, che è un compatto, dato che per ipotesi $\wt{\theta}$ è una mappa propria, pertanto $(g_n)_n$ è relativamente compatto in $\overline{V}$, ovvero ammette sottosuccessione convergente in $\overline{V}$. \\
+    $(2 \rightarrow 3)$ Mostriamo che $G_K$ è compatto per successioni, pertanto consideriamo $(g_n)_n \subset G_K$ e mostriamo che ammette una sottosuccessione convergente a $g \in G$ e mostriamo che $g \in G_K$. Per definizione di $G_K$, per ogni $n \in \N$ esiste $p_n \in K$ tale che $g_n^{-1}p_n \in K$ (ovvero $p_n \in g_nK$). Dato che $K$ è compatto, possiamo supporre (a meno di estrarre un'opportuna sottosuccessione) che $(g_n^{-1}p_n)_n \subset K$ sia convergente a $q \in K$. Per ipotesi $(g_n^{-1})_n \subset G_K$ ammette sottosuccessione convergente $(g_{n_k}^{-1})_k$ e quindi anche la sottosuccessione $(g_{n_k})_k$ è convergente a $g \in G$ (per continuità dell'operazione di inversione), inoltre $g \in G_K$, dato che $g_n^{-1}p_n$ converge in $K$ stesso. \\
+    $(3 \rightarrow 1)$ Sia $Q \subset M \times M$ compatto, mostriamo che $\wt{\theta}^{-1}(Q) \subset G \times M$ è compatto. Sappiamo che $\wt{\theta}^{-1}(Q)$ è un chiuso, dato che preimmagine di un chiuso (compatto in un $T_2$) di un chiuso tramite una mappa continua (per ipotesi). Poniamo
+    \begin{align*}
+        K := \pi_1(Q) \cup \pi_2(Q)
+    \end{align*}
+    dove $\pi_1, \pi_2$ sono le proiezioni sulla prima e seconda componente rispettivamente. Osserviamo che $K$ è compatto (unione finita di immagini di compatti tramite mappe continue), inoltre $Q \subset K \times K$, pertanto
+    \begin{align*}
+        \wt{\theta}^{-1}(Q) &\subset \wt{\theta}^{-1}(K \times K) \\
+        &= \{(g, p) \in G \times M : p \in K, g \cdot p \in K\} \\
+        &= G_K \times K
+    \end{align*}
+    ovvero è compatto (chiuso in un compatto, $G_K$ compatto per ipotesi).
+\end{proof}
+\begin{rmk}
+    se $G$ è compatto, ogni azioni di $G$ su $M$ è propria, infatti ogni $(g_n)_n \subset G$ è automaticamente relativamente compatta.
+\end{rmk}
+\begin{lemma}
+    siano $G$ un gruppo di Lie, $M$ una varietà differenziabile, $p \in M$ e $\theta$ un'azione continua e propria di $G$ su $M$, allora $\theta^p : G \longrightarrow M$ è una mappa propria.
+\end{lemma}
+\begin{proof}
+    sia $K \subset M$ compatto, allora
+    \begin{align*}
+        (\theta^p)^{-1}(K) &= \{g \in G : g \cdot p \in K\} \\
+        &\subset \{g \in G : g \cdot p \in K \cup \{p\}\} \\
+        &= G_{K \cup \{p\}}
+    \end{align*}
+    Pertanto $(\theta^p)^{-1}(K) \subset G_{K \cup \{p\}}$ è un chiuso in un compatto $T_2$, quindi è compatto.
+\end{proof}
+\begin{cor}
+    siano $G$ un gruppo di Lie, $M$ una varietà differenziabile, $p \in M$ e $\theta$ un'azione liscia e propria di $G$ su $M$, allora se $G_p = \{e\}$ si ha che $\theta^p$ è un embedding.
+\end{cor}
+
+\chapter{Quozienti di azioni di gruppi}
+\begin{defn}
+    siano $G$ un gruppo di Lie, $M$ una varietà differenziabile, $p, q \in M$ e $\theta$ un'azione liscia di $G$ su $M$. Poniamo $p \sim q$ se e solo se esiste $g \in G$ tale che $q = gp$. \\
+    $\sim$ è una relazione di equivalenza. Infatti $p \sim p$, dato che $p = ep$, ovvero $\sim$ simmetrica; se $p \sim q$ si ha che $q \sim p$, dato che se $q = gp$ si ha $p = g^{-1}q$, ovvero $\sim$ riflessiva; infine se $p \sim q$ e $q \sim s$, ovvero esiste $h \in G$ tale che $s = hq$, si ha che $s = (hg)p$, quindi $p \sim s$, ovvero $\sim$ transitiva. \\
+    Denotiamo con $M/G$ lo spazio quoziente $M/\sim$ che dotiamo della topologia quoziente. Infine denotiamo con $\pi : M \longrightarrow M/G$ la proiezione canonica $p \mapsto [p]$.
+\end{defn}
+\begin{lemma}
+    siano $G$ un gruppo di Lie, $M$ una varietà differenziabile e $\theta$ un'azione liscia e propria di $G$ su $M$, allora la proiezione canonica $\pi : M \longrightarrow M/G$ è una mappa aperta.
+\end{lemma}
+\begin{proof}
+    $M/G$ è dotato della topologia quoziente, ovvero la topologia meno fine che rende continua la proiezione canonica
+    \begin{align*}
+        \tau := \{U \in M/G : \pi^{-1}(U) \subset M \text{ è aperto}\}
+    \end{align*}
+    Allora
+    \begin{align*}
+        \pi^{-1}(\pi(U)) = \bigcup_{g \in G} \theta_g(U)
+    \end{align*}
+    è $\theta_g$ è un omeomorfismo per ogni $g \in G$, pertanto $\pi^{-1}(\pi(U))$ è un aperto, segue che $\pi(U)$ è aperto nella topologia quoziente.
+\end{proof}
+\begin{lemma}
+    siano $G$ un gruppo di Lie, $M$ uno spazio topologico e $\theta$ un'azione continua propria di $G$ su $M$, allora $M/G$ è $T_2$.
+\end{lemma}
+\begin{proof}
+    per definizione $\wt{\theta} : G \times M \longrightarrow M \times M$ è una mappa propria. Consideriamo $[p], [q] \in M/G$ tali che $[p] \neq [q]$, allora non esiste $g \in G$ tale che $p = gq$, ovvero $q \not\in Gp$ (orbita di $p$). Osserviamo che
+    \begin{align*}
+        C := \wt{\theta}(G \times M) = \{(p, gp) : p \in M, g \in G\} \subset M \times M
+    \end{align*}
+    Pertanto, deve valere $(p, q) \not\in C$. $C$ è un chiuso ($\wt{\theta}$ mappa continua e propria), pertanto $(M \times M) \setminus C$ è un aperto e $(p, q) \in (M \times M) \setminus C$. Allora esistono $U \subset M$ intorno aperto di $p$ e $V \subset M$ intorno aperto di $q$ tali che $U \times V \subset (M \times M) \setminus C$ è un intorno aperto di $(p, q)$ e $U \cap V = \emptyset$. \\
+    Inoltre, per il lemma precedente, sappiamo che $\pi(U)$ e $\pi(V)$ sono aperti in $M/G$ tali che $p \in \pi(U)$ e $q \in \pi(V)$. Notiamo che $\pi(U) \cap \pi(V) = \emptyset$ proprio per come abbiamo costruito $C$. 
+\end{proof}
+\begin{thm}\label{VarQuoziente}
+    siano $G$ un gruppo di Lie, $M$ una varietà differenziabile e $\theta$ un'azione liscia, propria e libera di $G$ su $M$. Allora esiste unica struttura differenziabile su $M/G$ compatibile con la topologia quoziente e tale che la proiezione canonica $\pi : M \longrightarrow M/G$ è una sommersione. Inoltre $\dim M/G = \dim M - \dim G$.
+\end{thm}
+\begin{proof}[Dimostrazione (idea)]
+    costruire carte slice per le orbit map, che sono sottovarietà embedded.
+\end{proof}
+\begin{rmk}
+    un caso speciale è quello in cui $G$ è un gruppo discreto, pertanto $\dim G = 0$, allora $\dim M/G = \dim M$.
+\end{rmk}
+\begin{thm}
+    siano $G$ un gruppo di Lie discreto, $M$ una varietà differenziabile e $\theta$ un'azione liscia, propria e libera di $G$ su $M$. Allora esiste unica struttura differenziabile su $M/G$ compatibile con la topologia quoziente tale che la proiezione canonica $\pi$ è una sommersione e un rivestimento liscio.
+\end{thm}
+\begin{proof}
+    omessa.
+\end{proof}
+
+\section{Esercizi}
+\gr{1.} Sia $G$ un gruppo di Lie discreto, $M$ una varietà differenziabile e $\theta$ un'azione liscia e propria di $G$ su $M$. Dimostrare che $g$ è un'azione libera se e solo se: \\
+\gr{1.} per ogni $p \in M$ esiste $U \subset M$ intorno aperto di $p$ tale che $gU \cap U = \emptyset$ per ogni $g \in G \setminus \{e\}$. \\
+\gr{2.} per ogni $p, q \in M$ tali che $\pi(p) \neq \pi(q)$ esistono $U, V \subset M$ intorni aperti di $p$ e $q$ rispettivamente tali che $gU \cap V = \emptyset$ per ogni $g \in G$.
+
+
+\chapter{Algebra tensoriale}
+Dati $V, W$ spazi vettoriali su un campo $\K$ di dimensione finita, vogliamo definire un nuovo spazio vettoriale, che denoteremo con $V \otimes W$, i cui elementi saranno somme finite di termini del tipo $v \otimes w$, dove $v \in V$ e $w \in W$, con le seguenti proprietà: \\
+\gr{1.} $\lambda(v \otimes w) = (\lambda v) \otimes w = v \otimes (\lambda w)$ per ogni $\lambda \in \K$ e ogni $v \otimes w \in V \otimes W$. \\
+\gr{2.} $(v_1 + v_2) \otimes w = v_1 \otimes w + v_2 \otimes w$ e analogamente sulla seconda 'entrata' per ogni $v_1, v_2 \in V$ e ogni $w \in W$.
+\begin{defn}
+    siano $S$ un insieme e $\K$ un campo, una \co{combinazione lineare formale} è una scrittura del tipo
+    \begin{align*}
+        \sum_{i = 1}^n a_is_i
+    \end{align*}
+    dove $a_1, \dots, a_n \in \K$, $s_1, \dots, s_n \in S$ e la somma ha un nnumero finito di termini.
+\end{defn}
+\begin{defn}
+    siano $S$ un insieme e $\K$ un campo, lo \co{spazio vettoriale libero su} $S$ è lo spazio vettoriale $\F(S)$ i cui elementi sono somme formali di elementi in $S$ con coefficienti in $\K$, dotato delle operazioni
+    \begin{align*}
+        \sum_{i = 1}^n a_is_i + \sum_{j = 1}^m b_js_j = \sum_{i = 1}^n (a_i + b_i)s_i
+    \end{align*}
+    dove supponiamo $m < n$ e estendiamo la somma con termini $0 \cdot s$ per far combaciare la cardinalità (termini nulli). Mentre, dato $\lambda \in \K$ poniamo
+    \begin{align*}
+        \lambda\sum_{i = 1}^n a_is_i = \sum_{i = 1}^n (\lambda a_i)s_i
+    \end{align*}
+\end{defn}
+\begin{rmk}
+    è ben definita l'inclusione
+    \begin{align*}
+        \iota : S \longrightarrow \F(S) \qquad \iota : s \mapsto 1 \cdot s
+    \end{align*}
+    dove $1$ è l'elemento neutro del prodotto in $\K$.
+\end{rmk}
+\begin{defn}
+    siano $V_1, \dots, V_k$ spazi vettoriali su un campo $\K$ e consideriamo lo spazio vettoriale libero generato da $V_1 \times \dots \times V_k$ sul campo $\K$. Sia
+    \begin{align*}
+        R \subset \F(V_1 \times \dots \times V_k)
+    \end{align*}
+    il sottospazio vettoriale generato da
+    \begin{gather*}
+        (v^1, \dots, av^i, \dots, v^k) - a(v^1, \dots, v^i, \dots, v^k) \\
+        (v^1, \dots, v^j_1 + v^j_2, \dots, v^k) - (v^1, \dots, v^j_1, \dots, v^k) - (v^1, \dots, v^j_2, \dots, v^k)
+    \end{gather*}
+    per ogni $(v^1, \dots, v^k) \in \F(S)$ e ogni $a \in \K$.
+\end{defn}
+\begin{defn}
+    definiamo lo spazio vettoriale $V_1 \otimes \dots \otimes V_k$ come segue
+    \begin{align*}
+        V_1 \otimes \dots \otimes V_k = \F(V_1 \times \dots \times V_k)/R
+    \end{align*}
+    e chiamiamo i suoi elementi \co{tensori}.
+\end{defn}
+\begin{rmk}
+    è ben definita la proiezione canonica $\pi : V_1 \times \dots \times V_k \longrightarrow V_1 \otimes \dots \otimes V_k$, data da
+    \begin{align*}
+        \pi((v_1, \dots, v_k)) = [\iota(v_1, \dots, v_k)]_R =: v_1 \otimes \dots \otimes v_k
+    \end{align*}
+    Notiamo che
+    \begin{align*}
+        v_1 \otimes \dots \otimes av_i \otimes \dots \otimes v_k = a(v_1 \otimes \dots \otimes v_i \otimes \dots \otimes v_k)
+    \end{align*}
+    Infatti la loro differenza è proprio un elemento di $R$. \\
+    I tensori della forma $v_1 \otimes \dots \otimes v_k$ per qualche $(v_1, \dots, v_k) \in V_1 \times \dots \times V_k$ sono detti \co{tensori semplici}. In generale, gli elementi dello spazio prodotto tensoriale $V_1 \otimes \dots \otimes V_k$ sono della forma
+    \begin{align*}
+        \sum_{i = 1}^n a_i(v^i_1 \otimes \dots \otimes v^i_k)
+    \end{align*}
+    somme finite.
+\end{rmk}
+\begin{thm}\label{PropUnivProdTens}
+    siano $V_1, \dots, V_k, W$ spazi vettoriali su $\K$, allora per ogni $f : V_1 \times \dots \times V_k \longrightarrow W$ multilineare esiste unica $\wt{f} : V_1 \otimes \dots \otimes V_k \longrightarrow W$ lineare tale che $f = \wt{f} \circ \pi$.
+\end{thm}
+\begin{proof}
+    sia $f : V_1 \times \dots \times V_k \longrightarrow W$ lineare e estendiamola a una funzione lineare $g$ definita su $\F(V_1 \times \dots \times V_k)$. In particolare, per ogni $\sum a_i(v_1^i, \dots, v_k^i) \in \F(V_1 \times \dots \times V_k)$ poniamo
+    \begin{align*}
+        g\left(\sum_{i = 1}^n a_i(v_1^i, \dots, v_k^i)\right) = \sum_{i = 1}^n a_if((v_1^i, \dots, v_k^i))
+    \end{align*}
+    dove omettiamo il passaggio con l'inclusione. Si vede immediatamente che $g$ è lineare e unica e che soddisfa $f = g \circ \iota$. \\
+    Osserviamo che $ker g \subset R$, per multilinearità di $f$, pertanto esiste unica estensione lineare di $g$ a $V_1 \otimes \dots \otimes V_k$ e la denotiamo con $\wt{f}$.
+\end{proof}
+\begin{cor}
+    dati $V_1, \dots, V_k$ spazi vettoriali su $\K$ si ha che $(V_1 \otimes \dots \otimes V_k)^* \cong ML(V_1 \times \dots \times V_k, \K)$.
+\end{cor}
+\begin{proof}
+    per la \co{proprietà universale del prodotto tensoriale} \ref{PropUnivProdTens}, per ogni $f \in ML(V_1 \times \dots \times V_k, \K)$ esiste unica $\vp \in (V_1 \otimes \dots \otimes V_k)^*$ tale che $f = \vp \circ \pi$, pertanto l'isomorfismo è $f \mapsto \vp$.
+\end{proof}
+\begin{prop}
+    siano $V_1, \dots, V_k$ spazi vettoriali di dimensione finita su $\K$, $n_j = \dim V_j$ e $(v^j_i)_{i = 1, \dots, n_j}$ base di $V_j$ per ogni $j = 1, \dots, k$, allora la famiglia
+    \begin{align*}
+        ((v^1_{i_1} \otimes \dots \otimes, v^k_{i_k}))_{1 \leq i_j \leq n_j}
+    \end{align*}
+    è una base di $V_1 \otimes \dots \otimes V_k$.
+\end{prop}
+\begin{proof}
+    per definizione, gli elementi di $V_1 \otimes \dots \otimes V_k$ sono combinazioni lineari finite di tensori semplici. Tutti i tensori semplici sono generati da elementi della famiglia
+    \begin{align*}
+        ((v_{i_1}^1 \otimes \dots \otimes v_{i_k}^k))_{1 \leq i_j \leq n_j}
+    \end{align*}
+    Dimostriamo che gli elementi di questa famiglia sono linearmente indipendenti. Poniamoci nel caso $V \otimes W$ con $(v_i)_{i = 1, \dots, n}$ base di $V$ e $(w_j)_{j = 1, \dots, m}$ base di $W$. Siano $a_{ij} \in \K$ tali che
+    \begin{align*}
+        \sum_{i, j} a_{ij}v_i \otimes w_j = 0
+    \end{align*}
+    e mostriamo che $a_{ij} = 0$ per ogni $i, j$. Consideriamo le basi duali $(\eta_i)_{i = 1, \dots, n} \subset V^*$ e $(\e_j)_{j = 1, \dots, m} \subset W^*$, fissiamo $I \leq n$ e $J \leq m$ e sia $f \in ML(V \otimes W, \K)$ la mappa
+    \begin{align*}
+        f : (v, w) \mapsto \eta_I(v)\e_J(w)
+    \end{align*}
+    Per la \ref{PropUnivProdTens}, esiste unica $\wt{f} : V \otimes W \longrightarrow \K$ lineare tale che $f = \wt{f} \circ \pi$, pertanto si ottiene
+    \begin{align*}
+        0 &= \wt{f}\left(\sum_{i, j} a_{ij}v_i \otimes w_j\right) \\
+        &= \sum_{i, j} a_{ij}\wt{f}(v_i \otimes w_j) \\
+        &= \sum_{i, j} a_{ij}\eta_I(v_i)\e_J(w_j) \\
+        &= a_{ij}\delta_{iI}\delta_{jJ} = a_{IJ}
+    \end{align*}
+    Concludiamo che $a_{ij} = 0$ per ogni $i, j$.
+\end{proof}
+\begin{prop}\label{Tens&FunzMult}
+    siano $V_1, \dots, V_k$ spazi vettoriali su $\K$ di dimensione finita, allora la mappa
+    \begin{align*}
+        \phi : V_1^* \otimes \dots \otimes V_k^* \longrightarrow ML(V_1 \times \dots \times V_k, \K)
+    \end{align*} 
+    definita da
+    \begin{align*}
+        \phi : \eta_1 \otimes \dots \otimes \eta_k \mapsto ((v_1, \dots, v_k) \mapsto \eta_1(v_1) \cdot \dots \cdot \eta_k(v_k))
+    \end{align*}
+    ed estensione lineare è un isomorfismo di spazi vettoriali.
+\end{prop}
+\begin{proof}
+    poniamo nel caso $\phi : V^* \otimes W^* \longrightarrow ML(V \times W, \K)$. Siano $(\eta_i)_{i = 1, \dots, n}$ base di $V^*$ e $(\e_j)_{j = 1, \dots, m}$ base di $W^*$, consideriamo
+    \begin{align*}
+        \xi = \sum_{i, j} a_{ij}\eta_i \otimes \e_j
+    \end{align*}
+    tale che
+    \begin{align*}
+        \phi(\xi) = 0
+    \end{align*}
+    Fissiamo $I \leq n$ e $J \leq m$, allora
+    \begin{align*}
+        0 = \phi(\xi)(v_I \otimes w_J) = \sum_{i, j} a_{ij}\eta_i(v_I)\e_j(w_J) = a_{IJ}
+    \end{align*}
+    Pertanto conludiamo che $a_{ij} = 0$ per ogni $i, j$, ovvero $\phi$ iniettiva. \\
+    Inoltre, $\dim V^* \otimes W^* = \dim V \cdot \dim W = \dim ML(V \times W, \K)$, pertanto $\phi$ mappa lineare iniettiva tra due spazi vettoriali della stessa dimensione, quindi $\phi$ isomorfismo di spazi vettoriali.
+\end{proof}
+\begin{ex}
+    siano $V$ uno spazio vettoriale reale di dimensione $n$, allora il \co{complessificato} di $V$ è lo spazio vettoriale
+    \begin{align*}
+        V_\cC := V \otimes \cC
+    \end{align*}
+    Osserviamo che $\dim V_\cC = 2n$ (intesa come dimensione di spazi vettoriale reale), inoltre possiamo dotare $\V_\cC$ di struttura di spazio vettoriale complesso ponendo
+    \begin{align*}
+        \alpha(v \otimes \lambda) = v \otimes (\alpha\lambda)
+    \end{align*} 
+    per ogni $\alpha \in \cC$ e ogni $v \otimes \lambda \in V_\cC$ (estendendo poi a combinazioni lineari finite di tensori semplici).
+\end{ex}
+\begin{defn}
+    sia $V$ uno spazio vettoriale reale di dimensione $n$, allora un $k$-\co{tensore covariante} è un elemento dello spazio
+    \begin{align*}
+        T_k(V) := \overbrace{V^* \otimes \dots \otimes V^*}^{\text{$k$ copie}}
+    \end{align*}
+    con la convenzione $T_0(V) = \R$. \\
+    A questo punto è definita l'\co{algebra dei tensori covarianti}, data da
+    \begin{align*}
+        T_*(V) := \bigoplus_{n \in \N} T_k(V)
+    \end{align*}
+    con operazione prodotto data da
+    \begin{align*}
+        (\eta_1 \otimes \dots \otimes \eta_k) \otimes (\e_1 \otimes \dots \otimes \e_l) = \eta_1 \otimes \dots \otimes \eta_k \otimes \e_1 \otimes \dots \otimes \e_l
+    \end{align*}
+    ed estensione bilineare.
+\end{defn}
+\begin{rmk}
+    sia $V$ uno spazio vettoriale reale e consideriamo lo spazio vettoriale $T_k(V)$. Sappiamo che $T_k(V) \cong ML(V^{\times k}, \R)$, pertanto possiamo determinare come un elemento $\alpha \in T_k(V)$ agisce su una $k$-upla $(v^1, \dots, v^k) \in V \times \dots \times V$. Data una base $(\eta_i)_{i = 1, \dots, n}$ di $V^*$ si ha che
+    \begin{align*}
+        \alpha = \sum a_{i_1, \dots, i_k} \eta_{i_1} \otimes \dots \otimes \eta_{i_k}
+    \end{align*}
+    Pertanto poniamo
+    \begin{align*}
+        \alpha(v^k, \dots, v^k) &= \sum a_{i_1, \dots, i_k} \eta_{i_1} \otimes \dots \otimes \eta_{i_k}(v^1, \dots, v^k) \\
+        &= \sum a_{i_1, \dots, i_k} \eta_{i_1}(v^1) \cdot \dots \cdot \eta_{i_k}(v^k)
+    \end{align*}
+\end{rmk}
+\begin{defn}
+    sia $V$ uno spazio vettoriale reale, un $k$-\co{tensore controvariante} è un elemento dello spazio vettoriale
+    \begin{align*}
+        T^k(V) := \overbrace{V \otimes \dots \otimes V}^{\text{$k$ copie}}
+    \end{align*}
+    sempre con la convenzione $T^0(V) = \R^* \cong \R$. Analogamente è definita la struttura di algebra sullo spazio
+    \begin{align*}
+        T^*(V) := \bigoplus_{n \in \N} T^k(V)
+    \end{align*}
+\end{defn}
+\begin{defn}
+    sia $V$ uno spazio vettoriale reale, un $(k, l)$-\co{tensore} (\co{tensore misto}) è un elemento dello spazio
+    \begin{align*}
+        T^k_l(V) := \overbrace{V \otimes \dots \otimes V}^{k \text{ copie}} \otimes \overbrace{V^* \otimes \dots \otimes V^*}^{l \text{ copie}}
+    \end{align*}
+\end{defn}
+\begin{rmk}
+    si ha che $T^1_s(V) \cong \operatorname{Hom}(V \otimes \dots \otimes V, V) \cong ML(V \times \dots \times V, V)$, pertanto, ad esempio, il prodotto vettoriale in $\R^3$ è un tensore misto in $T^1_2(\R^3)$.
+\end{rmk}
+\begin{defn}
+    siano $V$ uno spazio vettoriale e $\alpha \in T_k(V)$, diciamo che $\alpha$ è un \co{tensore simmetrico} se 
+    \begin{align*}
+        \alpha(v_1, \dots, v_i, v_j, \dots, v_k) = \alpha(v_1, \dots, v_j, v_i, \dots, v_k)
+    \end{align*}
+    per ogni $1 \leq i < j \leq k$.
+    Mentre diciamo che $\alpha$ è un \co{tensore alternante} se
+    \begin{align*}
+        \alpha(v-1, \dots, v_i, v_j, \dots, v_k) = -\alpha(v_1, \dots, v_j, v_i, \dots, v_k)
+    \end{align*}
+    per ogni $1 \leq i < j \leq k$.
+\end{defn}
+\begin{rmk}
+    i tensori simmetrici formano un sottospazio vettoriale di $T_k(V)$, che denotiamo che $\Sigma_k(V)$, e anche i tensori alternanti formano un sottospazio di $T_k(V)$ che denotiamo con $\Lambda_k(V)$.
+\end{rmk}
+\begin{prop}
+    siano $V$ uno spazio vettoriale e $\alpha \in T_k(V)$, allora sono equivalenti: \\
+    \gr{1.} $\alpha$ alternante. \\
+    \gr{2.} $\alpha(v_{i_1}, \dots, v_{i_k}) = \sgn \s \alpha(v_1, \dots, v_k)$, dove $\s(1, \dots, k) = (i_1, \dots, i_k)$ permutazione degli indici. \\
+    \gr{3.} $\alpha(v_1, \dots, v_k) = 0$ se $v_1, \dots, v_k$ sono linearmente dipendenti.
+\end{prop}
+\begin{proof}
+    immediata.
+\end{proof}
+\begin{rmk}
+    sia $V$ uno spazio vettoriale e consideriamo $S_k$ il gruppo delle permutazioni di $\{1, \dots, k\}$, allora è ben definita l'azione di $S_k$ su $T_k(V)$ come segue
+    \begin{align*}
+        \theta : S_k \times T_k(V) \longrightarrow T_k(V) \qquad \theta : (\s, \alpha) \mapsto \s\alpha
+    \end{align*}
+    dove
+    \begin{align*}
+        \s\alpha : (v_1, \dots, v_k) \mapsto \alpha(v_{\s(1)}, \dots, v_{\s(k)})
+    \end{align*}
+    Ovviamente esiste $e \in S_k$ tale che $\theta(e, \alpha) = \alpha$, inoltre dati $\s, \tau \in S_k$ si ha che
+    \begin{align*}
+        \tau(\s\alpha)(v_1, \dots, v_k) &= \s\alpha(v_{\tau(1)}, \dots, v_{\tau(k)}) \\
+        &= \alpha(v_{\tau(\s(1))}, \dots, v_{\tau(\s(k))}) \\
+        &= (\tau\s)(\alpha)(v_1, \dots, v_k)
+    \end{align*}
+    dato che $\tau$ agisce prima sul tensore ma dopo sugli indici.
+\end{rmk}
+
+
+\section{Esercizi}
+\gr{1.} siano $S$ un insieme e $\F(S)$ lo spazio vettoriale libero su $S$ sul campo $\K$. Dimostrare che se $|S| = n$ si ha che $\F(S) \cong \K^n$. \\
+
+\gr{2.} siano $V, W, Z$ spazi vettoriali su un campo $\K$, mostrare che $(V \otimes W) \otimes Z \cong V \otimes (W \otimes Z)$ canonicamente. \\
+
+\gr{3.} sia $V$ uno spazio vettoriale su un campo $\K$, mostrare che $V \otimes \K \cong V$ canonicamente. \\
+
+\gr{4.} siano $V, W$ spazi vettoriali su $\K$, mostrare che $V \otimes W \cong \operatorname{Hom}(V^*, W)$ canonicamente. \\
+
+\gr{5.} siano $V_1, \dots, V_k$ spazi vettoriali su $\K$ e $f \in ML(V_1 \times \dots \times V_k, \K)$. Mostrare che se $(v_i^j)_{i = 1, \dots, n}$ e $(\eta_i^j)_{i = 1, \dots, n}$ sono rispettivamente la base e la base duale di $V_j$ per ogni $j = 1, \dots, k$ si ha che
+\begin{align*}
+    f = \sum f(v^1_{i_1}, \dots, v^k_{i_k})\eta^1_{i_1} \otimes \dots \otimes \eta^k_{i_k}
+\end{align*}
+dove $\eta^1_{i_1} \otimes \dots \otimes \eta^k_{i_k}$ agisce sulle $k$-uple di $V_1 \times \dots \times V_k$ come in visto in \ref{Tens&FunzMult}.
+\begin{proof}
+    per definizione
+    \begin{align*}
+        &\sum f(v^1_{i_1}, \dots, v^k_{i_k})\eta^1_{i_1} \otimes \dots \otimes \eta^k_{i_k}(v^1, \dots, v^k) = \\ 
+        &= \sum f(v^1_{i_1}, \dots, v^k_{i_k})\eta^1_{i_1}(v^1) \cdot \dots \cdot \eta^k_{i_k}(v^k) \\
+        &= \sum f(v^1_{i_1}, \dots, v^k_{i_k})a^1_{i_1} \cdot \dots \cdot a^k_{i_k} \\
+        &= \sum f(a^1_{i_1}v^1_{i_1}, \dots, a^k_{i_k}v^k_{i_k}) \\
+        &= f(v^1, \dots, v^k)
+    \end{align*}
+    dove $a^j_{i_l}$ è l'$l$-esima coordinata del vettore $v^j$ rispetto alla base di $V_j$.
+\end{proof}
+\begin{defn}
+    sia $V$ uno spazio vettoriale, il \co{simmetrizzatore} è l'endomorfismo di $T_k(V)$ dato da
+    \begin{align*}
+        Sym = \frac{1}{k!}\sum_{\s \in S_k} \theta_\s
+    \end{align*}
+    dove $\theta_\s : \alpha \in T_k(V) \mapsto \alpha\s \in T_k(V)$. \\
+    L'\co{alternatore} invece è l'endomorfismo di $T_k(V)$ dato da
+    \begin{align*}
+        Alt = \frac{1}{k!}\sum_{\s \in S_k} (\sgn \s) \theta_\s
+    \end{align*}
+\end{defn}
+\begin{prop}
+    $Sym$ e $Alt$ sono proiettori con immagine in $\Sigma_k(V)$ e $\Lambda_k(V)$ rispettivamente.
+\end{prop}
+\begin{proof}
+    sia $\tau \in S_k$ e $\alpha \in T_k(V)$, allora
+    \begin{align*}
+        \tau Alt(\alpha) &= \tau \left(\frac{1}{k!}\sum_{\s \in S_k} (\sgn \s) (\s\alpha)\right) \\
+        &= \frac{1}{k!}\sum_{\s \in S_k} (\sgn \s) (\tau\s)\alpha \\
+        &= \sgn \tau \frac{1}{k!}\sum_{\s \in S_k} (\sgn (\tau\s)) (\tau\s)\alpha \\
+        &= \sgn \tau \sum_{\s' \in S_k} (\sgn \s') \s'\alpha \\
+        &= \sgn \tau Alt(\alpha)
+    \end{align*}
+    ovvero l'immagine dell'alternatore è contenututa in $\Lambda_k(V)$. Inoltre, dato $\beta \in \Lambda_k(V)$ si ha che
+    \begin{align*}
+        Alt(\beta) &= \frac{1}{k!}\sum_{\s \in S_k} (\sgn \s) \s\beta \\
+        &= \frac{1}{k!}\sum_{\s \in S_k} (\sgn \s)^2 \beta \\
+        &= \frac{1}{k!}\sum_{\s \in S_k} \beta = \beta
+    \end{align*}
+    Pertanto concludiamo che $Alt$ è un proiettore su $\Lambda_k(V)$.
+\end{proof}
+\begin{rmk}
+    sia $V$ uno spazio vettoriale, poniamo $\Lambda_*(V) = \bigoplus_{k \in \N} \Lambda_k(V)$. Osserviamo che $\Lambda_*(V)$ è un sottospazio vettoriale di $T_*(V)$, tuttavia non è chiuso rispetto al prodotto tensore $\otimes$. Infatti, se consideriamo $\{\eta_1, \eta_2\}$ base duale di $\R^2$ e
+    \begin{align*}
+        \alpha = \eta_1 \otimes \eta_2 - \eta_2 \otimes \eta_1
+    \end{align*}
+    si ha che $\alpha \in \Lambda_2(\R^2)$, mentre $\alpha \otimes \alpha \not\in \Lambda_4(\R^2)$.
+\end{rmk}
+\begin{defn}
+    dati $\alpha \in \Lambda_k(V)$ e $\beta \in \Lambda_l(V)$, poniamo
+    \begin{align*}
+        \alpha \wedge \beta := \frac{(k + l)!}{k!l!}Alt(\alpha \otimes \beta)
+    \end{align*}
+\end{defn}
+\begin{prop}
+    $\Lambda_*(V)$ dotata del prodotto esterno $\wedge$ è un'algebra anticommutativa graduata.
+\end{prop}
+\begin{proof}
+    siano $\alpha \in T_k(V)$ e $\beta \in T_l(V)$, definiamo $\tau \in S_{k + l}$ come segue
+    \begin{gather*}
+        \tau(1) = k + 1, \dots, \tau(l) = k + l \\
+        \tau(l + 1) = 1, \dots, \tau(l + k) = k
+    \end{gather*}
+    e osserviamo che
+    \begin{align*}
+        \alpha \otimes \beta = \tau(\beta \otimes \alpha)
+    \end{align*}
+    Allora concludiamo che
+    \begin{align*}
+        \alpha \wedge \beta &= \frac{(k + l)!}{k!l!}\sum_{\s \in S_{k + l}} (\sgn\s) \s(\alpha \otimes \beta) \\
+        &= (\sgn\tau)\frac{(k + l)!}{k!l!}\sum_{\s \in S_{k + l}} (\sgn(\tau\s)) (\s\tau)(\beta \otimes \alpha) \\
+        &= (\sgn\tau)(\beta \wedge \alpha) \\
+        &= (-1)^{kl}\beta \wedge \alpha
+    \end{align*}
+\end{proof}
+\begin{cor}
+    se $\alpha \in T_{2k + 1}(V)$ si ha che $\alpha \wedge \alpha = 0$.
+\end{cor}
+\begin{lemma}
+    siano $V$ uno spazio vettoriale e $\vp_1, \dots, \vp_k \in V^*$, allora
+    \begin{align*}
+        \vp_1 \wedge \dots \wedge \vp_k(v_1, \dots, v_k) = \det((\vp_i(v_j))_{ij})
+    \end{align*}
+    per ogni $v_1, \dots, v_k \in V$.
+\end{lemma}
+\begin{proof}
+    ricordiamo che $V^* = T_1(V)$, pertanto ha senso fare il prodotto esterno di $k$ funzionali lineari. Per definizione
+    \begin{align*}
+        \vp_1 \wedge \dots \wedge \vp_k(v_1, \dots, v_k) &= k!Alt(\vp_1 \otimes \dots \otimes \vp_k)(v_1, \dots, v_k) \\
+        &= \sum_{\s \in S_k} (\sgn\s) \s(\vp_1 \otimes \dots \otimes \vp_k)(v_1, \dots, v_k) \\
+        &= \sum_{\s \in S_k} (\sgn\s) \vp_1(v_{\s(1)}) \cdot \dots \cdot \vp_k(v_{\s(k)}) \\
+        &= \det((\vp_i(v_j))_{ij})
+    \end{align*}
+    riconducendolo alla formula di Leibniz per il calcolo del determinante.
+\end{proof}
+\begin{lemma}
+    siano $I, J$ $k$-multiindici strettamente crescenti, $V$ uno spazio vettoriale e $(\eta_i)_{i = 1, \dots, n}$ la sua base duale, allora
+    \begin{align*}
+        \eta_I(v_J) = \begin{cases}
+            1 \qquad &I = J \\
+            0 \qquad &I \neq J
+        \end{cases}
+    \end{align*}
+\end{lemma}
+\begin{proof}
+    sappiamo che
+    \begin{align*}
+        \eta_I(v_J) = \det((\eta_{l}(v_m))_{lm}) = 1
+    \end{align*}
+    se $I = J$ dato che si ottiene la matrice identità. Mentre se $I \neq J$, esiste $i_s \in I$ tale che $i_s \neq j_n$ per ogni $n$, pertanto si ottiene una riga nulla, quindi il determinante è nullo.
+\end{proof}
+
+
+\chapter{Campi tensoriali}
+\begin{defn}
+    sia $M$ una varietà differenziabile, il \co{fibrato} dei $k$ tensori covarianti è definito come
+    \begin{align*}
+        T_k(TM) := \bigsqcup_{p \in M} T_k(T_pM)
+    \end{align*}
+    con le banalizzazioni locali
+    \begin{gather*}
+        \chi_\alpha : \pi^{-1}(U_\alpha) \longrightarrow \R^{n^k} \\
+        \chi_\alpha :\sum a_{i_1, \dots, i_k}(p)dx^\alpha_{i_1}|_p \otimes \dots \otimes dx^\alpha_{i_k}|_p \mapsto (p, (a_{i_1, \dots, i_k}(p))_{i_1, \dots, i_k})
+    \end{gather*}
+    Le sezioni lisce di questo fibrato vettoriale sono dette $k$-\co{campi tensoriali covarianti}.
+\end{defn}
+\begin{prop}\label{CritLiscCampiTens}
+    siano $M$ una varietà differenziabile e $s : M \longrightarrow T_k(TM)$ una sezione, allora $s$ è liscia se e solo se per ogni $X_1, \dots, X_k \in \fX(M)$ si ha che la funzione
+    \begin{align*}
+        s(X_1, \dots, X_k) : p \in M \mapsto s(p)(X_1(p), \dots, X_k(p)) \in \R
+    \end{align*}
+    è liscia. \\
+    Oppure, localmente, se e solo se per ogni $U \in M$ aperto e $X_1, \dots, X_k \in \fX(U)$ si ha che la funzione $s(X_1, \dots, X_k) : U \longrightarrow \R$ è liscia.
+\end{prop}
+\begin{proof}
+    identica a quella del criterio di liscezza per campi vettoriali.
+\end{proof}
+\begin{defn}
+    siano $M, N$ varietà differenziabili, $p \in M$ e $F : M \longrightarrow N$, dato $s \in T_k(T_{F(p)}N)$ è ben definito $F^*s \in T_k(T_pM)$ come segue
+    \begin{align*}
+        F^*s(v_1, \dots, v_k) := s(d_pF(v_1), \dots, d_pF(v_k))
+    \end{align*}
+\end{defn}
+\begin{prop}
+    siano $M, N$ varietà differenziabili, $p \in M$, $F : M \longrightarrow N$ liscia e $s$ un $k$-campo tensoriale covariante su $N$, allora $F^*s$ definito prima è un $k$-campo tensoriale covariante su $M$.
+\end{prop}
+\begin{proof}
+    omessa.
+\end{proof}
+\begin{prop}
+    siano $M, N, P$ varietà differenziabili, $p \in M$, $F : M \longrightarrow N$ e $G : N \longrightarrow P$ lisce, $s \in T_k(T_{F(p)}N)$ e $t \in T_l(T_{F(p)}N)$, allora: \\
+    \gr{1.} $F^* : T_k(T_{F(p)}N) \longrightarrow T_k(T_pM)$ è lineare. \\
+    \gr{2.} $F^*(s \otimes t) = (F^*s) \otimes (F^*t) \in T_{k + l}(T_pM)$. \\
+    \gr{3.} $(F \circ G)^* = G^* \circ F^*$. \\
+    \gr{4.} $(\id)_M^* = \id_{T_k(T_pM)}$. \\
+    \gr{5.} è ben definita $F^* : T_k(TM) \longrightarrow T_k(TN)$. \\
+    \gr{6.} se $s$ è un $k$-campo tensoriale covariante e $f \in \C^\infty(N)$ si ha che $F^*(fs) = (f \circ F)F^*s$.
+\end{prop}
+\begin{proof}
+    omessa.
+\end{proof}
+\begin{cor}
+    siano $M, N$ varietà differenziabili, $p \in M$, $F : M \longrightarrow N$ liscia e $(y)$ le coordinate locali di $N$ attorno a $F(p)$, allora, dato $\s$ un campo tensoriale su $N$, localmente si ha
+    \begin{align*}
+        \s = \sum \s_{i_1, \dots, i_k} dy_{i_1} \otimes \dots \otimes dy_{i_k}
+    \end{align*}
+    con $\s_{i_1, \dots, i_k}$ funzione liscia. Pertanto
+    \begin{align*}
+        F^*\s = \sum (\s_{i_1, \dots, i_k} \circ F) d(y_{i_1} \circ \wt{F}) \otimes \dots \otimes d(y_{i_k} \circ \wt{F})
+    \end{align*}
+    con $\wt{F}$ rappresentazione locale di $F$.
+\end{cor}
+
+
 
 
 \end{document}
